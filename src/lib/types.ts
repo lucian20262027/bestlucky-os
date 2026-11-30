@@ -261,6 +261,14 @@ export interface QuestionUserNotes {
   updatedAt: string;
 }
 
+export interface LessonVideoItem {
+  id: string;
+  title?: string;
+  videoUrl?: string;
+  localMediaId?: string;
+  localMediaName?: string;
+}
+
 export interface CourseLessonItem {
   id: string;
   title: string;
@@ -270,6 +278,7 @@ export interface CourseLessonItem {
   videoUrl?: string;
   localMediaId?: string;
   localMediaName?: string;
+  extraVideos?: LessonVideoItem[];
   summary?: string;
   content?: string;
   contentHtml?: string;

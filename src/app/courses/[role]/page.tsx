@@ -59,6 +59,7 @@ import {
   CourseSyllabus,
   CourseTrackId,
   InterviewQuestion,
+  LessonVideoItem,
   RoleTrack,
 } from '@/lib/types';
 
@@ -123,6 +124,7 @@ function CourseSyllabusContent() {
   const [standaloneContentDraft, setStandaloneContentDraft] = useState('');
   const [standaloneHtmlDraft, setStandaloneHtmlDraft] = useState<string | undefined>(undefined);
   const [standaloneVideoUrlDraft, setStandaloneVideoUrlDraft] = useState('');
+  const [standaloneExtraVideosDraft, setStandaloneExtraVideosDraft] = useState<LessonVideoItem[]>([]);
   const [standaloneUploadingVideo, setStandaloneUploadingVideo] = useState(false);
 
   // HTML article inline editing states
@@ -144,6 +146,7 @@ function CourseSyllabusContent() {
   const [qaVideoUrl, setQaVideoUrl] = useState('');
   const [qaLocalMediaId, setQaLocalMediaId] = useState<string | undefined>(undefined);
   const [qaLocalMediaName, setQaLocalMediaName] = useState<string | undefined>(undefined);
+  const [qaExtraVideos, setQaExtraVideos] = useState<LessonVideoItem[]>([]);
   const [qaUploading, setQaUploading] = useState(false);
 
   // Edit Mode UI toggles (keep typography clutter hidden until requested)
@@ -428,7 +431,35 @@ function CourseSyllabusContent() {
     setQaVideoUrl('');
     setQaLocalMediaId(undefined);
     setQaLocalMediaName(undefined);
+    setQaExtraVideos([]);
     setQuickAddModalOpen(true);
+  };
+
+  const handleQuickAddExtraFileUpload = async (
+    e: React.ChangeEvent<HTMLInputElement>,
+    vidId: string
+  ) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    setQaUploading(true);
+    try {
+      const saved = await saveLocalMedia(file);
+      setQaExtraVideos((prev) =>
+        prev.map((v) =>
+          v.id === vidId
+            ? {
+                ...v,
+                localMediaId: saved.id,
+                localMediaName: saved.name,
+                ...(saved.cloudUrl ? { videoUrl: saved.cloudUrl } : {}),
+              }
+            : v
+        )
+      );
+    } finally {
+      setQaUploading(false);
+    }
   };
 
   const handleQuickAddFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -496,6 +527,14 @@ function CourseSyllabusContent() {
       questionId = qId;
     }
 
+    const cleanedExtras = qaExtraVideos
+      .map((v) => ({
+        ...v,
+        title: v.title?.trim() || undefined,
+        videoUrl: v.videoUrl?.trim() || undefined,
+      }))
+      .filter((v) => v.videoUrl || v.localMediaId);
+
     const newLesson: CourseLessonItem = {
       id: `les-${Date.now()}`,
       title: qaTitle.trim(),
@@ -504,6 +543,7 @@ function CourseSyllabusContent() {
       videoUrl: qaVideoUrl.trim() || undefined,
       localMediaId: qaLocalMediaId,
       localMediaName: qaLocalMediaName,
+      extraVideos: cleanedExtras.length > 0 ? cleanedExtras : undefined,
       content: cleanContent || undefined,
       summary: summaryExcerpt || undefined,
       completed: false,
@@ -537,6 +577,7 @@ function CourseSyllabusContent() {
     setStandaloneContentDraft(activeLesson.content || activeLesson.summary || '');
     setStandaloneHtmlDraft(activeLesson.contentHtml);
     setStandaloneVideoUrlDraft(activeLesson.videoUrl || '');
+    setStandaloneExtraVideosDraft(activeLesson.extraVideos ?? []);
     setEditingStandaloneLesson(true);
   };
 
@@ -563,12 +604,20 @@ function CourseSyllabusContent() {
     const trimmedTitle = standaloneTitleDraft.trim() || activeLesson.title;
     const trimmedContent = standaloneContentDraft.trim();
     const excerpt = trimmedContent.replace(/\s+/g, ' ').slice(0, 140);
+    const cleanedExtras = standaloneExtraVideosDraft
+      .map((v) => ({
+        ...v,
+        title: v.title?.trim() || undefined,
+        videoUrl: v.videoUrl?.trim() || undefined,
+      }))
+      .filter((v) => v.videoUrl || v.localMediaId);
     updateLessonFields(activeEntry.moduleId, activeEntry.subSectionId, activeLesson.id, {
       title: trimmedTitle,
       content: trimmedContent,
       contentHtml: standaloneHtmlDraft,
       summary: excerpt || undefined,
       videoUrl: standaloneVideoUrlDraft.trim() || undefined,
+      extraVideos: cleanedExtras.length > 0 ? cleanedExtras : undefined,
     });
     setEditingStandaloneLesson(false);
   };
@@ -1615,28 +1664,89 @@ function CourseSyllabusContent() {
                           </div>
                         </>
                       ) : (
-                        <div className="flex flex-wrap items-center gap-2">
-                          <input
-                            type="url"
-                            value={standaloneVideoUrlDraft}
-                            onChange={(e) => setStandaloneVideoUrlDraft(e.target.value)}
-                            placeholder="Optional Video URL (YouTube / Bilibili / Loom / MP4)..."
-                            className="min-w-[200px] flex-1 rounded-lg border border-[#C5CBD9] bg-white px-2.5 py-1.5 text-xs text-[#111118] focus:border-[#6E32F5] focus:outline-none"
-                          />
-                          <label className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-[#C5B3FB] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#5D26D9] hover:bg-[#F3ECFF]">
-                            {standaloneUploadingVideo ? (
-                              <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                            ) : (
-                              <Upload className="h-3.5 w-3.5" />
-                            )}
-                            Upload MP4
+                        <div className="space-y-2">
+                          <div className="flex flex-wrap items-center gap-2">
                             <input
-                              type="file"
-                              accept="video/*,.mp4,.webm,.mov"
-                              onChange={handleUploadStandaloneVideo}
-                              className="hidden"
+                              type="url"
+                              value={standaloneVideoUrlDraft}
+                              onChange={(e) => setStandaloneVideoUrlDraft(e.target.value)}
+                              placeholder="Optional Video URL (YouTube / Bilibili / Loom / MP4)..."
+                              className="min-w-[200px] flex-1 rounded-lg border border-[#C5CBD9] bg-white px-2.5 py-1.5 text-xs text-[#111118] focus:border-[#6E32F5] focus:outline-none"
                             />
-                          </label>
+                            <label className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-[#C5B3FB] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#5D26D9] hover:bg-[#F3ECFF]">
+                              {standaloneUploadingVideo ? (
+                                <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                              ) : (
+                                <Upload className="h-3.5 w-3.5" />
+                              )}
+                              Upload MP4
+                              <input
+                                type="file"
+                                accept="video/*,.mp4,.webm,.mov"
+                                onChange={handleUploadStandaloneVideo}
+                                className="hidden"
+                              />
+                            </label>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setStandaloneExtraVideosDraft((prev) => [
+                                  ...prev,
+                                  { id: `vid-${Date.now()}-${prev.length}` },
+                                ])
+                              }
+                              className="inline-flex items-center gap-1 rounded-lg border border-[#D4D8E4] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#111118] hover:border-[#6E32F5] hover:text-[#6E32F5]"
+                            >
+                              <Plus className="h-3.5 w-3.5" />
+                              Add Video
+                            </button>
+                          </div>
+                          {standaloneExtraVideosDraft.map((vid, idx) => (
+                            <div
+                              key={vid.id}
+                              className="flex flex-wrap items-center gap-2 rounded-lg border border-[#D8CEFF] bg-white p-2"
+                            >
+                              <input
+                                type="text"
+                                value={vid.title ?? ''}
+                                onChange={(e) =>
+                                  setStandaloneExtraVideosDraft((prev) =>
+                                    prev.map((item) =>
+                                      item.id === vid.id ? { ...item, title: e.target.value } : item
+                                    )
+                                  )
+                                }
+                                placeholder={`Video ${idx + 2} title`}
+                                className="w-36 rounded-md border border-[#C5CBD9] px-2 py-1 text-xs text-[#111118] focus:border-[#6E32F5] focus:outline-none"
+                              />
+                              <input
+                                type="url"
+                                value={vid.videoUrl ?? ''}
+                                onChange={(e) =>
+                                  setStandaloneExtraVideosDraft((prev) =>
+                                    prev.map((item) =>
+                                      item.id === vid.id
+                                        ? { ...item, videoUrl: e.target.value }
+                                        : item
+                                    )
+                                  )
+                                }
+                                placeholder="YouTube / Loom / MP4 URL..."
+                                className="min-w-[180px] flex-1 rounded-md border border-[#C5CBD9] px-2 py-1 text-xs text-[#111118] focus:border-[#6E32F5] focus:outline-none"
+                              />
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setStandaloneExtraVideosDraft((prev) =>
+                                    prev.filter((item) => item.id !== vid.id)
+                                  )
+                                }
+                                className="rounded-md p-1 text-[#667085] hover:bg-rose-50 hover:text-rose-600"
+                              >
+                                <Trash2 className="h-3.5 w-3.5" />
+                              </button>
+                            </div>
+                          ))}
                         </div>
                       )}
                     </div>
@@ -1654,6 +1764,27 @@ function CourseSyllabusContent() {
                         activeHtmlPage?.localMediaName || activeLesson.localMediaName
                       }
                     />
+                  )}
+
+                  {/* Extra Attached Videos (multi-YouTube / MP4 support) */}
+                  {activeLesson.extraVideos && activeLesson.extraVideos.length > 0 && (
+                    <div className="space-y-3" data-testid="lesson-extra-videos">
+                      {activeLesson.extraVideos.map((vid, idx) => (
+                        <div
+                          key={vid.id}
+                          className="overflow-hidden rounded-xl border border-[#DCE0EA] bg-[#FAFBFD] p-3"
+                        >
+                          <div className="mb-2 flex items-center justify-between text-xs font-semibold text-[#344054]">
+                            <span>{vid.title || `Video ${idx + 2}`}</span>
+                          </div>
+                          <VideoPlayer
+                            videoUrl={vid.videoUrl}
+                            localMediaId={vid.localMediaId}
+                            localMediaName={vid.localMediaName}
+                          />
+                        </div>
+                      ))}
+                    </div>
                   )}
 
                   {/* Case 1: HTML Article Lesson */}
@@ -2854,28 +2985,99 @@ function CourseSyllabusContent() {
                 />
               </div>
 
-              <div className="flex flex-wrap items-center gap-2">
-                <input
-                  type="url"
-                  value={qaVideoUrl}
-                  onChange={(e) => setQaVideoUrl(e.target.value)}
-                  placeholder="Optional Video URL (YouTube / Loom / MP4)..."
-                  className="min-w-[200px] flex-1 rounded-xl border border-[#C5CBD9] bg-white px-3 py-2 text-[#111118] focus:border-[#6E32F5] focus:outline-none"
-                />
-                <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-[#C5B3FB] bg-[#F7F4FF] px-3 py-2 font-semibold text-[#5D26D9] hover:bg-[#EFE8FF]">
-                  {qaUploading ? (
-                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                  ) : (
-                    <Upload className="h-3.5 w-3.5" />
-                  )}
-                  <span>{qaLocalMediaName || 'Upload MP4'}</span>
+              <div className="space-y-2">
+                <div className="flex flex-wrap items-center gap-2">
                   <input
-                    type="file"
-                    accept="video/*,.mp4,.webm,.mov"
-                    onChange={handleQuickAddFileUpload}
-                    className="hidden"
+                    type="url"
+                    value={qaVideoUrl}
+                    onChange={(e) => setQaVideoUrl(e.target.value)}
+                    placeholder="Optional Video URL (YouTube / Loom / MP4)..."
+                    className="min-w-[200px] flex-1 rounded-xl border border-[#C5CBD9] bg-white px-3 py-2 text-[#111118] focus:border-[#6E32F5] focus:outline-none"
                   />
-                </label>
+                  <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-[#C5B3FB] bg-[#F7F4FF] px-3 py-2 font-semibold text-[#5D26D9] hover:bg-[#EFE8FF]">
+                    {qaUploading ? (
+                      <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                    ) : (
+                      <Upload className="h-3.5 w-3.5" />
+                    )}
+                    <span>{qaLocalMediaName || 'Upload MP4'}</span>
+                    <input
+                      type="file"
+                      accept="video/*,.mp4,.webm,.mov"
+                      onChange={handleQuickAddFileUpload}
+                      className="hidden"
+                    />
+                  </label>
+                  <button
+                    type="button"
+                    data-testid="qa-add-extra-video"
+                    onClick={() =>
+                      setQaExtraVideos((prev) => [
+                        ...prev,
+                        { id: `vid-${Date.now()}-${prev.length}` },
+                      ])
+                    }
+                    className="inline-flex items-center gap-1 rounded-xl border border-[#D4D8E4] bg-white px-3 py-2 font-semibold text-[#111118] hover:border-[#6E32F5] hover:text-[#6E32F5]"
+                  >
+                    <Plus className="h-3.5 w-3.5" />
+                    Add Video
+                  </button>
+                </div>
+
+                {qaExtraVideos.map((vid, idx) => (
+                  <div
+                    key={vid.id}
+                    data-testid={`qa-extra-video-row-${idx}`}
+                    className="flex flex-wrap items-center gap-2 rounded-xl border border-[#E4E7F0] bg-[#FAFBFD] p-2.5"
+                  >
+                    <input
+                      type="text"
+                      value={vid.title ?? ''}
+                      onChange={(e) =>
+                        setQaExtraVideos((prev) =>
+                          prev.map((item) =>
+                            item.id === vid.id ? { ...item, title: e.target.value } : item
+                          )
+                        )
+                      }
+                      placeholder={`Video ${idx + 2} title (optional)`}
+                      className="w-40 rounded-lg border border-[#C5CBD9] bg-white px-2.5 py-1.5 text-xs text-[#111118] focus:border-[#6E32F5] focus:outline-none"
+                    />
+                    <input
+                      type="url"
+                      value={vid.videoUrl ?? ''}
+                      onChange={(e) =>
+                        setQaExtraVideos((prev) =>
+                          prev.map((item) =>
+                            item.id === vid.id ? { ...item, videoUrl: e.target.value } : item
+                          )
+                        )
+                      }
+                      placeholder="YouTube / Loom / MP4 URL..."
+                      className="min-w-[180px] flex-1 rounded-lg border border-[#C5CBD9] bg-white px-2.5 py-1.5 text-xs text-[#111118] focus:border-[#6E32F5] focus:outline-none"
+                    />
+                    <label className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-[#C5B3FB] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#5D26D9] hover:bg-[#F3ECFF]">
+                      <Upload className="h-3 w-3" />
+                      <span>{vid.localMediaName || 'MP4'}</span>
+                      <input
+                        type="file"
+                        accept="video/*,.mp4,.webm,.mov"
+                        onChange={(e) => handleQuickAddExtraFileUpload(e, vid.id)}
+                        className="hidden"
+                      />
+                    </label>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setQaExtraVideos((prev) => prev.filter((item) => item.id !== vid.id))
+                      }
+                      className="rounded-lg p-1.5 text-[#667085] hover:bg-rose-50 hover:text-rose-600"
+                      title="Remove video"
+                    >
+                      <Trash2 className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                ))}
               </div>
             </div>
 
