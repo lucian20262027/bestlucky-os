@@ -1670,7 +1670,7 @@ function CourseSyllabusContent() {
                           </button>
                         )}
                         <Link
-                          href={`/pages/${activeHtmlPage.id}`}
+                          href={`/pages/${activeHtmlPage.id}?from=/courses/${role}`}
                           className="inline-flex items-center gap-1 rounded-xl border border-[#D4D8E4] bg-white px-3 py-1.5 text-xs font-semibold text-[#344054] hover:text-[#111118]"
                         >
                           Full Screen

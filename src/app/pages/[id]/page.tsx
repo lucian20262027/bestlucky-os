@@ -55,7 +55,19 @@ export default function DeployedHtmlPageViewer() {
   const [editArticleMode, setEditArticleMode] = useState(false);
   const [editingMetaInSidebar, setEditingMetaInSidebar] = useState(false);
   const [savedNotice, setSavedNotice] = useState('');
+  const [backFromParam, setBackFromParam] = useState<string | null>(null);
   const [extractingInsights, setExtractingInsights] = useState(false);
+
+  useEffect(() => {
+    try {
+      const from = new URLSearchParams(window.location.search).get('from');
+      if (from && from.startsWith('/courses/')) {
+        setBackFromParam(from);
+      }
+    } catch {
+      // ignore
+    }
+  }, []);
   const [extractedPreview, setExtractedPreview] = useState<KnowledgeArticle | null>(null);
   const [showVideoStage, setShowVideoStage] = useState(false);
   const [ytInput, setYtInput] = useState('');
@@ -428,11 +440,15 @@ export default function DeployedHtmlPageViewer() {
             Directory
           </button>
           <Link
-            href="/pages"
-            className="inline-flex items-center gap-1 rounded-xl border border-[#ECECF2] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#525260] transition hover:border-[#6E32F5] hover:text-[#111118]"
+            href={
+              backFromParam ??
+              (page?.courseTrack ? `/courses/${page.courseTrack}` : '/courses')
+            }
+            data-testid="back-to-course-btn"
+            className="inline-flex items-center gap-1 rounded-xl border border-[#6E32F5]/30 bg-[#F5F3FF] px-3 py-1.5 text-xs font-semibold text-[#5E1FE5] transition hover:bg-[#EBE5FF]"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
-            All Pages
+            Back to Course
           </Link>
           {savedNotice && (
             <span className="rounded-lg bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-700">
@@ -517,30 +533,6 @@ export default function DeployedHtmlPageViewer() {
               <>
                 <Palette className="h-3.5 w-3.5" />
                 Sync Theme
-              </>
-            )}
-          </button>
-
-          <button
-            type="button"
-            onClick={handleAiExtractToHub}
-            disabled={extractingInsights}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-[#D4C5FD] bg-[#F7F4FF] px-3 py-1.5 text-xs font-semibold text-[#5D26D9] transition hover:bg-[#EFE8FF] disabled:opacity-60"
-          >
-            {extractingInsights ? (
-              <>
-                <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                Extracting...
-              </>
-            ) : extractedPreview ? (
-              <>
-                <Check className="h-3.5 w-3.5 text-emerald-600" />
-                Insights Saved
-              </>
-            ) : (
-              <>
-                <BookPlus className="h-3.5 w-3.5" />
-                Extract Insights
               </>
             )}
           </button>
