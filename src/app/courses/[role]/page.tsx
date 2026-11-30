@@ -117,6 +117,52 @@ function CourseSyllabusContent() {
   const [collapsedSubs, setCollapsedSubs] = useState<Record<string, boolean>>({});
   const [selectedLessonId, setSelectedLessonId] = useState<string | null>(null);
   const [snapshotHtml, setSnapshotHtml] = useState<string | null>(null);
+  const [sidebarWidth, setSidebarWidth] = useState<number>(340);
+  const [isResizingSidebar, setIsResizingSidebar] = useState(false);
+
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem('bestlucky_course_sidebar_width');
+      if (saved) {
+        const parsed = Number(saved);
+        if (!Number.isNaN(parsed) && parsed >= 240 && parsed <= 560) {
+          setSidebarWidth(parsed);
+        }
+      }
+    } catch {
+      // ignore storage errors
+    }
+  }, []);
+
+  const updateSidebarWidth = (nextWidth: number) => {
+    const clamped = Math.min(560, Math.max(240, Math.round(nextWidth)));
+    setSidebarWidth(clamped);
+    try {
+      window.localStorage.setItem('bestlucky_course_sidebar_width', String(clamped));
+    } catch {
+      // ignore storage errors
+    }
+  };
+
+  const handleStartResizeSidebar = (e: React.MouseEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    const startX = e.clientX;
+    const startWidth = sidebarWidth;
+    setIsResizingSidebar(true);
+
+    const onMouseMove = (moveEvent: MouseEvent) => {
+      updateSidebarWidth(startWidth + (moveEvent.clientX - startX));
+    };
+
+    const onMouseUp = () => {
+      setIsResizingSidebar(false);
+      window.removeEventListener('mousemove', onMouseMove);
+      window.removeEventListener('mouseup', onMouseUp);
+    };
+
+    window.addEventListener('mousemove', onMouseMove);
+    window.addEventListener('mouseup', onMouseUp);
+  };
 
   // Read-mode inline editing states
   const [editingStandaloneLesson, setEditingStandaloneLesson] = useState(false);
@@ -1302,10 +1348,16 @@ function CourseSyllabusContent() {
       {!editMode ? (
         <div
           id="course-reader-stage"
-          className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start"
+          style={{ '--course-sidebar-width': `${sidebarWidth}px` } as React.CSSProperties}
+          className={`flex flex-col gap-6 lg:flex-row lg:items-start lg:gap-0 ${
+            isResizingSidebar ? 'select-none cursor-col-resize' : ''
+          }`}
         >
-          {/* Left 4 Cols: Sticky Syllabus Outline with direct "+ Add" per module */}
-          <aside className="space-y-3 lg:sticky lg:top-6 lg:col-span-4 lg:max-h-[calc(100vh-4rem)] lg:overflow-y-auto lg:pr-1">
+          {/* Left Resizable Column: Sticky Syllabus Outline with direct "+ Add" per module */}
+          <aside
+            data-testid="course-syllabus-sidebar"
+            className="w-full shrink-0 space-y-3 lg:sticky lg:top-6 lg:w-[var(--course-sidebar-width)] lg:max-h-[calc(100vh-4rem)] lg:overflow-y-auto lg:pr-1"
+          >
             {course.modules.map((mod, mIdx) => {
               const modLessons = mod.subSections.flatMap((s) => s.lessons);
               const modDone = modLessons.filter((l) => l.completed).length;
@@ -1447,8 +1499,28 @@ function CourseSyllabusContent() {
             })}
           </aside>
 
-          {/* Right 8 Cols: Focused Lesson Stage */}
-          <main className="lg:col-span-8">
+          {/* Draggable Vertical Resizer */}
+          <div
+            role="separator"
+            aria-orientation="vertical"
+            aria-label="Resize syllabus sidebar"
+            data-testid="course-sidebar-resizer"
+            onMouseDown={handleStartResizeSidebar}
+            onDoubleClick={() => updateSidebarWidth(340)}
+            title="左右拖拽调整目录宽度（双击恢复默认）"
+            className="group hidden w-4 shrink-0 cursor-col-resize select-none items-center justify-center lg:sticky lg:top-6 lg:flex lg:h-[calc(100vh-6rem)]"
+          >
+            <div
+              className={`w-1 rounded-full transition-all ${
+                isResizingSidebar
+                  ? 'h-24 bg-[#6E32F5]'
+                  : 'h-12 bg-[#DCE0EA] group-hover:h-20 group-hover:bg-[#6E32F5]'
+              }`}
+            />
+          </div>
+
+          {/* Right Flex Column: Focused Lesson Stage */}
+          <main className={`min-w-0 flex-1 ${isResizingSidebar ? 'pointer-events-none' : ''}`}>
             {activeEntry && activeLesson ? (
               <div
                 className="overflow-hidden rounded-2xl border border-[#E2E5EE] bg-white shadow-2xs"
