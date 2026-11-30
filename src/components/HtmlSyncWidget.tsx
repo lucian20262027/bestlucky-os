@@ -241,19 +241,19 @@ export function HtmlSyncWidget({
       className={
         compact
           ? 'inline-flex flex-wrap items-center gap-1.5'
-          : 'flex flex-wrap items-center gap-2 rounded-xl border border-[#E4E7F0] bg-[#FAF9FF] px-3 py-2'
+          : 'flex flex-wrap items-center gap-1.5 rounded-xl border border-[#E4E7F0] bg-white/90 px-3 py-2'
       }
     >
       {!compact && (
-        <span className="mr-1 text-[11px] font-semibold uppercase tracking-wider text-[#5E1FE5]">
-          HTML 同步与编辑
+        <span className="mr-1 whitespace-nowrap text-[11px] font-semibold text-[#5E1FE5]">
+          HTML:
         </span>
       )}
 
       {/* Upload .html */}
       <label
         data-testid="html-sync-upload-btn"
-        className={`inline-flex cursor-pointer items-center gap-1 rounded-lg border border-[#D8CEFF] bg-white px-2.5 py-1 text-xs font-semibold text-[#5E1FE5] transition hover:bg-[#F4F0FF] ${
+        className={`inline-flex cursor-pointer items-center gap-1 whitespace-nowrap rounded-lg border border-[#D8CEFF] bg-[#FAF8FF] px-2.5 py-1 text-xs font-semibold text-[#5E1FE5] transition hover:bg-[#F1EBFF] ${
           uploading ? 'pointer-events-none opacity-60' : ''
         }`}
       >
@@ -276,22 +276,22 @@ export function HtmlSyncWidget({
         type="button"
         data-testid="html-sync-library-btn"
         onClick={() => setPickerOpen(true)}
-        className="inline-flex items-center gap-1 rounded-lg border border-[#D4D8E4] bg-white px-2.5 py-1 text-xs font-semibold text-[#344054] transition hover:border-[#6E32F5] hover:text-[#5E1FE5]"
+        className="inline-flex items-center gap-1 whitespace-nowrap rounded-lg border border-[#D4D8E4] bg-white px-2.5 py-1 text-xs font-semibold text-[#344054] transition hover:border-[#6E32F5] hover:text-[#5E1FE5]"
       >
         <FolderOpen className="h-3 w-3" />
-        同步 HTML 书库 ({pages.length})
+        书库同步 ({pages.length})
       </button>
 
       {/* Edit HTML source */}
-      {(linkedPage || currentRawHtml !== undefined) && (
+      {(linkedPage || currentRawHtml !== undefined) && !compact && (
         <button
           type="button"
           data-testid="html-sync-source-btn"
           onClick={handleOpenSourceEditor}
-          className="inline-flex items-center gap-1 rounded-lg border border-[#D4D8E4] bg-white px-2.5 py-1 text-xs font-semibold text-[#344054] transition hover:border-[#6E32F5] hover:text-[#5E1FE5]"
+          className="inline-flex items-center gap-1 whitespace-nowrap rounded-lg border border-[#D4D8E4] bg-white px-2.5 py-1 text-xs font-semibold text-[#344054] transition hover:border-[#6E32F5] hover:text-[#5E1FE5]"
         >
           <Code2 className="h-3 w-3" />
-          编辑 HTML 源码
+          编辑源码
         </button>
       )}
 
@@ -301,10 +301,10 @@ export function HtmlSyncWidget({
           type="button"
           data-testid="html-sync-push-btn"
           onClick={handlePushCurrent}
-          className="inline-flex items-center gap-1 rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700 transition hover:bg-emerald-100"
+          className="inline-flex items-center gap-1 whitespace-nowrap rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700 transition hover:bg-emerald-100"
         >
           <RefreshCw className="h-3 w-3" />
-          一键同步到 HTML 书库
+          存为 HTML
         </button>
       )}
 
@@ -313,10 +313,10 @@ export function HtmlSyncWidget({
         <Link
           href={`/pages/${linkedPage.id}`}
           target="_blank"
-          className="inline-flex items-center gap-1 rounded-lg border border-[#D4D8E4] bg-white px-2.5 py-1 text-xs font-semibold text-[#111118] transition hover:border-[#6E32F5]"
+          className="inline-flex items-center gap-1 whitespace-nowrap rounded-lg border border-[#D4D8E4] bg-white px-2.5 py-1 text-xs font-semibold text-[#111118] transition hover:border-[#6E32F5]"
         >
           <ExternalLink className="h-3 w-3" />
-          HTML Studio
+          Studio
         </Link>
       )}
 

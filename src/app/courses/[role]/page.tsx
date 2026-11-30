@@ -37,7 +37,6 @@ import { RichAnswerEditor } from '@/components/RichAnswerEditor';
 import { TypographyPicker } from '@/components/TypographyPicker';
 import { VideoPlayer } from '@/components/VideoPlayer';
 import { getQuestionById, getQuestionStatus, roleBadgeClasses } from '@/lib/helpers';
-import { extractDocumentText } from '@/lib/doc-parser-client';
 import {
   cleanHtmlForReader,
   extractReadableTextFromHtml,
@@ -125,7 +124,6 @@ function CourseSyllabusContent() {
   const [standaloneHtmlDraft, setStandaloneHtmlDraft] = useState<string | undefined>(undefined);
   const [standaloneVideoUrlDraft, setStandaloneVideoUrlDraft] = useState('');
   const [standaloneUploadingVideo, setStandaloneUploadingVideo] = useState(false);
-  const [uploadingLessonHtml, setUploadingLessonHtml] = useState(false);
 
   // HTML article inline editing states
   const [editingInlineArticle, setEditingInlineArticle] = useState(false);
@@ -573,38 +571,6 @@ function CourseSyllabusContent() {
       videoUrl: standaloneVideoUrlDraft.trim() || undefined,
     });
     setEditingStandaloneLesson(false);
-  };
-
-  const handleUploadLessonHtml = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    e.target.value = '';
-    if (!file || !activeEntry || !activeLesson) return;
-    setUploadingLessonHtml(true);
-    try {
-      const res = await extractDocumentText(file);
-      if (res.error || !res.htmlMeta) {
-        setInlineNotice(res.error || 'Please upload a valid .html or .htm file.');
-        return;
-      }
-      const deployed = deployHtmlPage({
-        title: activeLesson.title || res.htmlMeta.title,
-        moduleTitle: activeEntry.moduleTitle || 'Curriculum',
-        fileName: file.name,
-        rawHtml: res.htmlMeta.rawHtml,
-        extractedText: res.htmlMeta.text,
-        designTokens: res.htmlMeta.designTokens,
-        courseTrack: role,
-      });
-      await saveHtmlSnapshot(deployed.id, res.htmlMeta.rawHtml);
-      const excerpt = res.htmlMeta.text.replace(/\s+/g, ' ').slice(0, 140);
-      updateLessonFields(activeEntry.moduleId, activeEntry.subSectionId, activeLesson.id, {
-        htmlPageId: deployed.id,
-        summary: excerpt || activeLesson.summary,
-      });
-      setInlineNotice(`已绑定 HTML 讲义：${file.name}`);
-    } finally {
-      setUploadingLessonHtml(false);
-    }
   };
 
   const reorderModules = (fromId: string, toId: string) => {
@@ -1475,52 +1441,32 @@ function CourseSyllabusContent() {
                     </button>
 
                     {!activeHtmlPage && !activeQuestion && (
-                      <>
-                        <label
-                          data-testid="upload-lesson-html-btn"
-                          className={`inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-[#6E32F5]/40 bg-[#F4F0FF] px-3 py-1.5 text-xs font-semibold text-[#5E1FE5] transition hover:bg-[#EBE3FF] ${
-                            uploadingLessonHtml ? 'pointer-events-none opacity-60' : ''
-                          }`}
-                        >
-                          {uploadingLessonHtml ? (
-                            <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                          ) : (
-                            <Upload className="h-3.5 w-3.5" />
-                          )}
-                          {uploadingLessonHtml ? 'Uploading...' : '上传此课 HTML'}
-                          <input
-                            type="file"
-                            accept=".html,.htm"
-                            onChange={handleUploadLessonHtml}
-                            className="hidden"
-                          />
-                        </label>
-                        <button
-                          type="button"
-                          onClick={() =>
-                            editingStandaloneLesson
-                              ? handleSaveStandaloneLesson()
-                              : openStandaloneEditor()
-                          }
-                          className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold transition ${
-                            editingStandaloneLesson
-                              ? 'bg-emerald-600 text-white hover:bg-emerald-700'
-                              : 'border border-[#D4D8E4] bg-white text-[#111118] hover:border-[#6E32F5] hover:text-[#6E32F5]'
-                          }`}
-                        >
-                          {editingStandaloneLesson ? (
-                            <>
-                              <Save className="h-3.5 w-3.5" />
-                              Save &amp; Done
-                            </>
-                          ) : (
-                            <>
-                              <Edit3 className="h-3.5 w-3.5" />
-                              Edit Content
-                            </>
-                          )}
-                        </button>
-                      </>
+                      <button
+                        type="button"
+                        data-testid="course-unified-edit-button"
+                        onClick={() =>
+                          editingStandaloneLesson
+                            ? handleSaveStandaloneLesson()
+                            : openStandaloneEditor()
+                        }
+                        className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold transition ${
+                          editingStandaloneLesson
+                            ? 'bg-emerald-600 text-white hover:bg-emerald-700'
+                            : 'border border-[#D4D8E4] bg-white text-[#111118] hover:border-[#6E32F5] hover:text-[#6E32F5]'
+                        }`}
+                      >
+                        {editingStandaloneLesson ? (
+                          <>
+                            <Save className="h-3.5 w-3.5" />
+                            Save Changes
+                          </>
+                        ) : (
+                          <>
+                            <Edit3 className="h-3.5 w-3.5" />
+                            Edit
+                          </>
+                        )}
+                      </button>
                     )}
 
                     {activeHtmlPage && (
@@ -1551,7 +1497,7 @@ function CourseSyllabusContent() {
                             className="inline-flex items-center gap-1 rounded-xl border border-[#D4D8E4] bg-white px-3 py-1.5 text-xs font-semibold text-[#344054] hover:border-[#6E32F5] hover:text-[#111118]"
                           >
                             <Edit3 className="h-3.5 w-3.5" />
-                            Edit Article
+                            Edit
                           </button>
                         )}
                         <Link
@@ -1568,21 +1514,29 @@ function CourseSyllabusContent() {
 
                 {/* Reader Body */}
                 <div className="space-y-5 p-6">
-                  {editingInlineArticle && activeHtmlPage && (
+                  {((editingInlineArticle && activeHtmlPage) ||
+                    (editingStandaloneLesson && !activeHtmlPage && !activeQuestion)) && (
                     <div
                       className="space-y-2.5 rounded-xl border border-[#C5B3FB] bg-[#F7F4FF] p-3.5"
                       data-testid="course-inline-video-inserter"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                         <span className="font-semibold text-[#5D26D9]">
-                          Article is inline-editable. Optional: append a video block below.
+                          {activeHtmlPage
+                            ? 'Article is inline-editable. Sync HTML or append a video block below.'
+                            : 'Lesson Editor — 可直接上传/同步 HTML 讲义、插入视频或编辑下方正文。'}
                         </span>
                         {inlineNotice && (
                           <span className="font-medium text-emerald-700">{inlineNotice}</span>
                         )}
                       </div>
                       <HtmlSyncWidget
-                        linkedPageId={activeHtmlPage.id}
+                        linkedPageId={activeHtmlPage?.id}
+                        currentRawHtml={
+                          activeHtmlPage
+                            ? snapshotHtml || activeHtmlPage.rawHtml
+                            : standaloneHtmlDraft || standaloneContentDraft
+                        }
                         defaultModuleTitle={activeEntry?.moduleTitle}
                         onSyncHtml={({ page, extractedText }) => {
                           if (!activeEntry) return;
@@ -1596,55 +1550,95 @@ function CourseSyllabusContent() {
                               summary: excerpt || activeLesson.summary,
                             }
                           );
+                          setEditingStandaloneLesson(false);
+                          setEditingInlineArticle(true);
                           setInlineNotice(`已同步 HTML：${page.title}`);
                         }}
+                        onPushCurrentToPages={
+                          activeHtmlPage
+                            ? undefined
+                            : () => ({
+                                title: standaloneTitleDraft.trim() || activeLesson.title,
+                                moduleTitle: activeEntry?.moduleTitle || 'Curriculum',
+                                html: standaloneHtmlDraft || `<p>${standaloneContentDraft}</p>`,
+                                text: standaloneContentDraft || activeLesson.title,
+                              })
+                        }
                       />
-                      <div className="grid gap-2 sm:grid-cols-2">
-                        <input
-                          type="text"
-                          value={inlineVideoTitle}
-                          onChange={(e) => setInlineVideoTitle(e.target.value)}
-                          placeholder="Video block title"
-                          className="rounded-lg border border-[#C5CBD9] bg-white px-2.5 py-1.5 text-xs text-[#111118] focus:border-[#6E32F5] focus:outline-none"
-                        />
-                        <input
-                          type="text"
-                          value={inlineVideoNote}
-                          onChange={(e) => setInlineVideoNote(e.target.value)}
-                          placeholder="Short walkthrough caption (optional)"
-                          className="rounded-lg border border-[#C5CBD9] bg-white px-2.5 py-1.5 text-xs text-[#111118] focus:border-[#6E32F5] focus:outline-none"
-                        />
-                      </div>
-                      <div className="flex flex-wrap items-center gap-2">
-                        <input
-                          type="url"
-                          value={inlineVideoUrl}
-                          onChange={(e) => setInlineVideoUrl(e.target.value)}
-                          placeholder="Paste YouTube URL or upload MP4..."
-                          className="min-w-[200px] flex-1 rounded-lg border border-[#C5CBD9] bg-white px-2.5 py-1.5 text-xs text-[#111118] focus:border-[#6E32F5] focus:outline-none"
-                        />
-                        <label className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-[#C5B3FB] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#5D26D9] hover:bg-[#F3ECFF]">
-                          {inlineUploading ? (
-                            <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                          ) : (
-                            <Upload className="h-3.5 w-3.5" />
-                          )}
-                          Upload MP4
+                      {activeHtmlPage ? (
+                        <>
+                          <div className="grid gap-2 sm:grid-cols-2">
+                            <input
+                              type="text"
+                              value={inlineVideoTitle}
+                              onChange={(e) => setInlineVideoTitle(e.target.value)}
+                              placeholder="Video block title"
+                              className="rounded-lg border border-[#C5CBD9] bg-white px-2.5 py-1.5 text-xs text-[#111118] focus:border-[#6E32F5] focus:outline-none"
+                            />
+                            <input
+                              type="text"
+                              value={inlineVideoNote}
+                              onChange={(e) => setInlineVideoNote(e.target.value)}
+                              placeholder="Short walkthrough caption (optional)"
+                              className="rounded-lg border border-[#C5CBD9] bg-white px-2.5 py-1.5 text-xs text-[#111118] focus:border-[#6E32F5] focus:outline-none"
+                            />
+                          </div>
+                          <div className="flex flex-wrap items-center gap-2">
+                            <input
+                              type="url"
+                              value={inlineVideoUrl}
+                              onChange={(e) => setInlineVideoUrl(e.target.value)}
+                              placeholder="Paste YouTube URL or upload MP4..."
+                              className="min-w-[200px] flex-1 rounded-lg border border-[#C5CBD9] bg-white px-2.5 py-1.5 text-xs text-[#111118] focus:border-[#6E32F5] focus:outline-none"
+                            />
+                            <label className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-[#C5B3FB] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#5D26D9] hover:bg-[#F3ECFF]">
+                              {inlineUploading ? (
+                                <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                              ) : (
+                                <Upload className="h-3.5 w-3.5" />
+                              )}
+                              Upload MP4
+                              <input
+                                type="file"
+                                accept="video/*,.mp4,.webm,.mov"
+                                onChange={(e) => handleInlineUploadVideo(e, activeHtmlPage.id)}
+                                className="hidden"
+                              />
+                            </label>
+                            <button
+                              type="button"
+                              onClick={() => handleInsertVideoIntoArticle(activeHtmlPage.id)}
+                              className="rounded-lg bg-[#6E32F5] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#5B24D6]"
+                            >
+                              Insert Block
+                            </button>
+                          </div>
+                        </>
+                      ) : (
+                        <div className="flex flex-wrap items-center gap-2">
                           <input
-                            type="file"
-                            accept="video/*,.mp4,.webm,.mov"
-                            onChange={(e) => handleInlineUploadVideo(e, activeHtmlPage.id)}
-                            className="hidden"
+                            type="url"
+                            value={standaloneVideoUrlDraft}
+                            onChange={(e) => setStandaloneVideoUrlDraft(e.target.value)}
+                            placeholder="Optional Video URL (YouTube / Bilibili / Loom / MP4)..."
+                            className="min-w-[200px] flex-1 rounded-lg border border-[#C5CBD9] bg-white px-2.5 py-1.5 text-xs text-[#111118] focus:border-[#6E32F5] focus:outline-none"
                           />
-                        </label>
-                        <button
-                          type="button"
-                          onClick={() => handleInsertVideoIntoArticle(activeHtmlPage.id)}
-                          className="rounded-lg bg-[#6E32F5] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#5B24D6]"
-                        >
-                          Insert Block
-                        </button>
-                      </div>
+                          <label className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-[#C5B3FB] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#5D26D9] hover:bg-[#F3ECFF]">
+                            {standaloneUploadingVideo ? (
+                              <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                            ) : (
+                              <Upload className="h-3.5 w-3.5" />
+                            )}
+                            Upload MP4
+                            <input
+                              type="file"
+                              accept="video/*,.mp4,.webm,.mov"
+                              onChange={handleUploadStandaloneVideo}
+                              className="hidden"
+                            />
+                          </label>
+                        </div>
+                      )}
                     </div>
                   )}
 
@@ -1834,54 +1828,13 @@ function CourseSyllabusContent() {
                           htmlValue={standaloneHtmlDraft}
                           textValue={standaloneContentDraft}
                           minHeightClass="min-h-[50vh]"
+                          hideHtmlSync
                           placeholder="Write your script, outline, talking points, or examples..."
                           onChange={({ html, text }) => {
                             setStandaloneHtmlDraft(html);
                             setStandaloneContentDraft(text);
                           }}
                         />
-                      </div>
-
-                      <div className="flex flex-wrap items-center gap-2">
-                        <input
-                          type="url"
-                          value={standaloneVideoUrlDraft}
-                          onChange={(e) => setStandaloneVideoUrlDraft(e.target.value)}
-                          placeholder="Optional Video URL (YouTube / Bilibili / Loom / MP4)..."
-                          className="min-w-[220px] flex-1 rounded-xl border border-[#C5CBD9] bg-white px-3 py-2 text-xs text-[#111118] focus:border-[#6E32F5] focus:outline-none"
-                        />
-                        <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-[#C5B3FB] bg-white px-3 py-2 text-xs font-semibold text-[#5D26D9] hover:bg-[#F3ECFF]">
-                          {standaloneUploadingVideo ? (
-                            <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                          ) : (
-                            <Upload className="h-3.5 w-3.5" />
-                          )}
-                          Upload MP4
-                          <input
-                            type="file"
-                            accept="video/*,.mp4,.webm,.mov"
-                            onChange={handleUploadStandaloneVideo}
-                            className="hidden"
-                          />
-                        </label>
-                      </div>
-
-                      <div className="flex justify-end gap-2 pt-1">
-                        <button
-                          type="button"
-                          onClick={() => setEditingStandaloneLesson(false)}
-                          className="rounded-xl border border-[#CFD4E0] bg-white px-4 py-2 text-xs font-medium text-[#475467]"
-                        >
-                          Cancel
-                        </button>
-                        <button
-                          type="button"
-                          onClick={handleSaveStandaloneLesson}
-                          className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-700"
-                        >
-                          <Save className="h-3.5 w-3.5" />
-                          Save Lesson
-                        </button>
                       </div>
                     </div>
                   ) : (
@@ -1898,35 +1851,16 @@ function CourseSyllabusContent() {
                         </div>
                       ) : (
                         <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-[#667085]">
-                          <span>暂无正文内容 — 可以直接上传本课 HTML 讲义或手写笔记。</span>
-                          <div className="flex items-center gap-2">
-                            <label
-                              data-testid="empty-lesson-upload-html"
-                              className={`inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-[#6E32F5] px-3.5 py-2 font-semibold text-white transition hover:bg-[#5E1FE5] ${
-                                uploadingLessonHtml ? 'pointer-events-none opacity-60' : ''
-                              }`}
-                            >
-                              {uploadingLessonHtml ? (
-                                <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                              ) : (
-                                <Upload className="h-3.5 w-3.5" />
-                              )}
-                              {uploadingLessonHtml ? 'Uploading...' : '上传 HTML 讲义'}
-                              <input
-                                type="file"
-                                accept=".html,.htm"
-                                onChange={handleUploadLessonHtml}
-                                className="hidden"
-                              />
-                            </label>
-                            <button
-                              type="button"
-                              onClick={openStandaloneEditor}
-                              className="rounded-xl border border-[#D4D8E4] bg-white px-3 py-2 font-semibold text-[#344054] hover:border-[#6E32F5] hover:text-[#6E32F5]"
-                            >
-                              + 手写笔记
-                            </button>
-                          </div>
+                          <span>暂无正文内容，点击 Edit 开始编辑、上传 HTML 讲义或插入视频。</span>
+                          <button
+                            type="button"
+                            onClick={openStandaloneEditor}
+                            data-testid="empty-lesson-edit-btn"
+                            className="inline-flex items-center gap-1.5 rounded-xl bg-[#6E32F5] px-3.5 py-2 font-semibold text-white transition hover:bg-[#5E1FE5]"
+                          >
+                            <Edit3 className="h-3.5 w-3.5" />
+                            Edit Lesson
+                          </button>
                         </div>
                       )}
                     </div>

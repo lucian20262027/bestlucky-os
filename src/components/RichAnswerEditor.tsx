@@ -11,6 +11,7 @@ interface RichAnswerEditorProps {
   minHeightClass?: string;
   syncTitle?: string;
   syncModuleTitle?: string;
+  hideHtmlSync?: boolean;
   onChange: (next: { html: string; text: string }) => void;
 }
 
@@ -61,6 +62,7 @@ export function RichAnswerEditor({
   minHeightClass = 'min-h-[260px]',
   syncTitle,
   syncModuleTitle,
+  hideHtmlSync = false,
   onChange,
 }: RichAnswerEditorProps) {
   const editorRef = useRef<HTMLDivElement | null>(null);
@@ -223,29 +225,31 @@ export function RichAnswerEditor({
           Clear
         </button>
 
-        <div className="ml-auto flex items-center">
-          <HtmlSyncWidget
-            compact
-            defaultModuleTitle={syncModuleTitle || 'Interview Notes'}
-            currentRawHtml={htmlValue ?? textValue}
-            onSyncHtml={({ cleanedHtml, rawHtml }) => {
-              const bodyMatch = (cleanedHtml || rawHtml).match(/<body[^>]*>([\s\S]*?)<\/body>/i);
-              const nextHtml = (bodyMatch ? bodyMatch[1] : cleanedHtml || rawHtml).trim();
-              if (editorRef.current) {
-                editorRef.current.innerHTML = nextHtml;
-                emitUpdate();
-              } else {
-                onChange({ html: nextHtml, text: nextHtml.replace(/<[^>]+>/g, ' ').trim() });
-              }
-            }}
-            onPushCurrentToPages={() => ({
-              title: syncTitle || 'Edited Answer Note',
-              moduleTitle: syncModuleTitle || 'Interview Notes',
-              html: editorRef.current?.innerHTML || resolvedInitialHtml,
-              text: (editorRef.current?.innerText ?? textValue).trim(),
-            })}
-          />
-        </div>
+        {!hideHtmlSync && (
+          <div className="ml-auto flex items-center">
+            <HtmlSyncWidget
+              compact
+              defaultModuleTitle={syncModuleTitle || 'Interview Notes'}
+              currentRawHtml={htmlValue ?? textValue}
+              onSyncHtml={({ cleanedHtml, rawHtml }) => {
+                const bodyMatch = (cleanedHtml || rawHtml).match(/<body[^>]*>([\s\S]*?)<\/body>/i);
+                const nextHtml = (bodyMatch ? bodyMatch[1] : cleanedHtml || rawHtml).trim();
+                if (editorRef.current) {
+                  editorRef.current.innerHTML = nextHtml;
+                  emitUpdate();
+                } else {
+                  onChange({ html: nextHtml, text: nextHtml.replace(/<[^>]+>/g, ' ').trim() });
+                }
+              }}
+              onPushCurrentToPages={() => ({
+                title: syncTitle || 'Edited Answer Note',
+                moduleTitle: syncModuleTitle || 'Interview Notes',
+                html: editorRef.current?.innerHTML || resolvedInitialHtml,
+                text: (editorRef.current?.innerText ?? textValue).trim(),
+              })}
+            />
+          </div>
+        )}
       </div>
 
       {/* ContentEditable Area */}
