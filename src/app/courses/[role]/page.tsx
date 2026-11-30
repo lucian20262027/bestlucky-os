@@ -36,6 +36,7 @@ import { RichAnswerEditor } from '@/components/RichAnswerEditor';
 import { TypographyPicker } from '@/components/TypographyPicker';
 import { VideoPlayer } from '@/components/VideoPlayer';
 import { getQuestionById, getQuestionStatus, roleBadgeClasses } from '@/lib/helpers';
+import { extractDocumentText } from '@/lib/doc-parser-client';
 import {
   cleanHtmlForReader,
   extractReadableTextFromHtml,
@@ -123,6 +124,7 @@ function CourseSyllabusContent() {
   const [standaloneHtmlDraft, setStandaloneHtmlDraft] = useState<string | undefined>(undefined);
   const [standaloneVideoUrlDraft, setStandaloneVideoUrlDraft] = useState('');
   const [standaloneUploadingVideo, setStandaloneUploadingVideo] = useState(false);
+  const [uploadingLessonHtml, setUploadingLessonHtml] = useState(false);
 
   // HTML article inline editing states
   const [editingInlineArticle, setEditingInlineArticle] = useState(false);
@@ -570,6 +572,38 @@ function CourseSyllabusContent() {
       videoUrl: standaloneVideoUrlDraft.trim() || undefined,
     });
     setEditingStandaloneLesson(false);
+  };
+
+  const handleUploadLessonHtml = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file || !activeEntry || !activeLesson) return;
+    setUploadingLessonHtml(true);
+    try {
+      const res = await extractDocumentText(file);
+      if (res.error || !res.htmlMeta) {
+        setInlineNotice(res.error || 'Please upload a valid .html or .htm file.');
+        return;
+      }
+      const deployed = deployHtmlPage({
+        title: activeLesson.title || res.htmlMeta.title,
+        moduleTitle: activeEntry.moduleTitle || 'Curriculum',
+        fileName: file.name,
+        rawHtml: res.htmlMeta.rawHtml,
+        extractedText: res.htmlMeta.text,
+        designTokens: res.htmlMeta.designTokens,
+        courseTrack: role,
+      });
+      await saveHtmlSnapshot(deployed.id, res.htmlMeta.rawHtml);
+      const excerpt = res.htmlMeta.text.replace(/\s+/g, ' ').slice(0, 140);
+      updateLessonFields(activeEntry.moduleId, activeEntry.subSectionId, activeLesson.id, {
+        htmlPageId: deployed.id,
+        summary: excerpt || activeLesson.summary,
+      });
+      setInlineNotice(`已绑定 HTML 讲义：${file.name}`);
+    } finally {
+      setUploadingLessonHtml(false);
+    }
   };
 
   const reorderModules = (fromId: string, toId: string) => {
@@ -1440,31 +1474,52 @@ function CourseSyllabusContent() {
                     </button>
 
                     {!activeHtmlPage && !activeQuestion && (
-                      <button
-                        type="button"
-                        onClick={() =>
-                          editingStandaloneLesson
-                            ? handleSaveStandaloneLesson()
-                            : openStandaloneEditor()
-                        }
-                        className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold transition ${
-                          editingStandaloneLesson
-                            ? 'bg-emerald-600 text-white hover:bg-emerald-700'
-                            : 'border border-[#D4D8E4] bg-white text-[#111118] hover:border-[#6E32F5] hover:text-[#6E32F5]'
-                        }`}
-                      >
-                        {editingStandaloneLesson ? (
-                          <>
-                            <Save className="h-3.5 w-3.5" />
-                            Save &amp; Done
-                          </>
-                        ) : (
-                          <>
-                            <Edit3 className="h-3.5 w-3.5" />
-                            Edit Content
-                          </>
-                        )}
-                      </button>
+                      <>
+                        <label
+                          data-testid="upload-lesson-html-btn"
+                          className={`inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-[#6E32F5]/40 bg-[#F4F0FF] px-3 py-1.5 text-xs font-semibold text-[#5E1FE5] transition hover:bg-[#EBE3FF] ${
+                            uploadingLessonHtml ? 'pointer-events-none opacity-60' : ''
+                          }`}
+                        >
+                          {uploadingLessonHtml ? (
+                            <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                          ) : (
+                            <Upload className="h-3.5 w-3.5" />
+                          )}
+                          {uploadingLessonHtml ? 'Uploading...' : '上传此课 HTML'}
+                          <input
+                            type="file"
+                            accept=".html,.htm"
+                            onChange={handleUploadLessonHtml}
+                            className="hidden"
+                          />
+                        </label>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            editingStandaloneLesson
+                              ? handleSaveStandaloneLesson()
+                              : openStandaloneEditor()
+                          }
+                          className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold transition ${
+                            editingStandaloneLesson
+                              ? 'bg-emerald-600 text-white hover:bg-emerald-700'
+                              : 'border border-[#D4D8E4] bg-white text-[#111118] hover:border-[#6E32F5] hover:text-[#6E32F5]'
+                          }`}
+                        >
+                          {editingStandaloneLesson ? (
+                            <>
+                              <Save className="h-3.5 w-3.5" />
+                              Save &amp; Done
+                            </>
+                          ) : (
+                            <>
+                              <Edit3 className="h-3.5 w-3.5" />
+                              Edit Content
+                            </>
+                          )}
+                        </button>
+                      </>
                     )}
 
                     {activeHtmlPage && (
@@ -1823,15 +1878,36 @@ function CourseSyllabusContent() {
                           {activeLesson.content || activeLesson.summary}
                         </div>
                       ) : (
-                        <div className="flex items-center justify-between text-xs text-[#667085]">
-                          <span>No written notes in this lesson yet.</span>
-                          <button
-                            type="button"
-                            onClick={openStandaloneEditor}
-                            className="font-semibold text-[#6E32F5] hover:underline"
-                          >
-                            + Write Lesson Content
-                          </button>
+                        <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-[#667085]">
+                          <span>暂无正文内容 — 可以直接上传本课 HTML 讲义或手写笔记。</span>
+                          <div className="flex items-center gap-2">
+                            <label
+                              data-testid="empty-lesson-upload-html"
+                              className={`inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-[#6E32F5] px-3.5 py-2 font-semibold text-white transition hover:bg-[#5E1FE5] ${
+                                uploadingLessonHtml ? 'pointer-events-none opacity-60' : ''
+                              }`}
+                            >
+                              {uploadingLessonHtml ? (
+                                <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                              ) : (
+                                <Upload className="h-3.5 w-3.5" />
+                              )}
+                              {uploadingLessonHtml ? 'Uploading...' : '上传 HTML 讲义'}
+                              <input
+                                type="file"
+                                accept=".html,.htm"
+                                onChange={handleUploadLessonHtml}
+                                className="hidden"
+                              />
+                            </label>
+                            <button
+                              type="button"
+                              onClick={openStandaloneEditor}
+                              className="rounded-xl border border-[#D4D8E4] bg-white px-3 py-2 font-semibold text-[#344054] hover:border-[#6E32F5] hover:text-[#6E32F5]"
+                            >
+                              + 手写笔记
+                            </button>
+                          </div>
                         </div>
                       )}
                     </div>

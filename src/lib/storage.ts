@@ -1,3 +1,4 @@
+import { mergePmAcedSyllabus } from './pm-syllabus-merge';
 import { SEED_COURSES } from './seed-courses';
 import { SEED_KNOWLEDGE_SNIPPETS, SEED_VOCAB_ITEMS } from './seed-knowledge';
 import { SEED_LIBRARY_ITEMS, SEED_QUESTION_NOTES } from './seed-library';
@@ -231,7 +232,10 @@ export function createDefaultState(baseTodayISO?: string): AppState {
       appSecret: '',
       userAccessToken: '',
     },
-    courses: SEED_COURSES,
+    courses: {
+      ...SEED_COURSES,
+      pm: mergePmAcedSyllabus(SEED_COURSES.pm).merged,
+    },
     userGoals: {
       summary:
         "I'm interviewing for FDE, FDPM, AI PM, Operations, Program Manager, Consulting & PM roles at",
@@ -302,10 +306,16 @@ export function loadAppState(): AppState {
         ...defaults.larkSettings,
         ...(parsed.larkSettings ?? {}),
       },
-      courses: {
-        ...defaults.courses,
-        ...(parsed.courses && typeof parsed.courses === 'object' ? parsed.courses : {}),
-      },
+      courses: (() => {
+        const rawCourses = {
+          ...defaults.courses,
+          ...(parsed.courses && typeof parsed.courses === 'object' ? parsed.courses : {}),
+        };
+        return {
+          ...rawCourses,
+          pm: mergePmAcedSyllabus(rawCourses.pm).merged,
+        };
+      })(),
       userGoals: {
         ...defaults.userGoals,
         ...(parsed.userGoals ?? {}),
@@ -398,7 +408,13 @@ export function parseImportedState(jsonText: string): AppState | null {
         ? parsed.libraryItems
         : defaults.libraryItems,
       larkSettings: { ...defaults.larkSettings, ...(parsed.larkSettings ?? {}) },
-      courses: { ...defaults.courses, ...(parsed.courses ?? {}) },
+      courses: (() => {
+        const rawCourses = { ...defaults.courses, ...(parsed.courses ?? {}) };
+        return {
+          ...rawCourses,
+          pm: mergePmAcedSyllabus(rawCourses.pm).merged,
+        };
+      })(),
       userGoals: { ...defaults.userGoals, ...(parsed.userGoals ?? {}) },
       practiceDatesISO: Array.isArray(parsed.practiceDatesISO)
         ? parsed.practiceDatesISO
