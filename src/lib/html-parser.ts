@@ -482,8 +482,12 @@ export function cleanHtmlForReader(
     html, body {
       margin: 0 !important;
       padding: 0 !important;
+      height: auto !important;
+      min-height: 0 !important;
+      max-height: none !important;
       background: #ffffff !important;
       overflow-x: hidden !important;
+      overflow-y: visible !important;
     }
     body {
       padding: 24px 32px !important;
@@ -495,6 +499,10 @@ export function cleanHtmlForReader(
     [role="main"] {
       display: block !important;
       grid-template-columns: none !important;
+      height: auto !important;
+      min-height: 0 !important;
+      max-height: none !important;
+      overflow-y: visible !important;
       margin-left: auto !important;
       margin-right: auto !important;
       padding-left: 0 !important;

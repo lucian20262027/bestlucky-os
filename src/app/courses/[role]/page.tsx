@@ -72,6 +72,42 @@ type FocusEditorTarget = {
   textValue: string;
 };
 
+function attachAutoHeightToIframe(iframe: HTMLIFrameElement | null) {
+  if (!iframe) return;
+  const measure = () => {
+    try {
+      const doc = iframe.contentDocument;
+      if (!doc) return;
+      const bodyH = doc.body?.scrollHeight ?? 0;
+      const docH = doc.documentElement?.scrollHeight ?? 0;
+      const nextH = Math.max(560, bodyH, docH) + 32;
+      iframe.style.height = `${nextH}px`;
+    } catch {
+      // ignore cross-origin access errors
+    }
+  };
+
+  measure();
+  try {
+    const doc = iframe.contentDocument;
+    if (!doc) return;
+    const imgs = Array.from(doc.querySelectorAll('img'));
+    imgs.forEach((img) => {
+      if (!img.complete) {
+        img.addEventListener('load', measure, { once: true });
+        img.addEventListener('error', measure, { once: true });
+      }
+    });
+    if (typeof ResizeObserver !== 'undefined' && doc.body) {
+      const ro = new ResizeObserver(measure);
+      ro.observe(doc.body);
+      iframe.addEventListener('unload', () => ro.disconnect(), { once: true });
+    }
+  } catch {
+    // ignore
+  }
+}
+
 function estimateSpeakingStats(text: string): {
   timeLabel: string;
   wordCount: number;
@@ -1945,6 +1981,7 @@ function CourseSyllabusContent() {
                       <iframe
                         ref={inlineIframeRef}
                         title={activeHtmlPage.title}
+                        onLoad={(e) => attachAutoHeightToIframe(e.currentTarget)}
                         srcDoc={
                           cleanHtmlForReader(
                             snapshotHtml && snapshotHtml.length > activeHtmlPage.rawHtml.length
@@ -1954,7 +1991,7 @@ function CourseSyllabusContent() {
                           ).cleanHtml
                         }
                         sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
-                        className="h-[70vh] min-h-[560px] w-full border-0 bg-white"
+                        className="min-h-[560px] w-full border-0 bg-white"
                       />
                     </div>
                   ) : activeQuestion ? (
@@ -2175,9 +2212,10 @@ function CourseSyllabusContent() {
                             </div>
                             <iframe
                               title={extraPage.title}
+                              onLoad={(e) => attachAutoHeightToIframe(e.currentTarget)}
                               srcDoc={cleanHtmlForReader(extraPage.rawHtml).cleanHtml}
                               sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
-                              className="h-[60vh] min-h-[420px] w-full border-0 bg-white"
+                              className="min-h-[420px] w-full border-0 bg-white"
                             />
                           </div>
                         );
