@@ -367,12 +367,49 @@ export function loadAppState(): AppState {
   }
 }
 
+function compactStateForLocalStorage(state: AppState, aggressive: boolean): AppState {
+  return {
+    ...state,
+    deployedHtmlPages: (state.deployedHtmlPages ?? []).map((p) => ({
+      ...p,
+      // Full lossless HTML is already persisted in IndexedDB (html-snapshot-db) & R2
+      rawHtml: aggressive
+        ? ''
+        : p.rawHtml.length > 15_000
+          ? ''
+          : p.rawHtml,
+      extractedText: aggressive
+        ? (p.extractedText ?? '').slice(0, 2_000)
+        : (p.extractedText ?? '').slice(0, 12_000),
+    })),
+  };
+}
+
 export function saveAppState(state: AppState): void {
   if (typeof window === 'undefined') return;
   try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    const serialized = JSON.stringify(state);
+    if (serialized.length <= 3_400_000) {
+      window.localStorage.setItem(STORAGE_KEY, serialized);
+      return;
+    }
   } catch {
-    // Ignore storage quota errors cleanly
+    // Fall through to compacted save
+  }
+
+  try {
+    const compact = compactStateForLocalStorage(state, false);
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(compact));
+    return;
+  } catch {
+    // Fall through to aggressive compacted save
+  }
+
+  try {
+    const aggressive = compactStateForLocalStorage(state, true);
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(aggressive));
+  } catch {
+    // Ignore unrecoverable storage quota errors cleanly
   }
 }
 

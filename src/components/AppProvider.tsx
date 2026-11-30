@@ -128,52 +128,93 @@ function appendTodayDate(dates: string[]): string[] {
 }
 
 function compactStateForCloudSync(nextState: AppState): AppState {
-  const rawPayload = JSON.stringify({ workspaceId: 'lucian-main', state: nextState });
-  if (rawPayload.length <= 3_200_000 || !nextState.deployedHtmlPages?.length) {
+  const MAX_SAFE_CLOUD_BYTES = 2_800_000;
+  const payloadSize = (s: AppState) =>
+    JSON.stringify({ workspaceId: 'lucian-main', state: s }).length;
+
+  if (payloadSize(nextState) <= MAX_SAFE_CLOUD_BYTES) {
     return nextState;
   }
 
-  // First pass: strip external scripts/shells from large HTML pages while preserving embedded images
+  // Pass 1: strip external scripts/shells from large HTML pages while preserving embedded images
   let compacted: AppState = {
     ...nextState,
-    deployedHtmlPages: nextState.deployedHtmlPages.map((p) => {
-      if (p.rawHtml.length <= 120_000) return p;
-      const cleaned = cleanHtmlForReader(p.rawHtml).cleanHtml;
+    deployedHtmlPages: (nextState.deployedHtmlPages ?? []).map((p) => {
+      if (p.rawHtml.length <= 80_000) return p;
       return {
         ...p,
-        rawHtml: cleaned,
+        rawHtml: cleanHtmlForReader(p.rawHtml).cleanHtml,
       };
     }),
   };
 
-  if (JSON.stringify({ workspaceId: 'lucian-main', state: compacted }).length <= 3_800_000) {
+  if (payloadSize(compacted) <= MAX_SAFE_CLOUD_BYTES) {
     return compacted;
   }
 
-  // Second pass: trim only huge >120KB inline data URIs if payload still exceeds Vercel 4.5MB limit
+  // Pass 2: trim large inline data URIs (>40KB) in deployedHtmlPages
   compacted = {
     ...compacted,
-    deployedHtmlPages: compacted.deployedHtmlPages?.map((p) => ({
+    deployedHtmlPages: (compacted.deployedHtmlPages ?? []).map((p) => ({
       ...p,
-      rawHtml: p.rawHtml.replace(/data:image\/[^"')\s]{120000,}/gi, ''),
+      rawHtml: p.rawHtml.replace(/data:image\/[^"')\s]{40000,}/gi, ''),
     })),
   };
 
-  if (JSON.stringify({ workspaceId: 'lucian-main', state: compacted }).length <= 3_800_000) {
+  if (payloadSize(compacted) <= MAX_SAFE_CLOUD_BYTES) {
     return compacted;
   }
 
-  // Final pass: cap oversized rawHtml snapshots in cloud backup while keeping extractedText intact
+  // Pass 3: cap oversized rawHtml snapshots (>60KB) while keeping extractedText intact
   compacted = {
     ...compacted,
-    deployedHtmlPages: compacted.deployedHtmlPages?.map((p) => ({
+    deployedHtmlPages: (compacted.deployedHtmlPages ?? []).map((p) => ({
       ...p,
       rawHtml:
-        p.rawHtml.length > 220_000
-          ? `<article><h1>${p.title}</h1><p>${p.extractedText.replace(/\n/g, '</p><p>')}</p></article>`
+        p.rawHtml.length > 60_000
+          ? `<article><h1>${p.title}</h1><p>${(p.extractedText ?? '').slice(0, 8_000).replace(/\n/g, '</p><p>')}</p></article>`
           : p.rawHtml,
     })),
   };
+
+  if (payloadSize(compacted) <= MAX_SAFE_CLOUD_BYTES) {
+    return compacted;
+  }
+
+  // Pass 4: offload rawHtml completely (full HTML lives in R2 + IndexedDB) & cap extractedText
+  // so 32–200+ HTML pages always sync under Vercel's 4.5MB Serverless Function limit
+  compacted = {
+    ...compacted,
+    deployedHtmlPages: (compacted.deployedHtmlPages ?? []).map((p) => ({
+      ...p,
+      rawHtml: '',
+      extractedText: (p.extractedText ?? '').slice(0, 4_000),
+    })),
+  };
+
+  if (payloadSize(compacted) <= MAX_SAFE_CLOUD_BYTES) {
+    return compacted;
+  }
+
+  // Pass 5: last-resort strip of huge inline base64 images inside questionNotes/courses
+  const stripBase64 = (val?: string) =>
+    val ? val.replace(/data:image\/[^"')\s]{30000,}/gi, '') : val;
+  compacted = {
+    ...compacted,
+    questionNotes: Object.fromEntries(
+      Object.entries(compacted.questionNotes ?? {}).map(([k, v]) => [
+        k,
+        {
+          ...v,
+          modelAnswerHtml: stripBase64(v.modelAnswerHtml),
+          myAnswerHtml: stripBase64(v.myAnswerHtml),
+          pitch60sHtml: stripBase64(v.pitch60sHtml),
+          personalNotesHtml: stripBase64(v.personalNotesHtml),
+        },
+      ])
+    ),
+  };
+
   return compacted;
 }
 
