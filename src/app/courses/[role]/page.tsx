@@ -189,6 +189,9 @@ function CourseSyllabusContent() {
   const [qaKind, setQaKind] = useState<'lesson' | 'question' | 'video'>('lesson');
   const [qaTitle, setQaTitle] = useState('');
   const [qaContent, setQaContent] = useState('');
+  const [qaContentHtml, setQaContentHtml] = useState<string | undefined>(undefined);
+  const [qaHtmlPageId, setQaHtmlPageId] = useState<string | undefined>(undefined);
+  const [qaHtmlPageTitle, setQaHtmlPageTitle] = useState<string | undefined>(undefined);
   const [qaVideoUrl, setQaVideoUrl] = useState('');
   const [qaLocalMediaId, setQaLocalMediaId] = useState<string | undefined>(undefined);
   const [qaLocalMediaName, setQaLocalMediaName] = useState<string | undefined>(undefined);
@@ -474,6 +477,9 @@ function CourseSyllabusContent() {
     setQaKind('lesson');
     setQaTitle('');
     setQaContent('');
+    setQaContentHtml(undefined);
+    setQaHtmlPageId(undefined);
+    setQaHtmlPageTitle(undefined);
     setQaVideoUrl('');
     setQaLocalMediaId(undefined);
     setQaLocalMediaName(undefined);
@@ -586,11 +592,13 @@ function CourseSyllabusContent() {
       title: qaTitle.trim(),
       kind: qaKind,
       questionId,
+      htmlPageId: qaHtmlPageId,
       videoUrl: qaVideoUrl.trim() || undefined,
       localMediaId: qaLocalMediaId,
       localMediaName: qaLocalMediaName,
       extraVideos: cleanedExtras.length > 0 ? cleanedExtras : undefined,
       content: cleanContent || undefined,
+      contentHtml: qaContentHtml,
       summary: summaryExcerpt || undefined,
       completed: false,
       published: true,
@@ -2932,7 +2940,7 @@ function CourseSyllabusContent() {
         >
           <form
             onSubmit={handleSubmitQuickAddModal}
-            className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[#D2D6E2] bg-white p-6 shadow-2xl"
+            className="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-[#D2D6E2] bg-white p-6 shadow-2xl"
           >
             <div className="flex items-center justify-between border-b border-[#ECEEF4] pb-3">
               <div>
@@ -3035,6 +3043,55 @@ function CourseSyllabusContent() {
                 />
               </div>
 
+              {/* 图三同款 HTML 同步与编辑面板 */}
+              <div
+                className="space-y-2 rounded-xl border border-[#C5B3FB] bg-[#F7F4FF] p-3"
+                data-testid="qa-html-sync-panel"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <span className="font-semibold text-[#5D26D9]">
+                    可直接上传/同步 HTML 讲义，或在下方直接富文本编辑
+                  </span>
+                  {qaHtmlPageId && (
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700 border border-emerald-200">
+                      已绑定：{qaHtmlPageTitle || 'HTML 讲义'}
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setQaHtmlPageId(undefined);
+                          setQaHtmlPageTitle(undefined);
+                        }}
+                        className="ml-1 text-emerald-800 hover:underline"
+                      >
+                        解除
+                      </button>
+                    </span>
+                  )}
+                </div>
+                <HtmlSyncWidget
+                  linkedPageId={qaHtmlPageId}
+                  currentRawHtml={qaContentHtml || qaContent}
+                  defaultModuleTitle={
+                    course.modules.find((m) => m.id === qaModuleId)?.title || 'Curriculum'
+                  }
+                  onSyncHtml={({ page, cleanedHtml, extractedText }) => {
+                    setQaHtmlPageId(page.id);
+                    setQaHtmlPageTitle(page.title);
+                    if (!qaTitle.trim()) setQaTitle(page.title);
+                    const bodyMatch = cleanedHtml.match(/<body[^>]*>([\s\S]*?)<\/body>/i);
+                    setQaContentHtml((bodyMatch ? bodyMatch[1] : cleanedHtml).trim());
+                    setQaContent(extractedText);
+                  }}
+                  onPushCurrentToPages={() => ({
+                    title: qaTitle.trim() || 'New Course Lesson',
+                    moduleTitle:
+                      course.modules.find((m) => m.id === qaModuleId)?.title || 'Curriculum',
+                    html: qaContentHtml || `<p>${qaContent}</p>`,
+                    text: qaContent || qaTitle.trim(),
+                  })}
+                />
+              </div>
+
               <div>
                 <div className="mb-1 flex items-center justify-between">
                   <label className="font-semibold text-[#344054]">
@@ -3045,16 +3102,26 @@ function CourseSyllabusContent() {
                     {estimateSpeakingStats(qaContent).wordCount} words
                   </span>
                 </div>
-                <textarea
-                  value={qaContent}
-                  onChange={(e) => setQaContent(e.target.value)}
-                  placeholder={
-                    qaKind === 'question'
-                      ? 'Write the interview question prompt...'
-                      : 'Write talking points, verbatim script, or checklist...'
-                  }
-                  className="min-h-[34vh] w-full resize-y rounded-xl border border-[#C5CBD9] bg-white p-3.5 text-[14px] leading-[1.7] text-[#111118] focus:border-[#6E32F5] focus:outline-none"
-                />
+                {qaKind === 'question' ? (
+                  <textarea
+                    value={qaContent}
+                    onChange={(e) => setQaContent(e.target.value)}
+                    placeholder="Write the interview question prompt..."
+                    className="min-h-[26vh] w-full resize-y rounded-xl border border-[#C5CBD9] bg-white p-3.5 text-[14px] leading-[1.7] text-[#111118] focus:border-[#6E32F5] focus:outline-none"
+                  />
+                ) : (
+                  <RichAnswerEditor
+                    htmlValue={qaContentHtml}
+                    textValue={qaContent}
+                    minHeightClass="min-h-[24vh]"
+                    hideHtmlSync
+                    placeholder="Write talking points, verbatim script, or checklist..."
+                    onChange={({ html, text }) => {
+                      setQaContentHtml(html);
+                      setQaContent(text);
+                    }}
+                  />
+                )}
               </div>
 
               <div className="space-y-2">
