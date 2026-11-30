@@ -1,8 +1,15 @@
 import type { Metadata } from 'next';
+import { Inter } from 'next/font/google';
 import { Suspense } from 'react';
 import './globals.css';
 import { AppProvider } from '@/components/AppProvider';
 import { AppShell } from '@/components/AppShell';
+
+const inter = Inter({
+  subsets: ['latin'],
+  variable: '--font-inter',
+  display: 'swap',
+});
 
 export const metadata: Metadata = {
   title: 'BestLucky OS — Personal Interview Workbench (FDE · FDPM · AI PM · PM · Ops · PgM · Consulting)',
@@ -16,7 +23,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="h-full antialiased">
+    <html lang="en" className={`${inter.variable} h-full antialiased`}>
       <body className="min-h-full bg-[var(--canvas)] text-[var(--ink-primary)]">
         <Suspense fallback={<div className="min-h-screen bg-[var(--canvas)]" />}>
           <AppProvider>
