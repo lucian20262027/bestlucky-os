@@ -12,7 +12,6 @@ import {
   Shield,
   Zap,
 } from 'lucide-react';
-import { AffirmationVideoStrip } from '@/components/AffirmationVideoStrip';
 import { useApp } from '@/components/AppProvider';
 import { QuickLaunchDock } from '@/components/QuickLaunchDock';
 import { TodoWorkspacePanel } from '@/components/TodoWorkspacePanel';
@@ -48,7 +47,6 @@ export default function DashboardPage() {
     updateTodo,
     toggleTodo,
     deleteTodo,
-    updateAffirmationVideos,
   } = useApp();
 
   const [quoteOffset, setQuoteOffset] = useState(0);
@@ -135,7 +133,7 @@ export default function DashboardPage() {
   const topTargetApps = useMemo(() => {
     return [...state.applications]
       .sort((a, b) => STAGE_RANK[b.stage] - STAGE_RANK[a.stage])
-      .slice(0, 3);
+      .slice(0, 4);
   }, [state.applications]);
 
   return (
@@ -301,10 +299,10 @@ export default function DashboardPage() {
         </Link>
       </div>
 
-      {/* Row 3: 12-Column Split Command Workspace */}
+      {/* Row 3: Clean 12-Column Split Workspace */}
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-12">
-        {/* Left 7 Columns: Prep Action Queue + Quick Launchpad */}
-        <div className="space-y-6 xl:col-span-7">
+        {/* Left 7 Columns: To-Do Workspace */}
+        <div className="xl:col-span-7">
           <TodoWorkspacePanel
             mounted={mounted}
             todayISO={todayISO}
@@ -314,19 +312,12 @@ export default function DashboardPage() {
             onToggleTodo={toggleTodo}
             onDeleteTodo={deleteTodo}
           />
-          <QuickLaunchDock />
         </div>
 
-        {/* Right 5 Columns: Compact Mindset Stage + Active Target Loops */}
-        <div className="space-y-6 xl:col-span-5">
-          <AffirmationVideoStrip
-            compact
-            videos={state.affirmationVideos}
-            onSaveVideos={updateAffirmationVideos}
-          />
-
+        {/* Right 5 Columns: Active Target Loops */}
+        <div className="xl:col-span-5">
           {/* Active Target Loops Snapshot */}
-          <section className="rounded-2xl border border-[#ECECF2] bg-white p-5 shadow-2xs">
+          <section className="h-full rounded-2xl border border-[#ECECF2] bg-white p-5 shadow-2xs">
             <div className="flex items-center justify-between border-b border-[#F2F2F7] pb-3">
               <div>
                 <h2 className="text-sm font-semibold text-[#111118]">Active Target Loops</h2>
@@ -405,6 +396,9 @@ export default function DashboardPage() {
           </section>
         </div>
       </div>
+
+      {/* Row 4: Full-Width Quick Launchpad */}
+      <QuickLaunchDock />
     </div>
   );
 }
