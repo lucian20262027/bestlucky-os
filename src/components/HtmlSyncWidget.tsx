@@ -36,6 +36,7 @@ interface HtmlSyncWidgetProps {
   defaultModuleTitle?: string;
   compact?: boolean;
   onSyncHtml: (payload: HtmlSyncPayload) => void;
+  onAppendHtml?: (payload: HtmlSyncPayload) => void;
   onPushCurrentToPages?: () => {
     title: string;
     moduleTitle?: string;
@@ -50,6 +51,7 @@ export function HtmlSyncWidget({
   defaultModuleTitle = 'Imported Web Guides',
   compact = false,
   onSyncHtml,
+  onAppendHtml,
   onPushCurrentToPages,
 }: HtmlSyncWidgetProps) {
   const { state, deployHtmlPage, updateHtmlPage, syncThemeFromHtml } = useApp();
@@ -101,52 +103,81 @@ export function HtmlSyncWidget({
     return raw;
   };
 
-  const handleUploadFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
+  const handleUploadFile = async (
+    e: React.ChangeEvent<HTMLInputElement>,
+    mode: 'replace' | 'append' = 'replace'
+  ) => {
+    const files = Array.from(e.target.files ?? []);
     e.target.value = '';
-    if (!file) return;
+    if (files.length === 0) return;
     setUploading(true);
     setNotice('');
     try {
-      const res = await extractDocumentText(file);
-      if (res.error || !res.htmlMeta) {
-        setNotice(res.error || '请上传有效的 .html / .htm 文件');
-        return;
+      let lastTitle = '';
+      let count = 0;
+      for (const file of files) {
+        const res = await extractDocumentText(file);
+        if (res.error || !res.htmlMeta) {
+          setNotice(res.error || '请上传有效的 .html / .htm 文件');
+          continue;
+        }
+        const created = deployHtmlPage({
+          title: res.htmlMeta.title,
+          moduleTitle: linkedPage?.moduleTitle || defaultModuleTitle,
+          fileName: file.name,
+          rawHtml: res.htmlMeta.rawHtml,
+          extractedText: res.htmlMeta.text,
+          designTokens: res.htmlMeta.designTokens,
+        });
+        await saveHtmlSnapshot(created.id, res.htmlMeta.rawHtml);
+        const { cleanHtml: cleanedHtml } = cleanHtmlForReader(res.htmlMeta.rawHtml);
+        const payload: HtmlSyncPayload = {
+          page: created,
+          rawHtml: res.htmlMeta.rawHtml,
+          cleanedHtml,
+          extractedText: res.htmlMeta.text,
+        };
+        if (mode === 'append' && onAppendHtml) {
+          onAppendHtml(payload);
+        } else {
+          onSyncHtml(payload);
+        }
+        lastTitle = created.title;
+        count += 1;
       }
-      const created = deployHtmlPage({
-        title: res.htmlMeta.title,
-        moduleTitle: linkedPage?.moduleTitle || defaultModuleTitle,
-        fileName: file.name,
-        rawHtml: res.htmlMeta.rawHtml,
-        extractedText: res.htmlMeta.text,
-        designTokens: res.htmlMeta.designTokens,
-      });
-      await saveHtmlSnapshot(created.id, res.htmlMeta.rawHtml);
-      const { cleanHtml: cleanedHtml } = cleanHtmlForReader(res.htmlMeta.rawHtml);
-      onSyncHtml({
-        page: created,
-        rawHtml: res.htmlMeta.rawHtml,
-        cleanedHtml,
-        extractedText: res.htmlMeta.text,
-      });
-      setNotice(`已上传并同步：${created.title}`);
+      if (count > 0) {
+        setNotice(
+          mode === 'append'
+            ? `已追加 ${count} 个 HTML：${lastTitle}`
+            : `已上传并同步：${lastTitle}`
+        );
+      }
     } finally {
       setUploading(false);
     }
   };
 
-  const handlePickExistingPage = async (page: DeployedHtmlPage) => {
+  const handlePickExistingPage = async (
+    page: DeployedHtmlPage,
+    mode: 'replace' | 'append' = 'replace'
+  ) => {
     const rawHtml = await resolvePageHtml(page);
     const { cleanHtml: cleanedHtml } = cleanHtmlForReader(rawHtml);
     const extractedText = page.extractedText || extractReadableTextFromHtml(rawHtml).text;
-    onSyncHtml({
+    const payload: HtmlSyncPayload = {
       page,
       rawHtml,
       cleanedHtml,
       extractedText,
-    });
+    };
+    if (mode === 'append' && onAppendHtml) {
+      onAppendHtml(payload);
+      setNotice(`已追加 HTML：${page.title}`);
+    } else {
+      onSyncHtml(payload);
+      setNotice(`已从 HTML 书库同步：${page.title}`);
+    }
     setPickerOpen(false);
-    setNotice(`已从 HTML 书库同步：${page.title}`);
   };
 
   const handleSyncTheme = (page: DeployedHtmlPage) => {
@@ -266,10 +297,35 @@ export function HtmlSyncWidget({
         <input
           type="file"
           accept=".html,.htm"
-          onChange={handleUploadFile}
+          onChange={(e) => void handleUploadFile(e, 'replace')}
           className="hidden"
         />
       </label>
+
+      {/* + Add HTML (append multiple HTML files) */}
+      {onAppendHtml && (
+        <label
+          data-testid="html-sync-add-btn"
+          title="追加多个 HTML 文件到当前章节/编辑区"
+          className={`inline-flex cursor-pointer items-center gap-1 whitespace-nowrap rounded-lg border border-[#6E32F5]/40 bg-[#6E32F5] px-2.5 py-1 text-xs font-semibold text-white transition hover:bg-[#5B24D6] ${
+            uploading ? 'pointer-events-none opacity-60' : ''
+          }`}
+        >
+          {uploading ? (
+            <Loader2 className="h-3 w-3 animate-spin" />
+          ) : (
+            <span className="font-bold leading-none">+</span>
+          )}
+          Add HTML
+          <input
+            type="file"
+            accept=".html,.htm"
+            multiple
+            onChange={(e) => void handleUploadFile(e, 'append')}
+            className="hidden"
+          />
+        </label>
+      )}
 
       {/* Pick & Sync from Deployed HTML Pages */}
       <button
@@ -442,12 +498,21 @@ export function HtmlSyncWidget({
                     <div className="mt-3 flex flex-wrap items-center gap-1.5 pt-2 border-t border-[#F2F4F7]">
                       <button
                         type="button"
-                        onClick={() => void handlePickExistingPage(page)}
+                        onClick={() => void handlePickExistingPage(page, 'replace')}
                         className="inline-flex flex-1 items-center justify-center gap-1 rounded-lg bg-[#111118] px-3 py-1.5 text-xs font-semibold text-white hover:opacity-90"
                       >
                         <RefreshCw className="h-3 w-3" />
                         同步到当前编辑
                       </button>
+                      {onAppendHtml && (
+                        <button
+                          type="button"
+                          onClick={() => void handlePickExistingPage(page, 'append')}
+                          className="inline-flex items-center gap-1 rounded-lg bg-[#6E32F5] px-2.5 py-1.5 text-xs font-semibold text-white hover:bg-[#5B24D6]"
+                        >
+                          + 追加
+                        </button>
+                      )}
                       <button
                         type="button"
                         onClick={() => handleSyncTheme(page)}

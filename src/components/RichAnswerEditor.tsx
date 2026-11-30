@@ -241,6 +241,18 @@ export function RichAnswerEditor({
                   onChange({ html: nextHtml, text: nextHtml.replace(/<[^>]+>/g, ' ').trim() });
                 }
               }}
+              onAppendHtml={({ page, cleanedHtml, rawHtml }) => {
+                const bodyMatch = (cleanedHtml || rawHtml).match(/<body[^>]*>([\s\S]*?)<\/body>/i);
+                const appendedBody = (bodyMatch ? bodyMatch[1] : cleanedHtml || rawHtml).trim();
+                const sectionHtml = `<hr /><h3>${page.title}</h3>${appendedBody}`;
+                if (editorRef.current) {
+                  editorRef.current.innerHTML = `${editorRef.current.innerHTML}${sectionHtml}`;
+                  emitUpdate();
+                } else {
+                  const combined = `${htmlValue ?? ''}${sectionHtml}`;
+                  onChange({ html: combined, text: combined.replace(/<[^>]+>/g, ' ').trim() });
+                }
+              }}
               onPushCurrentToPages={() => ({
                 title: syncTitle || 'Edited Answer Note',
                 moduleTitle: syncModuleTitle || 'Interview Notes',

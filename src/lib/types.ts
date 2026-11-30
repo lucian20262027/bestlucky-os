@@ -275,6 +275,7 @@ export interface CourseLessonItem {
   kind: 'lesson' | 'video' | 'question';
   questionId?: string;
   htmlPageId?: string;
+  extraHtmlPageIds?: string[];
   videoUrl?: string;
   localMediaId?: string;
   localMediaName?: string;

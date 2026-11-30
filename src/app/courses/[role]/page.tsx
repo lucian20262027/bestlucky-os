@@ -192,6 +192,7 @@ function CourseSyllabusContent() {
   const [qaContentHtml, setQaContentHtml] = useState<string | undefined>(undefined);
   const [qaHtmlPageId, setQaHtmlPageId] = useState<string | undefined>(undefined);
   const [qaHtmlPageTitle, setQaHtmlPageTitle] = useState<string | undefined>(undefined);
+  const [qaExtraHtmlPages, setQaExtraHtmlPages] = useState<{ id: string; title: string }[]>([]);
   const [qaVideoUrl, setQaVideoUrl] = useState('');
   const [qaLocalMediaId, setQaLocalMediaId] = useState<string | undefined>(undefined);
   const [qaLocalMediaName, setQaLocalMediaName] = useState<string | undefined>(undefined);
@@ -480,6 +481,7 @@ function CourseSyllabusContent() {
     setQaContentHtml(undefined);
     setQaHtmlPageId(undefined);
     setQaHtmlPageTitle(undefined);
+    setQaExtraHtmlPages([]);
     setQaVideoUrl('');
     setQaLocalMediaId(undefined);
     setQaLocalMediaName(undefined);
@@ -593,6 +595,8 @@ function CourseSyllabusContent() {
       kind: qaKind,
       questionId,
       htmlPageId: qaHtmlPageId,
+      extraHtmlPageIds:
+        qaExtraHtmlPages.length > 0 ? qaExtraHtmlPages.map((p) => p.id) : undefined,
       videoUrl: qaVideoUrl.trim() || undefined,
       localMediaId: qaLocalMediaId,
       localMediaName: qaLocalMediaName,
@@ -1683,6 +1687,37 @@ function CourseSyllabusContent() {
                           setEditingInlineArticle(true);
                           setInlineNotice(`已同步 HTML：${page.title}`);
                         }}
+                        onAppendHtml={({ page, extractedText }) => {
+                          if (!activeEntry) return;
+                          if (!activeLesson.htmlPageId) {
+                            const excerpt = extractedText.replace(/\s+/g, ' ').slice(0, 140);
+                            updateLessonFields(
+                              activeEntry.moduleId,
+                              activeEntry.subSectionId,
+                              activeLesson.id,
+                              {
+                                htmlPageId: page.id,
+                                summary: excerpt || activeLesson.summary,
+                              }
+                            );
+                            setEditingStandaloneLesson(false);
+                            setEditingInlineArticle(true);
+                            setInlineNotice(`已绑定主 HTML：${page.title}`);
+                          } else {
+                            const existingExtras = activeLesson.extraHtmlPageIds ?? [];
+                            if (!existingExtras.includes(page.id) && activeLesson.htmlPageId !== page.id) {
+                              updateLessonFields(
+                                activeEntry.moduleId,
+                                activeEntry.subSectionId,
+                                activeLesson.id,
+                                {
+                                  extraHtmlPageIds: [...existingExtras, page.id],
+                                }
+                              );
+                            }
+                            setInlineNotice(`已追加 HTML 到本课：${page.title}`);
+                          }
+                        }}
                         onPushCurrentToPages={
                           activeHtmlPage
                             ? undefined
@@ -1694,6 +1729,43 @@ function CourseSyllabusContent() {
                               })
                         }
                       />
+                      {activeLesson.extraHtmlPageIds && activeLesson.extraHtmlPageIds.length > 0 && (
+                        <div className="flex flex-wrap items-center gap-1.5 pt-1">
+                          <span className="text-[11px] font-semibold text-[#5D26D9]">
+                            已追加 HTML ({activeLesson.extraHtmlPageIds.length}):
+                          </span>
+                          {activeLesson.extraHtmlPageIds.map((pid) => {
+                            const extraPage = htmlPagesById.get(pid);
+                            return (
+                              <span
+                                key={pid}
+                                className="inline-flex items-center gap-1.5 rounded-full border border-[#D8CEFF] bg-white px-2.5 py-0.5 text-[11px] font-medium text-[#344054]"
+                              >
+                                {extraPage?.title || pid}
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    updateLessonFields(
+                                      activeEntry.moduleId,
+                                      activeEntry.subSectionId,
+                                      activeLesson.id,
+                                      {
+                                        extraHtmlPageIds: activeLesson.extraHtmlPageIds?.filter(
+                                          (id) => id !== pid
+                                        ),
+                                      }
+                                    )
+                                  }
+                                  className="text-rose-500 hover:text-rose-700"
+                                  title="移除此 HTML"
+                                >
+                                  ×
+                                </button>
+                              </span>
+                            );
+                          })}
+                        </div>
+                      )}
                       {activeHtmlPage ? (
                         <>
                           <div className="grid gap-2 sm:grid-cols-2">
@@ -2074,6 +2146,42 @@ function CourseSyllabusContent() {
                           </button>
                         </div>
                       )}
+                    </div>
+                  )}
+
+                  {/* Extra Appended HTML Guides in This Section */}
+                  {activeLesson.extraHtmlPageIds && activeLesson.extraHtmlPageIds.length > 0 && (
+                    <div className="space-y-4" data-testid="lesson-extra-html-pages">
+                      {activeLesson.extraHtmlPageIds.map((pid, idx) => {
+                        const extraPage = htmlPagesById.get(pid);
+                        if (!extraPage) return null;
+                        return (
+                          <div
+                            key={pid}
+                            className="overflow-hidden rounded-xl border border-[#DCE0EA] bg-white"
+                          >
+                            <div className="flex items-center justify-between border-b border-[#ECEEF4] bg-[#F8F9FC] px-4 py-2.5">
+                              <span className="text-xs font-semibold text-[#111118]">
+                                附加讲义 {idx + 1} · {extraPage.title}
+                              </span>
+                              <Link
+                                href={`/pages/${extraPage.id}`}
+                                target="_blank"
+                                className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#5E1FE5] hover:underline"
+                              >
+                                Studio
+                                <ExternalLink className="h-3 w-3" />
+                              </Link>
+                            </div>
+                            <iframe
+                              title={extraPage.title}
+                              srcDoc={cleanHtmlForReader(extraPage.rawHtml).cleanHtml}
+                              sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
+                              className="h-[60vh] min-h-[420px] w-full border-0 bg-white"
+                            />
+                          </div>
+                        );
+                      })}
                     </div>
                   )}
                 </div>
@@ -3082,6 +3190,24 @@ function CourseSyllabusContent() {
                     setQaContentHtml((bodyMatch ? bodyMatch[1] : cleanedHtml).trim());
                     setQaContent(extractedText);
                   }}
+                  onAppendHtml={({ page, cleanedHtml, extractedText }) => {
+                    if (!qaHtmlPageId) {
+                      setQaHtmlPageId(page.id);
+                      setQaHtmlPageTitle(page.title);
+                      if (!qaTitle.trim()) setQaTitle(page.title);
+                      const bodyMatch = cleanedHtml.match(/<body[^>]*>([\s\S]*?)<\/body>/i);
+                      setQaContentHtml((bodyMatch ? bodyMatch[1] : cleanedHtml).trim());
+                      setQaContent(extractedText);
+                    } else if (
+                      page.id !== qaHtmlPageId &&
+                      !qaExtraHtmlPages.some((p) => p.id === page.id)
+                    ) {
+                      setQaExtraHtmlPages((prev) => [
+                        ...prev,
+                        { id: page.id, title: page.title },
+                      ]);
+                    }
+                  }}
                   onPushCurrentToPages={() => ({
                     title: qaTitle.trim() || 'New Course Lesson',
                     moduleTitle:
@@ -3090,6 +3216,30 @@ function CourseSyllabusContent() {
                     text: qaContent || qaTitle.trim(),
                   })}
                 />
+                {qaExtraHtmlPages.length > 0 && (
+                  <div className="flex flex-wrap items-center gap-1.5 pt-1">
+                    <span className="text-[11px] font-semibold text-[#5D26D9]">
+                      已追加 HTML ({qaExtraHtmlPages.length}):
+                    </span>
+                    {qaExtraHtmlPages.map((p) => (
+                      <span
+                        key={p.id}
+                        className="inline-flex items-center gap-1 rounded-full border border-[#D8CEFF] bg-white px-2.5 py-0.5 text-[11px] font-medium text-[#344054]"
+                      >
+                        {p.title}
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setQaExtraHtmlPages((prev) => prev.filter((item) => item.id !== p.id))
+                          }
+                          className="text-rose-500 hover:text-rose-700"
+                        >
+                          ×
+                        </button>
+                      </span>
+                    ))}
+                  </div>
+                )}
               </div>
 
               <div>

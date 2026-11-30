@@ -690,6 +690,16 @@ function StoriesHubContent() {
                       : prev
                   );
                 }}
+                onAppendHtml={({ page, extractedText }) => {
+                  setEditingStory((prev) =>
+                    prev
+                      ? {
+                          ...prev,
+                          situation: `${prev.situation ? `${prev.situation}\n\n` : ''}--- ${page.title} ---\n${extractedText.slice(0, 4000)}`,
+                        }
+                      : prev
+                  );
+                }}
                 onPushCurrentToPages={() => {
                   if (!editingStory.title.trim()) return null;
                   const text = [
