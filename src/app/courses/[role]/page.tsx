@@ -1436,47 +1436,57 @@ function CourseSyllabusContent() {
                   </div>
 
                   <div className="divide-y divide-[#F1F2F7]">
-                    {mod.subSections.map((sub) => {
-                      const isCollapsed = Boolean(collapsedSubs[sub.id]);
-                      const hideSubHeader =
-                        mod.subSections.length === 1 &&
-                        sub.title.trim().toLowerCase() === mod.title.trim().toLowerCase();
-
-                      return (
-                        <div key={sub.id}>
-                          {!hideSubHeader && (
+                    {(() => {
+                      const nonEmptySubs = mod.subSections.filter((s) => s.lessons.length > 0);
+                      if (nonEmptySubs.length === 0) {
+                        return (
+                          <div className="p-2">
                             <button
                               type="button"
-                              onClick={() =>
-                                setCollapsedSubs((prev) => ({
-                                  ...prev,
-                                  [sub.id]: !prev[sub.id],
-                                }))
-                              }
-                              className="flex w-full items-center justify-between gap-2 px-4 py-2 text-left text-xs font-semibold text-[#475467] hover:bg-[#F9FAFC]"
+                              onClick={() => openQuickAddModal(mod.id, mod.subSections[0]?.id)}
+                              className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-dashed border-[#D8DCE8] py-2 text-xs font-medium text-[#667085] hover:border-[#6E32F5] hover:text-[#6E32F5]"
                             >
-                              <span className="truncate">{sub.title}</span>
-                              {isCollapsed ? (
-                                <ChevronRight className="h-3.5 w-3.5 shrink-0 text-[#667085]" />
-                              ) : (
-                                <ChevronDown className="h-3.5 w-3.5 shrink-0 text-[#667085]" />
-                              )}
+                              <Plus className="h-3.5 w-3.5" />
+                              Add lesson
                             </button>
-                          )}
+                          </div>
+                        );
+                      }
 
-                          {!isCollapsed && (
-                            <div className="space-y-0.5 p-1.5">
-                              {sub.lessons.length === 0 ? (
-                                <button
-                                  type="button"
-                                  onClick={() => openQuickAddModal(mod.id, sub.id)}
-                                  className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-dashed border-[#D8DCE8] py-2.5 text-xs font-medium text-[#667085] hover:border-[#6E32F5] hover:text-[#6E32F5]"
-                                >
-                                  <Plus className="h-3.5 w-3.5" />
-                                  Add item to {sub.title}
-                                </button>
-                              ) : (
-                                sub.lessons.map((les) => {
+                      return nonEmptySubs.map((sub) => {
+                        const isCollapsed = Boolean(collapsedSubs[sub.id]);
+                        const subNorm = sub.title.trim().toLowerCase();
+                        const hideSubHeader =
+                          nonEmptySubs.length <= 1 ||
+                          subNorm === mod.title.trim().toLowerCase() ||
+                          subNorm === 'overview' ||
+                          subNorm === 'overview & key prompts';
+
+                        return (
+                          <div key={sub.id}>
+                            {!hideSubHeader && (
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setCollapsedSubs((prev) => ({
+                                    ...prev,
+                                    [sub.id]: !prev[sub.id],
+                                  }))
+                                }
+                                className="flex w-full items-center justify-between gap-2 px-4 py-2 text-left text-xs font-semibold text-[#475467] hover:bg-[#F9FAFC]"
+                              >
+                                <span className="truncate">{sub.title}</span>
+                                {isCollapsed ? (
+                                  <ChevronRight className="h-3.5 w-3.5 shrink-0 text-[#667085]" />
+                                ) : (
+                                  <ChevronDown className="h-3.5 w-3.5 shrink-0 text-[#667085]" />
+                                )}
+                              </button>
+                            )}
+
+                            {!isCollapsed && (
+                              <div className="space-y-0.5 p-1.5">
+                                {sub.lessons.map((les) => {
                                   const isActive = activeLesson?.id === les.id;
                                   const isVideo =
                                     les.kind === 'video' ||
@@ -1534,13 +1544,13 @@ function CourseSyllabusContent() {
                                       </button>
                                     </div>
                                   );
-                                })
-                              )}
-                            </div>
-                          )}
-                        </div>
-                      );
-                    })}
+                                })}
+                              </div>
+                            )}
+                          </div>
+                        );
+                      });
+                    })()}
                   </div>
                 </div>
               );
