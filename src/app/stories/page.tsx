@@ -19,6 +19,7 @@ import {
   X,
 } from 'lucide-react';
 import { useApp } from '@/components/AppProvider';
+import { HtmlSyncWidget } from '@/components/HtmlSyncWidget';
 import { BankHubTabs } from '@/components/BankHubTabs';
 import { LarkImportPanel } from '@/components/LarkImportPanel';
 import { LibraryPanel } from '@/components/LibraryPanel';
@@ -675,6 +676,40 @@ function StoriesHubContent() {
                   className="mt-1 w-full rounded-lg border border-[#ECECF2] px-3 py-2 text-xs focus:border-[#6E32F5] focus:outline-none"
                 />
               </div>
+
+              <HtmlSyncWidget
+                defaultModuleTitle="Story Bank Guides"
+                onSyncHtml={({ page, extractedText }) => {
+                  setEditingStory((prev) =>
+                    prev
+                      ? {
+                          ...prev,
+                          title: prev.title.trim() ? prev.title : page.title,
+                          situation: extractedText.slice(0, 4000) || prev.situation,
+                        }
+                      : prev
+                  );
+                }}
+                onPushCurrentToPages={() => {
+                  if (!editingStory.title.trim()) return null;
+                  const text = [
+                    `Title: ${editingStory.title}`,
+                    `Situation:\n${editingStory.situation}`,
+                    `Task:\n${editingStory.task}`,
+                    `Action:\n${editingStory.action}`,
+                    `Result:\n${editingStory.result}`,
+                  ]
+                    .filter(Boolean)
+                    .join('\n\n');
+                  const html = `<section><h2>Situation</h2><p>${editingStory.situation}</p><h2>Task</h2><p>${editingStory.task}</p><h2>Action</h2><p>${editingStory.action}</p><h2>Result</h2><p>${editingStory.result}</p></section>`;
+                  return {
+                    title: editingStory.title,
+                    moduleTitle: 'Story Bank Guides',
+                    html,
+                    text,
+                  };
+                }}
+              />
 
               <div className="rounded-xl border border-[#ECECF2] bg-[#FAFAFC] p-3">
                 <RoleMultiSelect

@@ -536,6 +536,8 @@ ${question.redFlags.map((r) => `- Avoid: ${r}`).join('\n')}`;
                   htmlValue={notes.modelAnswerHtml}
                   textValue={notes.modelAnswer}
                   minHeightClass="min-h-[340px]"
+                  syncTitle={`${question.title} (Model Answer)`}
+                  syncModuleTitle="Question Bank"
                   placeholder="Click 'Generate AI Draft' above or write a structured model answer..."
                   onChange={({ html, text }) =>
                     markAutoSaved({
@@ -551,6 +553,8 @@ ${question.redFlags.map((r) => `- Avoid: ${r}`).join('\n')}`;
                   htmlValue={notes.myAnswerHtml}
                   textValue={notes.myAnswer}
                   minHeightClass="min-h-[300px]"
+                  syncTitle={`${question.title} (My Answer)`}
+                  syncModuleTitle="Question Bank"
                   placeholder="1. Clarifying assumptions and constraints..."
                   onChange={({ html, text }) =>
                     markAutoSaved({
@@ -566,6 +570,8 @@ ${question.redFlags.map((r) => `- Avoid: ${r}`).join('\n')}`;
                   htmlValue={notes.pitch60sHtml}
                   textValue={notes.pitch60s}
                   minHeightClass="min-h-[220px]"
+                  syncTitle={`${question.title} (60s Pitch)`}
+                  syncModuleTitle="Question Bank"
                   placeholder="Headline recommendation in sentence 1 -> 3 quantified pillars..."
                   onChange={({ html, text }) =>
                     markAutoSaved({
@@ -581,6 +587,8 @@ ${question.redFlags.map((r) => `- Avoid: ${r}`).join('\n')}`;
                   htmlValue={notes.personalNotesHtml}
                   textValue={notes.personalNotes}
                   minHeightClass="min-h-[240px]"
+                  syncTitle={`${question.title} (Notes)`}
+                  syncModuleTitle="Question Bank"
                   placeholder="Personal debrief notes, company twists, or interviewer follow-ups..."
                   onChange={({ html, text }) =>
                     markAutoSaved({

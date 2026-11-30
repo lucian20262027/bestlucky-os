@@ -32,6 +32,7 @@ import {
   X,
 } from 'lucide-react';
 import { useApp } from '@/components/AppProvider';
+import { HtmlSyncWidget } from '@/components/HtmlSyncWidget';
 import { RichAnswerEditor } from '@/components/RichAnswerEditor';
 import { TypographyPicker } from '@/components/TypographyPicker';
 import { VideoPlayer } from '@/components/VideoPlayer';
@@ -1580,6 +1581,24 @@ function CourseSyllabusContent() {
                           <span className="font-medium text-emerald-700">{inlineNotice}</span>
                         )}
                       </div>
+                      <HtmlSyncWidget
+                        linkedPageId={activeHtmlPage.id}
+                        defaultModuleTitle={activeEntry?.moduleTitle}
+                        onSyncHtml={({ page, extractedText }) => {
+                          if (!activeEntry) return;
+                          const excerpt = extractedText.replace(/\s+/g, ' ').slice(0, 140);
+                          updateLessonFields(
+                            activeEntry.moduleId,
+                            activeEntry.subSectionId,
+                            activeLesson.id,
+                            {
+                              htmlPageId: page.id,
+                              summary: excerpt || activeLesson.summary,
+                            }
+                          );
+                          setInlineNotice(`已同步 HTML：${page.title}`);
+                        }}
+                      />
                       <div className="grid gap-2 sm:grid-cols-2">
                         <input
                           type="text"

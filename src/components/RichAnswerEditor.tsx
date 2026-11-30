@@ -2,12 +2,15 @@
 
 import React, { useEffect, useRef } from 'react';
 import { Bold, Eraser, Highlighter, Italic } from 'lucide-react';
+import { HtmlSyncWidget } from '@/components/HtmlSyncWidget';
 
 interface RichAnswerEditorProps {
   htmlValue?: string;
   textValue: string;
   placeholder?: string;
   minHeightClass?: string;
+  syncTitle?: string;
+  syncModuleTitle?: string;
   onChange: (next: { html: string; text: string }) => void;
 }
 
@@ -56,6 +59,8 @@ export function RichAnswerEditor({
   textValue,
   placeholder,
   minHeightClass = 'min-h-[260px]',
+  syncTitle,
+  syncModuleTitle,
   onChange,
 }: RichAnswerEditorProps) {
   const editorRef = useRef<HTMLDivElement | null>(null);
@@ -217,6 +222,30 @@ export function RichAnswerEditor({
           <Eraser className="h-3 w-3" />
           Clear
         </button>
+
+        <div className="ml-auto flex items-center">
+          <HtmlSyncWidget
+            compact
+            defaultModuleTitle={syncModuleTitle || 'Interview Notes'}
+            currentRawHtml={htmlValue ?? textValue}
+            onSyncHtml={({ cleanedHtml, rawHtml }) => {
+              const bodyMatch = (cleanedHtml || rawHtml).match(/<body[^>]*>([\s\S]*?)<\/body>/i);
+              const nextHtml = (bodyMatch ? bodyMatch[1] : cleanedHtml || rawHtml).trim();
+              if (editorRef.current) {
+                editorRef.current.innerHTML = nextHtml;
+                emitUpdate();
+              } else {
+                onChange({ html: nextHtml, text: nextHtml.replace(/<[^>]+>/g, ' ').trim() });
+              }
+            }}
+            onPushCurrentToPages={() => ({
+              title: syncTitle || 'Edited Answer Note',
+              moduleTitle: syncModuleTitle || 'Interview Notes',
+              html: editorRef.current?.innerHTML || resolvedInitialHtml,
+              text: (editorRef.current?.innerText ?? textValue).trim(),
+            })}
+          />
+        </div>
       </div>
 
       {/* ContentEditable Area */}
