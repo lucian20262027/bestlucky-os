@@ -170,7 +170,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     }`;
 
   const sidebarContent = (
-    <div className="flex h-full flex-col justify-between bg-white px-3.5 py-4 text-[#111118]">
+    <div className="flex h-full flex-col justify-between bg-white px-3.5 py-4 font-sans text-[#111118]">
       <div className="min-h-0 flex-1 overflow-y-auto">
         <div className="flex items-center justify-between px-1.5 pb-4">
           <BrandChimeLogo />

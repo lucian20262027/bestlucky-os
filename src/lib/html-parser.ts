@@ -95,7 +95,10 @@ export function extractDesignTokensFromHtml(rawHtml: string): HtmlDesignTokens {
     styleBlocks.match(/(?:body|html|:root)\s*\{[^}]*font-family\s*:\s*([^;}{]+)/i) ??
     styleBlocks.match(/font-family\s*:\s*([^;}{]+)/i);
   if (bodyFontMatch?.[1]) {
-    tokens.fontFamily = cleanFontValue(bodyFontMatch[1]);
+    const cleanedFont = cleanFontValue(bodyFontMatch[1]);
+    if (cleanedFont && !cleanedFont.includes('var(--')) {
+      tokens.fontFamily = cleanedFont;
+    }
   }
 
   // 3. Heading font-family

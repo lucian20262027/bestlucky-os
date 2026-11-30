@@ -1206,8 +1206,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       existingLink.remove();
     }
 
-    if (theme.fontFamily) {
-      root.style.setProperty('--font-sans-stack', theme.fontFamily);
+    const rawFont = theme.fontFamily?.trim();
+    if (rawFont && !rawFont.includes('var(--')) {
+      root.style.setProperty('--font-sans-stack', rawFont);
     } else {
       root.style.removeProperty('--font-sans-stack');
     }

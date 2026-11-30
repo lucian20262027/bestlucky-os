@@ -1404,7 +1404,7 @@ function CourseSyllabusContent() {
           {/* Left Resizable Column: Sticky Syllabus Outline with direct "+ Add" per module */}
           <aside
             data-testid="course-syllabus-sidebar"
-            className="w-full shrink-0 space-y-3 lg:sticky lg:top-6 lg:w-[var(--course-sidebar-width)] lg:max-h-[calc(100vh-4rem)] lg:overflow-y-auto lg:pr-1"
+            className="w-full shrink-0 space-y-3 font-sans lg:sticky lg:top-6 lg:w-[var(--course-sidebar-width)] lg:max-h-[calc(100vh-4rem)] lg:overflow-y-auto lg:pr-1"
           >
             {course.modules.map((mod, mIdx) => {
               const modLessons = mod.subSections.flatMap((s) => s.lessons);
