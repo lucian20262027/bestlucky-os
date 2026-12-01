@@ -8,12 +8,11 @@ export const SUCCESS_STORIES_COURSE: CourseSyllabus = {
     "fontFamily": "sans",
     "fontSize": "2xl"
   },
-  "heroSubtitle": "L7 Principal & AI Lab calibrated behavioral stories — Bomie 360°, Labubu/Pop Mart, BFCM Manila, Top Creators, Brazil Metrics, XFN Conflicts, and System Design.",
+  "heroSubtitle": "Bomie 360° & core L7 Principal behavioral success stories — 1-Shared-Fact-Card + V1 Big Tech / V2 AI Lab dual wrappers.",
   "highlights": [
-    "1-Shared-Fact-Card + V1 Big Tech / V2 AI Lab dual-wrapper architecture",
-    "Bomie 360° Universe + all 6 core behavioral & metric story banks",
-    "10 Loop Lessons enforced: 30s context, 2-metric diet, debrief one-liner",
-    "Fully editable rich text with underline, highlight, HTML sync & YouTube"
+    "Master Routing Matrix, 10 Loop Lessons & Conversational Hooks",
+    "Bomie 360° Universe & 0→1 AI Product stories",
+    "Execution, Crisis & Scale (Labubu, BFCM Manila, Top Creators, 1→8 Cities)"
   ],
   "modules": [
     {
@@ -315,9 +314,29 @@ export const SUCCESS_STORIES_COURSE: CourseSyllabus = {
           ]
         }
       ]
-    },
+    }
+  ],
+  "published": true,
+  "updatedAt": "2026-12-01T13:15:00.000Z"
+};
+
+export const DATA_METRICS_GROWTH_COURSE: CourseSyllabus = {
+  "role": "data-metrics-growth",
+  "editionBadge": "Metrics",
+  "heroTitle": "Data, Metrics & Growth",
+  "heroTitleStyle": {
+    "fontFamily": "sans",
+    "fontSize": "2xl"
+  },
+  "heroSubtitle": "Root-cause metric diagnosis, North Star & A/B experimentation, Subsidy/TDU ROI, and Cold Start loops.",
+  "highlights": [
+    "Brazil CTR Cliff & MAS Week-2 Silent Suppression diagnosis",
+    "Seller Onboarding A/B (60d GMV + ITT/SRM guardrails)",
+    "Subsidy / TDU ROI (2.4x) & 0→1→10 Cold Start prioritization"
+  ],
+  "modules": [
     {
-      "id": "ss-mod-4",
+      "id": "dmg-mod-1",
       "title": "Data, Metrics & Growth",
       "description": "Brazil CTR cliff, MAS Week-2 cliff, Seller Onboarding A/B, Subsidy/TDU ROI, and Cold Start.",
       "titleStyle": {
@@ -326,7 +345,7 @@ export const SUCCESS_STORIES_COURSE: CourseSyllabus = {
       },
       "subSections": [
         {
-          "id": "ss-mod-4-sub-1",
+          "id": "dmg-mod-1-sub-1",
           "title": "Overview",
           "titleStyle": {
             "fontFamily": "sans",
@@ -334,7 +353,7 @@ export const SUCCESS_STORIES_COURSE: CourseSyllabus = {
           },
           "lessons": [
             {
-              "id": "ss-mod-4-les-1",
+              "id": "dmg-mod-1-les-1",
               "title": "Case 9: Brazil Launch — Incomplete Data & 18%→6% CTR Cliff",
               "kind": "lesson",
               "content": "## Case 9: Brazil Launch — Incomplete Data & 18%→6% CTR Cliff\n\n### 1. Fact Card\n- **Company**: TikTok Shop (Brazil 0→1 Launch)\n- **My Role**: Product Lead for Search Discovery\n- **Key Decision**: Shipped a 15% traffic rule-based heuristic instead of waiting 8 weeks for ML data; when ML later caused a 1-day drop, isolated Beauty & Personal Care via raw logs and built category-aware routing.\n- **2-Metric Cap**: Beauty click-through rate dropped **18% → 6% overnight** → recovered to **16%** via isolated Beauty A/B test (holding conversion/returns neutral-positive).\n\n### 2. Main Spoken Answer (~95s)\n> \"During **TikTok Shop's 0-to-1 launch in Brazil**, we wanted to show clickable search suggestions—like *'summer dresses'*—to help shoppers browse. The catch? We had **zero local search history**, and Science said collecting enough data for a real ML model would take 8 weeks—blowing past our Q4 launch window.\n>\n> Instead of waiting for perfect data, I treated it as a reversible test: we shipped a simple rule-based version to just **15% of traffic** with a hard kill switch. Click-through rate hit **18%** in days, giving us enough real signals to train our first ML model.\n>\n> Then came the cliff: right after we turned on the ML model, **overall click-through rate dropped from 18% to 6% in a single day**. Everyone blamed 'novelty wearing off.' I pushed back—novelty fades over weeks, not off a cliff on a Tuesday.\n>\n> *[Pause hook]* I'll pause there—want me to walk through how I dug into the raw logs to find the root cause, or jump straight to the fix?\n>\n> I checked system latency, device split, and user cohorts—all normal. Only when I sliced by **product category** did it jump out: Electronics was fine, while **Beauty dropped from 18% to 6% overnight**. Pulling raw query logs, I saw why: the model understood Electronics terms like *'4K'* or *'Bluetooth,'* but had no idea what Portuguese Beauty terms like *'skin undertone'* meant—so it defaulted to boring generic text like *'popular items.'*\n>\n> We injected Beauty attributes into the pipeline, ran an isolated Beauty test, and recovered click-through rate from **6% back to 16%**—then built category-aware routing so new verticals wouldn't hit the same trap.\n>\n> **Debrief One-Liner**: *When data is missing, run small reversible tests to create it; when a metric falls off a cliff, keep slicing until you find the exact segment that broke.*\"\n\n### 3. Seven High-Frequency Follow-Ups\n1. **Shopper POV**: *\"Imagine searching for foundation shade on a shopping app and the suggestion bar says 'popular items.' You ignore it immediately.\"*\n2. **Convincing Science on 15% Heuristic**: *\"Math, not a guess: power calculation showed 15% gave significance in 5 days without risking 50% of traffic, plus I owned a -5% stop-loss against control.\"*\n3. **Why Not Roll Back Immediately?**: *\"Check blast radius first: systemic failure = instant rollback; localized failure = give myself a 3-day time-box to isolate and fix. Found it in 2 days.\"*\n4. **Adaptive Routing Latency Trade-off**: *\"Adding a category hop risked our latency budget, so we put a quantized classifier at the gateway edge (<8ms, hard 15ms timeout fallback to global model).\"*\n5. **Preventing Clickbait (CTR vs. Conversion)**: *\"Tracked search-to-detail conversion and Order Defect Rate as non-negotiable guardrails—both improved alongside CTR.\"*\n6. **External Factors Check**: *\"5% permanent holdout stayed flat—proving seasonality or competitors weren't the cause.\"*\n7. **What I'd Do Differently**: *\"Mandate a category-metadata readiness checklist before any new vertical enters an ML ranking pipeline.\"*\n\n---",
@@ -343,7 +362,7 @@ export const SUCCESS_STORIES_COURSE: CourseSyllabus = {
               "published": true
             },
             {
-              "id": "ss-mod-4-les-2",
+              "id": "dmg-mod-1-les-2",
               "title": "Case 10: Seller Onboarding — Metric Design, North Star & Rigorous A/B Testing",
               "kind": "lesson",
               "content": "## Case 10: Seller Onboarding — Metric Design, North Star & Rigorous A/B Testing\n\n### 1. Fact Card\n- **Company**: TikTok Shop (U.S. Seller Onboarding)\n- **My Role**: Product Lead for Onboarding & Measurement\n- **Key Decision**: Built a 3-layer metric hierarchy (60-day GMV North Star, Qualified Activation leading metric, and cross-channel guardrails); ran account-level stratified A/B test with SRM checks and intent-to-treat analysis.\n- **2-Metric Cap**: Support tickets dropped **22% across all channels** | Median time-to-activation improved **14 days → 8 days** (catalog quality neutral-positive).\n\n### 2. Main Spoken Answer (~90s)\n> \"When we redesigned **seller onboarding at TikTok Shop**, leadership wanted a self-service portal to cut support tickets. But I worried about a classic false win: *what if sellers just abandon the portal, tickets drop, and nobody actually activates?*\n>\n> So before writing code, I locked in a three-layer measurement framework. Our **North Star** was **60-day new-seller GMV**—proving we created productive sellers, not just form-fillers. Since 60 days is too slow for weekly sprints, our **leading metric** was **qualified activation** (at least one live, policy-cleared product). And our **guardrails** were listing rejection rates and *total* support demand across chat, email, and phone.\n>\n> *[Pause hook]* Would you like me to dive into the A/B test rigor—like stratification and intent-to-treat—or walk straight to how the Looker funnel changed team decisions?\n>\n> On the experiment side, we randomized at the account level, stratified by seller size so a few power sellers couldn't skew the test, checked for sample-ratio mismatch, and analyzed **intent-to-treat**—keeping assigned sellers who ignored the portal in the math so we didn't cherry-pick motivated users.\n>\n> The portal cut **total support tickets by 22%**, compressed median activation from **14 days to 8 days**, and lifted valid catalog uploads **18%** with zero drop in listing quality.\n>\n> **Debrief One-Liner**: *A North Star tells you where you're creating real value; guardrails tell you what you're quietly breaking.*\"\n\n### 3. Key Follow-Ups\n1. **Seller POV**: *\"Looker showed 35% of SMBs abandoned at bulk catalog upload due to cryptic image-size errors. Adding inline previews fixed the real bottleneck.\"*\n2. **True Incrementality**: *\"Measured total support across email, chat, and phone + a 2-week post-test holdout to prove we didn't just hide friction.\"*\n3. **Ops Alignment**: *\"Ops initially wanted 'portal tickets down.' I showed them if tickets just shifted to their email queue, they'd get blamed—total demand protected everyone.\"*\n\n---",
@@ -352,7 +371,7 @@ export const SUCCESS_STORIES_COURSE: CourseSyllabus = {
               "published": true
             },
             {
-              "id": "ss-mod-4-les-3",
+              "id": "dmg-mod-1-les-3",
               "title": "Case 11: MAS Drop — Lagging Metric Diagnosis & Week-2 Cliff",
               "kind": "lesson",
               "content": "## Case 11: MAS Drop — Lagging Metric Diagnosis & Week-2 Cliff\n\n### 1. Fact Card\n- **Company**: TikTok Shop (U.S. Marketplace)\n- **My Role**: Product Lead diagnosing a 5% drop in Monthly Active Sellers (MAS)\n- **Key Decision**: Decomposed aggregate MAS by cohort, GMV tier, and tenure to isolate a Week-2 cliff among new DTC sellers; uncovered silent shadow-banning in raw logs and shipped Fast Pass Creator Pairing + tiered risk sandbox.\n- **2-Metric Cap**: MAS rebounded **+6.4%** | New DTC seller 30-day retention jumped **+22%** (time-to-first-sale **18 days → <5 days**).\n\n### 2. Main Spoken Answer (~95s)\n> \"At **TikTok Shop**, our U.S. **Monthly Active Sellers** suddenly dropped **5%**. Because that's a giant lagging metric, every team pointed fingers—Search blamed Onboarding, Ops blamed Policy.\n>\n> To stop the guessing game, I sliced the data three ways: cohort age, GMV tier, and time-since-onboarding. Instantly, **80% of the drop** narrowed to one exact group: **brand-new DTC sellers hitting a cliff in Week 2**.\n>\n> *[Pause hook]* Want to hear the weird bug we found in the raw logs, or jump straight to the two-part fix?\n>\n> Pulling raw logs for 100 churned Week-2 sellers, I expected to see rejected listings. Instead, their dashboards said *'Active'*—yet their impression logs were **zero**. Our risk engine was **silently shadow-banning 18% of new sellers** for tiny metadata typos, with zero notification. Combined with cold-start starvation, new sellers heard crickets for two weeks and quit.\n>\n> So we fixed both sides: we partnered with Policy to replace silent auto-bans with clear **correction prompts**, and built **Fast Pass Pairing** to match new DTC sellers with relevant creators within 48 hours so they saw real demand before Day 7. Within one cycle, MAS rebounded **6.4%**, and 30-day new-seller retention jumped **22%**.\n>\n> **Debrief One-Liner**: *A top-line metric is a symptom, not a diagnosis—keep slicing until you find the exact cohort and exact moment where trust breaks.*\"\n\n### 3. Key Follow-Ups\n1. **Seller POV**: *\"Nothing kills seller trust faster than thinking your store is live while getting zero views and zero explanation.\"*\n2. **Convincing Policy**: *\"Proved 18% were suppressed, but <2% were actual bad actors. Kept strict bans for real fraud, switched typos to correction prompts.\"*\n3. **Proving $1.8M GMV Incrementality**: *\"Holdout group without Fast Pass Pairing trailed treatment by 18% in first-month GMV.\"*\n4. **What I'd Do Differently**: *\"Add an automated alert for 'active listings with zero impressions'—never wait for MAS to drop to catch silent suppression.\"*\n\n---",
@@ -361,7 +380,7 @@ export const SUCCESS_STORIES_COURSE: CourseSyllabus = {
               "published": true
             },
             {
-              "id": "ss-mod-4-les-4",
+              "id": "dmg-mod-1-les-4",
               "title": "Case 12: Shopify Selection — Non-Obvious Insight & Fault Attribution",
               "kind": "lesson",
               "content": "## Case 12: Shopify Selection — Non-Obvious Insight & Fault Attribution\n\n### 1. Fact Card\n- **Company**: TikTok Shop (U.S. Selection Growth)\n- **My Role**: Product Lead for Multi-Channel Supply\n- **Key Decision**: Audited one buyer quote against Shopify/Amazon Top 100K bestsellers; built 3 segmented acquisition lanes (1P API Connector, SMB Opportunity Dashboard, AM Missions) + a Fault-Attribution Model separating system sync bugs from seller violations.\n- **2-Metric Cap**: Bestseller coverage **40% → 74%** (28K live SKUs) | Listing rejections dropped **22%** (+8% estimated GMV lift vs. matched cohort).\n\n### 2. Main Spoken Answer (~90s)\n> \"One of our best growth wins at **TikTok Shop** started from a single buyer quote that bugged me: *'I discover brands on TikTok, then leave to buy on their Shopify site because half their catalog is missing here.'*\n>\n> We had millions of listings, so leadership assumed selection was fine. When I benchmarked our live, in-stock catalog against **Shopify and Amazon Top 100K bestsellers**, the truth was embarrassing: **we only covered 40% of what buyers actually wanted**.\n>\n> So I built three targeted lanes—a 1-click Shopify API Connector for big DTC brands, an Opportunity Dashboard for SMBs, and concrete SKU lists for account managers. But as syncing scaled, Growth and Governance collided: schema mapping glitches triggered unfair seller penalties. Instead of picking sides, I built a **pre-publish check** and a **Fault-Attribution Model**—so if *our* Shopify connector mis-mapped a tag, we fixed it quietly without punishing the merchant.\n>\n> In one quarter, bestseller coverage jumped from **40% to 74%**, while listing rejections actually **dropped 22%**.\n>\n> **Debrief One-Liner**: *Marketplace growth isn't about maximizing catalog bloat—it's about adding the right supply with trust baked into the pipeline.*\"\n\n---",
@@ -370,7 +389,7 @@ export const SUCCESS_STORIES_COURSE: CourseSyllabus = {
               "published": true
             },
             {
-              "id": "ss-mod-4-les-5",
+              "id": "dmg-mod-1-les-5",
               "title": "Case 13: Subsidy / TDU — Challenging Consensus & Unit Economics",
               "kind": "lesson",
               "content": "## Case 13: Subsidy / TDU — Challenging Consensus & Unit Economics\n\n### 1. Fact Card\n- **Company**: TikTok Shop (Targeted Delivery Upgrades)\n- **My Role**: Product Lead for Subsidy & Monetization Efficiency\n- **Key Decision**: Pushed back on leadership's flat subsidy cut; ran per-tier holdouts showing 60% of spend went to 0-retention coupon hunters, and rebuilt dynamic minimum-order thresholds around the \"4th purchase in 60 days\" inflection point.\n- **2-Metric Cap**: Shipping ROI doubled **0.15 → 0.36** | Average subsidy per order dropped **$2.90 → $1.20** (while High-LTI buyer share grew **39% → 45%**).\n\n### 2. Main Spoken Answer (~85s)\n> \"At **TikTok Shop**, top-line GMV was booming, so everyone thought our free-shipping subsidies were a huge success. When I audited unit economics, though, our shipping ROI was a painful **0.15**—we were bleeding cash.\n>\n> Leadership's knee-jerk reaction was a **flat across-the-board cut**. I pushed back: a blunt cut would alienate our best repeat shoppers. Running holdout tests across five buyer tiers, I found the real leak: **over 60% of our subsidy budget was going to one-off coupon hunters** who would either buy anyway or never come back—while users who hit **4 purchases in 60 days** retained above 70%.\n>\n> So we killed flat subsidies for low-LTI users and shifted budget into personalized minimum-order thresholds and seller co-funding for high-potential buyers. Shipping ROI more than doubled from **0.15 to 0.36**, subsidy per order fell from **$2.90 to $1.20**, and our loyal buyer share actually *grew* from **39% to 45%**.\n>\n> **Debrief One-Liner**: *Vanity top-line growth hides structural leakage—cut the waste, not the habit-forming buyers.*\"\n\n---",
@@ -379,7 +398,7 @@ export const SUCCESS_STORIES_COURSE: CourseSyllabus = {
               "published": true
             },
             {
-              "id": "ss-mod-4-les-6",
+              "id": "dmg-mod-1-les-6",
               "title": "Case 14: 0→1→10 Search Cold Start — Short-Term vs. Long-Term & Resource Allocation",
               "kind": "lesson",
               "content": "## Case 14: 0→1→10 Search Cold Start — Short-Term vs. Long-Term & Resource Allocation\n\n### 1. Fact Card\n- **Company**: TikTok Shop (Search Cold Start)\n- **My Role**: Product Owner for Cold-Start Portfolio Mechanism\n- **Key Decision**: Solved the \"cliff at 1 order\" by building a bounded Qualify → Test (100 impressions / 7 days, 2.1% traffic cap, -1.5% GMV guardrail) → Graduate (10 orders) portfolio; saved a 5%-graduation niche pool (home/pets/handmade) via a 2-way-door 50% quota test → lifted to 11%.\n- **2-Metric Cap**: Evaluated **20,000 SKUs/week** safely within **-1.5% Search GMV guardrail** | Preserved niche diversity (**5% → 11%** graduation).\n\n### 2. Main Spoken Answer (~90s)\n> \"At **TikTok Shop**, our search system was great at getting a new product its *first* order—and then terrible afterward. Seller support was flooded with merchants asking, *'I got one order yesterday and now my views are zero—am I shadow-banned?'* One order wasn't enough signal for the algorithm, creating a deadlock between **Search** (protect conversion) and **Supply** (grow long-tail items).\n>\n> Instead of begging Search for traffic, I asked their Tech Lead: *'You set the maximum blast-radius box you can live with, and I'll build inside it.'* We locked a **2.1% cold-start traffic cap** and a **-1.5% Search GMV guardrail**, then built a 3-step funnel: **Qualify** with real demand signals, **Test** with 100 impressions over 7 days, and **Graduate** at **10 stable orders**.\n>\n> The hardest call came post-launch: a niche pool for handmade goods and pet items sat at 5% graduation vs. 22% for top pools. The dashboard screamed *'kill it.'* Checking support tickets, I realized killing it was a one-way door that would wipe out category diversity—so I cut its quota 50%, added light curation, and lifted it to **11%** in one sprint.\n>\n> **Debrief One-Liner**: *Healthy discovery doesn't mean equal exposure—it means giving credible candidates a bounded chance to prove themselves.*\n\n### 3. Seven High-Frequency Follow-Ups\n1. **Seller & Buyer POV**: *\"New sellers felt tricked when 1 sale led to zero views. Buyers, meanwhile, want variety—if we killed handmade and pet goods, search turned into a boring wall of commodity phone cases.\"*\n2. **Why 10 Orders (Not 1 or 50)?**: *\"1 order can be a lucky coupon; cohort regressions showed 10 orders gave an 80%+ organic survival rate and stable click/conversion priors—without waiting months for 50 orders.\"*\n3. **Convincing Search Relevance**: *\"I let their lead engineer set the blast-radius box (2.1% cold-start traffic, -1.5% Search GMV guardrail). Because they shaped the constraints, they went from blockers to advocates—approved in 15 minutes.\"*\n4. **Why Keep the Niche Pool at 50% Quota (Not 100%)?**: *\"Lifting from 5% to 11% proved real demand, but it still trailed our 22% top pool. Keeping it at 50% protected category diversity without blowing the 1.5% GMV guardrail.\"*\n5. **Pushing Back on Category Leaders**: *\"Let the portfolio dashboard speak: 'Your pool graduates at 6% vs. 18% platform average—more impressions just burns GMV. Fix catalog quality and the algorithm rewards you automatically.'\"*\n6. **Why 100 Impressions in 7 Days?**: *\"Minimum sample size for reliable early CTR/bounce signals, and a 7-day cap so dead inventory doesn't clog the queue; SKU IDs flip to `EXPIRED` unless materially updated.\"*\n7. **What I'd Do Differently (Dynamic Cohort Calibration)**: *\"A flat 10-order bar starves $150 winter coats compared to $10 phone cases. In V2, I'd calibrate dynamically—e.g., 3 orders + strong add-to-cart velocity for high-ticket items.\"*\"",
@@ -390,9 +409,29 @@ export const SUCCESS_STORIES_COURSE: CourseSyllabus = {
           ]
         }
       ]
-    },
+    }
+  ],
+  "published": true,
+  "updatedAt": "2026-12-01T13:15:00.000Z"
+};
+
+export const XFN_CONFLICT_FAILURES_COURSE: CourseSyllabus = {
+  "role": "xfn-conflict-failures",
+  "editionBadge": "XFN & Failures",
+  "heroTitle": "XFN Conflict & Failures",
+  "heroTitleStyle": {
+    "fontFamily": "sans",
+    "fontSize": "2xl"
+  },
+  "heroSubtitle": "Disagreeing with Engineering/VPs, Disagree & Commit, feature kills, and critical feedback calibration.",
+  "highlights": [
+    "Category Filter (5-min cache MVP) & Cross-Border Support",
+    "Germany Compliance Rule CMS & Japan Creator 72h ATT privacy fix",
+    "Creator Tipping (<5% → 31% opt-in) & Smart Ads feedback"
+  ],
+  "modules": [
     {
-      "id": "ss-mod-5",
+      "id": "xfn-mod-1",
       "title": "XFN Conflict & Failures",
       "description": "Category Filter, Germany Compliance, Japan Creator ATT, Creator Tipping, and Smart Ads feedback.",
       "titleStyle": {
@@ -401,7 +440,7 @@ export const SUCCESS_STORIES_COURSE: CourseSyllabus = {
       },
       "subSections": [
         {
-          "id": "ss-mod-5-sub-1",
+          "id": "xfn-mod-1-sub-1",
           "title": "Overview",
           "titleStyle": {
             "fontFamily": "sans",
@@ -409,7 +448,7 @@ export const SUCCESS_STORIES_COURSE: CourseSyllabus = {
           },
           "lessons": [
             {
-              "id": "ss-mod-5-les-1",
+              "id": "xfn-mod-1-les-1",
               "title": "Case 15: Germany Launch — Multi-Stakeholder Conflict & Local → Global Platform",
               "kind": "lesson",
               "content": "## Case 15: Germany Launch — Multi-Stakeholder Conflict & Local → Global Platform\n\n### 1. Fact Card\n- **Company**: TikTok Shop (Germany Expansion — Electronics, Toys, Kitchenware)\n- **My Role**: Product Owner aligning Legal, Growth, Engineering, and Ops\n- **Key Decision**: Reframed from \"block vs. don't block\" to \"fix seller confusion\" after finding 80% of violations were missing docs, not fraud; built inline listing guidance, a Pending Compliance flow, and a Compliance Rule CMS.\n- **2-Metric Cap**: Post-publication listing blocks dropped **42%** | Policy support tickets fell **30%+** (within 5% onboarding guardrail; reused in Brazil & SEA).\n\n### 2. Main Spoken Answer (~90s)\n> \"When **TikTok Shop** expanded **Germany** beyond clothes into electronics and toys, three teams hit total gridlock. New German rules like WEEE and CE labeling meant sellers went live, got blocked weeks later, and flooded support. **Legal** wanted to block everything upfront; **Growth** wanted zero friction; **Engineering** refused to hardcode German-only `if-else` spaghetti.\n>\n> Instead of playing referee, I audited blocked listings and found **over 80% of cases weren't bad actors—they were honest sellers confused by missing paperwork**. That reframed the fight from *'who wins'* to *'how do we help sellers get it right the first time?'*\n>\n> We shipped three pieces: inline category guidance *before* publishing, risk-priority review signals, and a **Pending Compliance** lane where sellers prepped their store while awaiting registration—non-transactable until verified. Best of all, we separated workflow logic from local rules in a **Compliance Rule CMS** so Legal could update rules in Brazil and SEA without waiting for an engineering sprint.\n>\n> In 8 weeks, post-launch blocks dropped **42%** and policy tickets fell **over 30%**.\n>\n> **Debrief One-Liner**: *Compliance isn't a gate—done right, it's a product.*\"\n\n### 3. Key Follow-Ups\n1. **Seller POV**: *\"Nothing feels worse than spending a weekend uploading 50 SKUs and getting suspended two weeks later. Upfront clarity caused a 3.2% form drop-off—but cut 30-day seller churn by 15% because there were zero surprise bans.\"*\n2. **Engineering Pushback**: *\"5-tuple schema (`Trigger`, `Requirement`, `Evidence`, `Validation`, `Escalation`) let us launch new EU countries in days with zero backend code deploys.\"*\n3. **What I'd Do Differently**: *\"Bring Engineering into the rule-model design on Day 1 alongside Legal—would have surfaced configurability sooner.\"*\n\n---",
@@ -418,7 +457,7 @@ export const SUCCESS_STORIES_COURSE: CourseSyllabus = {
               "published": true
             },
             {
-              "id": "ss-mod-5-les-2",
+              "id": "xfn-mod-1-les-2",
               "title": "Case 16: Category Filter — Disagree with Engineering (12 Weeks → 4 Weeks)",
               "kind": "lesson",
               "content": "## Case 16: Category Filter — Disagree with Engineering (12 Weeks → 4 Weeks)\n\n### 1. Fact Card\n- **Company**: TikTok Shop (Multi-Market Category Discovery Filter)\n- **My Role**: Product Lead negotiating scope/tech debt with Tech Lead\n- **Key Decision**: Walked through the architecture diagram together; isolated 60% of effort as rare edge cases, shipped a 5-min TTL in-memory cache MVP in 4 weeks (while Checkout API still checked live price/stock), and locked Phase 2 distributed cache into OKRs via a 20% tech-debt buffer.\n- **2-Metric Cap**: Shipped in **4 weeks instead of 12 weeks** | Captured Q4 campaign window with **100% checkout price/inventory accuracy**.\n\n### 2. Main Spoken Answer (~75s)\n> \"At **TikTok Shop**, we needed a multi-market category filter before our big New Year campaign. My Tech Lead estimated **12 weeks** because he wanted a full distributed cache engine to handle every rare merchant edge case. Twelve weeks meant missing the entire holiday window.\n>\n> Instead of tossing a PRD over the wall and demanding overtime, I sat down with his architecture diagram. Together, we spotted that **60% of the work was for rare edge cases**. So we agreed on **calculated, reversible tech debt**: ship a simple **5-minute in-memory cache** in **4 weeks** covering 80% of search traffic—while keeping our **Checkout API 100% real-time** so nobody ever bought at a stale price. Then we locked Phase 2 into next sprint's **20% engineering buffer** before Phase 1 even shipped.\n>\n> We hit the holiday window on time, kept checkout 100% accurate, and paid down the cache debt right on schedule.\n>\n> **Debrief One-Liner**: *Inconvenience in discovery can be temporary; incorrect transactions can't.*\"\n\n---",
@@ -427,7 +466,7 @@ export const SUCCESS_STORIES_COURSE: CourseSyllabus = {
               "published": true
             },
             {
-              "id": "ss-mod-5-les-3",
+              "id": "xfn-mod-1-les-3",
               "title": "Case 17: Japan Creator — Disagree with VP / Manager (ATT Privacy Risk)",
               "kind": "lesson",
               "content": "## Case 17: Japan Creator — Disagree with VP / Manager (ATT Privacy Risk)\n\n### 1. Fact Card\n- **Company**: TikTok Shop (Japan GenAI Creator Assistant)\n- **My Role**: Product Lead pushing back on VP & Regional GM\n- **Key Decision**: Refused immediate mobile launch due to unapproved Apple ATT cross-app tracking exposure in prompt logs (risking 35% of Japan MAU creators); proposed a 72-hour mobile delay paired with an immediate gated web pilot for 50 top creators (8M+ reach) while Eng built an API gateway to strip device IDs.\n- **2-Metric Cap**: Eliminated **35% Japan MAU App Store delisting risk** | Preserved PR launch window via **50-creator web pilot (8M+ reach)** and shipped mobile in **72 hours**.\n\n### 2. Main Spoken Answer (~80s)\n> \"When a rival launched an AI creator tool in Japan, our VP wanted to ship our GenAI Creator Assistant on mobile *immediately* to win the press cycle.\n>\n> I pushed back directly—because our privacy audit found prompt logs were linking to ad IDs without Apple ATT consent. Getting flagged by Apple risked App Store rejection and **35% of our Japanese creators overnight**. To leadership, competitor headlines felt real while privacy risk felt hypothetical.\n>\n> Knowing a flat 'no' gets you ignored, I didn't fight the PR goal—I split the execution path: **delay mobile by 72 hours** so Engineering could strip device IDs at the API gateway, and **launch a gated web pilot *today* with 50 top creators** reaching 8 million users to give Marketing the exact testimonials they needed.\n>\n> She approved it on the spot. We got the press momentum on Day 1, fixed the privacy leak in 72 hours, and cleared App Store review with zero issues.\n>\n> **Debrief One-Liner**: *Disagreeing with a VP isn't about saying 'no'—it's about protecting their blind spots while still hitting their business goal.*\"\n\n---",
@@ -436,7 +475,7 @@ export const SUCCESS_STORIES_COURSE: CourseSyllabus = {
               "published": true
             },
             {
-              "id": "ss-mod-5-les-4",
+              "id": "xfn-mod-1-les-4",
               "title": "Case 18: Cross-Border Support — Disagree & Commit (Rules vs. ML)",
               "kind": "lesson",
               "content": "## Case 18: Cross-Border Support — Disagree & Commit (Rules vs. ML)\n\n### 1. Fact Card\n- **Company**: TikTok Shop (Cross-Border Seller Support)\n- **My Role**: Product Lead (proposed ML routing; Eng Lead & Ops Director chose Rules-first)\n- **Key Decision**: After losing the debate, stopped pushing parallel ML; made the rules-first path succeed via configurable Decision Tables (so Ops could update thresholds with dry-run regression checks) + human fallback for unmatched financial cases.\n- **2-Metric Cap**: Launched **2 sprints faster** | Resolution time for top 3 issues **48 hours → under 10 minutes** (+40% support productivity).\n\n### 2. Main Spoken Answer (~75s)\n> \"When we rebuilt **TikTok Shop's cross-border seller support**, 60% of escalations came from customs, currency refunds, and delivery disputes. I pushed for a lightweight ML router to handle messy multi-language phrasing. Our Engineering Lead and Ops Director pushed back hard: real money and legal rules were on the line—they wanted predictable, auditable **rules first**. Leadership sided with them.\n>\n> Honestly, I still thought ML was better long-term. But **Disagree and Commit** doesn't mean saying *'fine, whatever'* and walking away. I dropped my parallel ML pitch, owned the rules build, and prevented hardcoded `if-else` debt by building **configurable Decision Tables** with a 10,000-ticket dry-run safety check so Ops could update thresholds without engineers. Any unmatched financial ticket went straight to humans.\n>\n> We launched **two sprints early**, cut resolution from **48 hours to under 10 minutes**, and never told Ops *'Engineering killed my idea.'*\n>\n> **Debrief One-Liner**: *Disagree and Commit isn't measured by whether you get your way—it's measured by whether the team sees you go all-in on the chosen path.*\"\n\n---",
@@ -445,7 +484,7 @@ export const SUCCESS_STORIES_COURSE: CourseSyllabus = {
               "published": true
             },
             {
-              "id": "ss-mod-5-les-5",
+              "id": "xfn-mod-1-les-5",
               "title": "Case 19: Smart Ads Tool — Critical Feedback (\"Too Direct / Steamrolling\")",
               "kind": "lesson",
               "content": "## Case 19: Smart Ads Tool — Critical Feedback (\"Too Direct / Steamrolling\")\n\n### 1. Fact Card\n- **Company**: TikTok Shop (8-Market Smart Ads Rollout)\n- **My Role**: Global Product Lead\n- **Key Decision**: Accepted manager's blunt feedback after hitting an 8-market Q1 deadline that partners felt steamrolled; audited Slack threads, apologized 1-on-1 to regional leads, and instituted a 4-week forward visibility calendar + weekly \"how can I unblock you?\" syncs.\n- **2-Metric Cap**: Hit **all 8 markets on time** with zero compliance violations | Next rollout cut last-minute escalations & improved partner pulse scores.\n\n### 2. Main Spoken Answer (~75s)\n> \"During an 8-market rollout of our **Smart Ads Tool**, I was in full sprint mode to hit Q1 ad spend—chasing time zones, bypassing slow channels, pushing for hourly turnarounds. On paper, we nailed it: all 8 markets launched on time.\n>\n> Then my manager pulled me aside and said: *'Your peers feel steamrolled. You're treating partners like Jira tickets instead of co-owners.'* My ego immediately wanted to say *'Hey, we hit the deadline!'*—until I re-read my own Slack messages and cringed. She was 100% right.\n>\n> I apologized 1-on-1 to the European and Brazilian leads without defending my timeline, and built two habits: a **4-week forward visibility calendar** so nobody gets ambushed, and weekly syncs starting with *'What can my team unblock for you?'*\n>\n> **Debrief One-Liner**: *Delivering once proves execution; building a team that wants to work with you again is leadership.*\"\n\n---",
@@ -454,7 +493,7 @@ export const SUCCESS_STORIES_COURSE: CourseSyllabus = {
               "published": true
             },
             {
-              "id": "ss-mod-5-les-6",
+              "id": "xfn-mod-1-les-6",
               "title": "Case 20: Creator Tipping — Feature Launch Failure & Rebuilding Trust",
               "kind": "lesson",
               "content": "## Case 20: Creator Tipping — Feature Launch Failure & Rebuilding Trust\n\n### 1. Fact Card\n- **Company**: TikTok Shop (U.S. Creator Monetization)\n- **My Role**: Product Lead\n- **Key Decision**: Rushed a Southeast Asia tipping feature into the U.S. for Back-to-School with a cut validation plan; opt-in stalled <5% due to fear of affiliate commission cannibalization. Took full blame, paused launch, ran A/B copy test (Clarity beat Aspiration 3x), built instant separate sub-ledger, and relaunched.\n- **2-Metric Cap**: Opt-in **<5% → 31%** in 4 weeks | Confusion support tickets dropped **40%** (with +4% affiliate GMV lift in 60-day holdout).\n\n### 2. Main Spoken Answer (~85s)\n> \"At **TikTok Shop**, I rushed a creator-tipping feature from Southeast Asia into the U.S. to catch Back-to-School traffic—and skipped testing how U.S. creators actually felt about it. Two weeks after launch, **opt-in stalled under 5%**. Creators thought tips would eat their affiliate commissions—or make them look broke on camera.\n>\n> I walked into our leadership review and owned it: *'I cut validation to hit a deadline, and that's on me.'* Then I put two options on the table: push forward and burn trust, or pause for 6 weeks. They approved the pause.\n>\n> An A/B copy test proved **plain clarity beat warm inspiration 3-to-1**: *'Tips are 100% separate from affiliate pay.'* When people worry about their paycheck, they don't want poetry—they want certainty. We added plain-English tooltips, separated tip payouts into an instant wallet, and hit **31% opt-in** with **40% fewer confusion tickets**.\n>\n> **Debrief One-Liner**: *Moving fast isn't rushing on untested assumptions—a 1-week validation sprint costs a week; rebuilding trust costs six.*\"\n\n---",
@@ -463,7 +502,7 @@ export const SUCCESS_STORIES_COURSE: CourseSyllabus = {
               "published": true
             },
             {
-              "id": "ss-mod-5-les-7",
+              "id": "xfn-mod-1-les-7",
               "title": "Case 21: TikTok Ban — Extreme Ambiguity & Reversible Safety Net",
               "kind": "lesson",
               "content": "## Case 21: TikTok Ban — Extreme Ambiguity & Reversible Safety Net\n\n### 1. Fact Card\n- **Company**: TikTok Shop (Jan 2025 Platform Uncertainty)\n- **My Role**: Product Lead for Merchant Continuity\n- **Key Decision**: Resolved manager's concern (\"migration tool signals panic\") via a gated 1-week beta; scoped down to Shopify-compatible catalog exports *paired with* an asynchronous Restore handshake; reallocated 15% sprint capacity (with Eng Lead buy-in) to unblock Creator backups too.\n- **2-Metric Cap**: **50%+ priority merchants** configured backups | **30% of migrated merchants** actively restored & transacted back on TikTok (with **zero overselling**).\n\n### 2. Main Spoken Answer (~80s)\n> \"In January 2025, **TikTok Shop** faced potential shutdown—and before anything even happened, merchant support tickets spiked and sellers were slashing inventory.\n>\n> My manager worried that launching a store-migration tool would look like waving a white flag. I saw it differently: sellers were already backing up manually in panic. So instead of debating, I proposed a **gated 1-week test** framed as *'Your business, your control'*—and built the key missing piece: **a full one-click Restore workflow** synced with Shopify stock webhooks.\n>\n> Half of priority merchants used it—and **30% of migrated sellers later restored their stores back to TikTok** with zero overselling. Giving customers the freedom to leave didn't cause churn; it earned their trust to stay.\n>\n> **Debrief One-Liner**: *In extreme ambiguity, turn one-way customer panic into a controlled, two-way safety net.*\"",
@@ -474,18 +513,38 @@ export const SUCCESS_STORIES_COURSE: CourseSyllabus = {
           ]
         }
       ]
-    },
+    }
+  ],
+  "published": true,
+  "updatedAt": "2026-12-01T13:15:00.000Z"
+};
+
+export const SYSTEM_DESIGN_BUYIN_COURSE: CourseSyllabus = {
+  "role": "system-design-buyin",
+  "editionBadge": "System & Buy-In",
+  "heroTitle": "System Design & Executive Buy-In",
+  "heroTitleStyle": {
+    "fontFamily": "sans",
+    "fontSize": "2xl"
+  },
+  "heroSubtitle": "GenAI Resolution, Channel Arbiter, Real-Time Prompt routing, and high-stakes executive communication.",
+  "highlights": [
+    "GenAI Resolution (Understand / Resolve / Prevent) architecture",
+    "Channel Arbiter & 30ms Fast/Slow Real-Time Prompt routing",
+    "Executive buy-in, board/VP alignment & trade-off framing"
+  ],
+  "modules": [
     {
-      "id": "ss-mod-6",
-      "title": "System Design & Executive Buy-In",
-      "description": "GenAI Resolution, Channel Arbiter, Real-Time Prompt routing, and executive communication.",
+      "id": "sdb-mod-1",
+      "title": "System Design & Frameworks",
+      "description": "GenAI Resolution, Channel Arbiter, and Real-Time Prompt routing architectures.",
       "titleStyle": {
         "fontFamily": "sans",
         "fontSize": "lg"
       },
       "subSections": [
         {
-          "id": "ss-mod-6-sub-1",
+          "id": "sdb-mod-1-sub-1",
           "title": "Overview",
           "titleStyle": {
             "fontFamily": "sans",
@@ -493,7 +552,7 @@ export const SUCCESS_STORIES_COURSE: CourseSyllabus = {
           },
           "lessons": [
             {
-              "id": "ss-mod-6-les-1",
+              "id": "sdb-mod-1-les-1",
               "title": "06-system-design-and-frameworks",
               "kind": "lesson",
               "content": "# 06 — System Design & Strategic Frameworks (Spoken & Interactive)\n\n> **Interview Delivery Rule**: Never recite a 7-phase template like a robot! Give a crisp 90-second overview of the architecture, pause to ask *\"Which layer should we zoom into—the risk routing, the latency/cost trade-off, or the eval/holdout loop?\"*, and then go 1–2 minutes deep where the interviewer points.\n\n---",
@@ -502,7 +561,7 @@ export const SUCCESS_STORIES_COURSE: CourseSyllabus = {
               "published": true
             },
             {
-              "id": "ss-mod-6-les-2",
+              "id": "sdb-mod-1-les-2",
               "title": "Design 1: Real-Time Prompt Recommendation — 30ms Fast/Slow Architecture",
               "kind": "lesson",
               "content": "## Design 1: Real-Time Prompt Recommendation — 30ms Fast/Slow Architecture\n\n### 1. Fact Card\n- **Company**: TikTok Shop (In-feed Prompt Recommendations)\n- **Core Tension**: Deep-ranking model took **>100ms**, while mobile UX had a hard **30ms server-side P95 latency budget** (network + client rendering already ate ~60ms; >100ms total made scrolling feel janky).\n- **Key Decision**: Two-tier **Fast Path / Async Slow Path**—like a restaurant serving a prepped tasting menu immediately while the chef cooks the next course in the kitchen.\n- **2-Metric Cap**: Hit **<30ms P95 latency SLA** | Drove validated **+18% CTR lift** (with flat session depth & zero cart cannibalization).\n\n### 2. Spoken Answer (~80s)\n> \"At **TikTok Shop**, our Science team built a super accurate recommendation model that took **100 milliseconds**—which blew past our **30-millisecond server-side P95 budget** on mobile. Wait any longer, and users just scrolled right past before suggestions even rendered.\n>\n> Pruning the model killed accuracy by 30%. So instead of picking 'fast and dumb' vs. 'slow and smart,' Engineering and I split the architecture into two lanes—kind of like a restaurant:\n> - **The Fast Path** runs live in under 30ms using a precomputed candidate cache plus lightweight in-session re-ranking (so if you suddenly switch from sneakers to laptops, it catches up mid-session).\n> - **The Slow Path** runs asynchronously in the background, letting the heavy deep-ranking model refresh your personalized pool for your next swipe or session.\n>\n> Yes, maintaining two pipelines added ~25% upfront engineering effort—but we hit our **30ms P95 SLA** and captured a validated **18% CTR lift**.\n>\n> **Debrief One-Liner**: *Don't choose between speed and intelligence—design the architecture so intelligence runs in the background while the customer gets instant speed.*\"\n\n---",
@@ -511,7 +570,7 @@ export const SUCCESS_STORIES_COURSE: CourseSyllabus = {
               "published": true
             },
             {
-              "id": "ss-mod-6-les-3",
+              "id": "sdb-mod-1-les-3",
               "title": "Design 2: GenAI Customer Service / Agent Resolution System (7-Phase Blueprint)",
               "kind": "lesson",
               "content": "## Design 2: GenAI Customer Service / Agent Resolution System (7-Phase Blueprint)\n\n### Spoken Overview (~90s + Pause Hook)\n> \"If I were designing a GenAI resolution system, I wouldn't start by asking *'How many tickets can we deflect?'*—I'd ask, *'How do we solve the problem safely with zero wasted effort?'*\n>\n> I'd scope V1 using a **Volume vs. Reversibility Matrix**: automate high-volume, reversible post-order tasks (tracking, invoices, return labels), and keep fraud, account takeovers, and $500+ disputes strictly human.\n>\n> Architecture-wise, three layers:\n> 1. **Understand (Tiered Router)**: Pre-fetch order/carrier telemetry + precomputed buyer trust vector in Redis (<3ms), then route simple cases to deterministic rules/small models and only call large LLMs for messy natural language.\n> 2. **Resolve (Least-Privilege Separation)**: **The LLM writes the draft; the deterministic policy engine holds the corporate credit card.** The model can explain policies from a version-controlled RAG store, but it holds zero write-keys to issue refunds. And if confidence drops or a carrier API times out past 400ms, circuit breakers trip to honest static cards + pre-filled human handoff.\n> 3. **Prevent**: Bind web, chat, and phone to one **Case UUID** so repeat contacts aren't disguised as 'deflections,' stream defect clusters upstream to Logistics, and keep a **5% persistent holdout** to prove true resolution lift.\n>\n> *[Pause hook]* I'll pause there—would you like to zoom into the API isolation contract, the cross-channel repeat-contact tracking, or the holdout evaluation?\"\n\n---",
@@ -520,7 +579,7 @@ export const SUCCESS_STORIES_COURSE: CourseSyllabus = {
               "published": true
             },
             {
-              "id": "ss-mod-6-les-4",
+              "id": "sdb-mod-1-les-4",
               "title": "Design 3: Multi-Intent Channel Conflict & Resolution Arbiter",
               "kind": "lesson",
               "content": "## Design 3: Multi-Intent Channel Conflict & Resolution Arbiter\n\n### When to Use\n* *\"How would you route support cases across bot, self-service refund, live chat, and phone?\"*\n* *(Distinction from Design 2: Design 2 is **how the AI works**; Design 3 is **which channel gets the traffic** when Ops wants low cost, Buyers want fast human help, and Retail wants zero refund leakage.)*\n\n### Spoken Core (~80s)\n> \"To resolve the three-way tug-of-war between **Support Ops** (cut cost), **Customers** (fast help on high-anxiety issues), and **Retail** (stop refund abuse), I'd build a **utility-ranked Channel Arbiter** instead of a blind 'AI-first' wall:\n>\n> - **Context-Weighted Scoring**: Every channel (bot, 1-click refund, chat, phone) is scored by `Expected Resolution Quality − Customer Effort − Abuse Risk`. For a $10 missing item with clean history, instant 1-click replacement wins. For a $1,000 disputed delivery, abuse risk weight spikes and routes straight to a specialist—no bot loop.\n> - **Visible Escape Hatch**: Counterintuitively, always showing *'Talk to an associate (8-min wait)'* right below a *'1-click $15 instant refund'* button actually **increases** self-service completion above 70%, because users don't panic and spam 'agent, agent.'\n> - **Precomputed Risk + Graph Clamping**: Buyer risk vectors and device/address graph clusters live in Redis (<3ms lookup) with silent fallback to Loss Prevention for multi-account abuse, plus LTV grace for loyal customers hit by verified carrier defects.\"\n\n---",
@@ -529,7 +588,7 @@ export const SUCCESS_STORIES_COURSE: CourseSyllabus = {
               "published": true
             },
             {
-              "id": "ss-mod-6-les-5",
+              "id": "sdb-mod-1-les-5",
               "title": "Design 4: Agent Assist / Merchant FAQ Copilot",
               "kind": "lesson",
               "content": "## Design 4: Agent Assist / Merchant FAQ Copilot\n\n### Spoken Core (~60s)\n> *(Remember to swap out buyer terms for internal specialist / merchant terms!)*\n> \"For an internal Agent Assist or Merchant FAQ copilot, our North Star shifts to **Average Handle Time (AHT) + Resolution Consistency**, with **Agent Override Rate** as our top guardrail—if agents keep overriding the AI, the tool is noise.\n>\n> Three layers: **Pre-fetched deterministic context** (order + policy rules loaded before the agent opens the ticket), **RAG-grounded brief summarization** (strictly version-controlled internal policies, zero unapproved rules), and **Human Verification Gateway** (AI proposes next steps, human executes 100% of writes). Roll out via **Shadow Mode → Canary → Stop-loss auto-throttle** if override rates spike.\"\n\n---",
@@ -538,16 +597,37 @@ export const SUCCESS_STORIES_COURSE: CourseSyllabus = {
               "published": true
             },
             {
-              "id": "ss-mod-6-les-6",
+              "id": "sdb-mod-1-les-6",
               "title": "Framework: Standardization vs. Localization (Global GTM)",
               "kind": "lesson",
               "content": "## Framework: Standardization vs. Localization (Global GTM)\n\n### Spoken Core (~60s)\n> \"In global launches across the U.S., Brazil, Mexico, and SEA, it's never binary—I use **Diagnose, Layer, and Iterate**:\n> 1. **Never localize** the core transaction checkout flow, technical APIs, or shared North Star metrics (GMV, conversion, retention).\n> 2. **Always localize** payment friction, compliance triggers, creator content styles, and local operational Key Results (e.g., SKU depth in early markets vs. Week-4 retention in mature markets).\n> 3. **Two-tab Looker cadence**: Tab 1 gives global leadership apples-to-apples comparisons; Tab 2 gives local GMs their own operational levers.\"",
               "contentHtml": "<h2 style=\"margin:20px 0 10px;font-size:18px;font-weight:700;color:#111118;\">Framework: Standardization vs. Localization (Global GTM)</h2>\n<h3 style=\"margin:18px 0 8px;font-size:16px;font-weight:700;color:#111118;\">Spoken Core (~60s)</h3>\n<blockquote style=\"margin:10px 0;padding:10px 14px;border-left:3px solid #6E32F5;background:#F8F6FF;border-radius:0 8px 8px 0;color:#344054;\">\"In global launches across the U.S., Brazil, Mexico, and SEA, it's never binary—I use <strong>Diagnose, Layer, and Iterate</strong>:</blockquote>\n<blockquote style=\"margin:10px 0;padding:10px 14px;border-left:3px solid #6E32F5;background:#F8F6FF;border-radius:0 8px 8px 0;color:#344054;\">1. <strong>Never localize</strong> the core transaction checkout flow, technical APIs, or shared North Star metrics (GMV, conversion, retention).</blockquote>\n<blockquote style=\"margin:10px 0;padding:10px 14px;border-left:3px solid #6E32F5;background:#F8F6FF;border-radius:0 8px 8px 0;color:#344054;\">2. <strong>Always localize</strong> payment friction, compliance triggers, creator content styles, and local operational Key Results (e.g., SKU depth in early markets vs. Week-4 retention in mature markets).</blockquote>\n<blockquote style=\"margin:10px 0;padding:10px 14px;border-left:3px solid #6E32F5;background:#F8F6FF;border-radius:0 8px 8px 0;color:#344054;\">3. <strong>Two-tab Looker cadence</strong>: Tab 1 gives global leadership apples-to-apples comparisons; Tab 2 gives local GMs their own operational levers.\"</blockquote>",
               "summary": "Framework: Standardization vs. Localization (Global GTM) Spoken Core (~60s) \"In global launches across the U.S., Brazil, Mexico, and SEA, it",
               "published": true
-            },
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sdb-mod-2",
+      "title": "Communication & Executive Buy-In",
+      "description": "Framing trade-offs, cross-org alignment, and executive storytelling.",
+      "titleStyle": {
+        "fontFamily": "sans",
+        "fontSize": "lg"
+      },
+      "subSections": [
+        {
+          "id": "sdb-mod-2-sub-1",
+          "title": "Overview",
+          "titleStyle": {
+            "fontFamily": "sans",
+            "fontSize": "base"
+          },
+          "lessons": [
             {
-              "id": "ss-mod-6-les-7",
+              "id": "sdb-mod-2-les-1",
               "title": "07-communication-and-buyin",
               "kind": "lesson",
               "content": "# 07 — Communication, Executive Presence & Stakeholder Buy-In (Dedicated Playbook)\n\n> **Golden Rule**: Never recite these like a lecture. Keep sentences short, lead with the decision or human truth, add a touch of warmth/humor, and end with a clean **Debrief One-Liner** or **Pause Hook**.\n\n---",
@@ -556,7 +636,7 @@ export const SUCCESS_STORIES_COURSE: CourseSyllabus = {
               "published": true
             },
             {
-              "id": "ss-mod-6-les-8",
+              "id": "sdb-mod-2-les-2",
               "title": "1. How Do You Describe Your Communication Style?",
               "kind": "lesson",
               "content": "## 1. How Do You Describe Your Communication Style?\n\n### Spoken Master Answer (~50s)\n> \"I'd describe my communication style as **structured, transparent, and deeply audience-aware**. My job isn't to sound smart in every room—it's to speak whatever language helps the person across from me make a decision fast.\n>\n> - With **executives**, I don't dump raw data. I lead with business impact, the decision on the table, and two concrete options.\n> - With **engineers**, I skip the fluff and translate the same problem into system constraints, edge cases, and acceptance criteria.\n> - With **Legal or Policy**, I focus on blast radius and non-negotiable guardrails.\n>\n> **Debrief One-Liner**: *Good communication isn't sharing everything you know—it's making the next decision effortless for the other person.*\"\n\n---",
@@ -565,7 +645,7 @@ export const SUCCESS_STORIES_COURSE: CourseSyllabus = {
               "published": true
             },
             {
-              "id": "ss-mod-6-les-9",
+              "id": "sdb-mod-2-les-3",
               "title": "2. Communicating Failure / Bad News (To Leadership AND to the Team)",
               "kind": "lesson",
               "content": "## 2. Communicating Failure / Bad News (To Leadership AND to the Team)\n\n### 2A. To Leadership (Creator Tipping — Pausing & Missing Back-to-School)\n> \"When bad news hits, my rule is simple: **leaders can handle disappointment, but they hate surprises**.\n>\n> When we launched creator tipping at TikTok Shop and opt-in stalled under 5%, I didn't wait for a polished post-mortem. I flagged the flatline four weeks before our Back-to-School window. When we met to make the call, the room went dead silent—which always hits louder than someone yelling.\n>\n> I started with radical ownership: *'I approved a smaller validation scope to hit the deadline. That was my call, and low adoption is on me.'* Then I put two data-backed options on the table: push forward and miss GMV by 60% while burning creator trust, or pause 6 weeks to fix the flow. They approved the pause on the spot.\n>\n> **Debrief One-Liner**: *Delivering bad news works when leadership sees early visibility, zero finger-pointing, and a clear trade-off to decide on.*\"\n\n### 2B. To Your Own Team — Without Killing Morale\n> \"When a launch fails, the fastest way to kill team morale is walking in and saying, *'We missed the mark.'* The moment you say 'we,' everyone in the room quietly spends the next ten minutes calculating their personal share of blame—and psychological safety collapses.\n>\n> Instead, I walked in and said, **'I screwed up. I made the call to cut validation to hit Back-to-School, and that was the wrong trade-off.'** You could literally feel the shoulders in the room drop. People stopped defending themselves and switched to *'Okay, how do we fix this?'*\n>\n> Then I asked one question: *'What subtle warning signs did you notice along the way that I didn't weigh enough?'* That unlocked the room—Customer Success shared creator payout worries, and our backend engineer stayed late that night to instrument drop-off logs.\n>\n> **Debrief One-Liner**: *You don't restore morale with fake optimism—you restore it by absorbing the blame upfront so the team feels safe enough to solve the problem.*\"\n\n---",
@@ -574,7 +654,7 @@ export const SUCCESS_STORIES_COURSE: CourseSyllabus = {
               "published": true
             },
             {
-              "id": "ss-mod-6-les-10",
+              "id": "sdb-mod-2-les-4",
               "title": "3. Reporting Metrics & Explaining Tech Trade-Offs to Non-Tech Leadership",
               "kind": "lesson",
               "content": "## 3. Reporting Metrics & Explaining Tech Trade-Offs to Non-Tech Leadership\n\n### 3A. Executive Metric Reporting (QBR / VP Reviews)\n> \"Executives don't want a wall of charts—they want **trajectory, business impact, and a decision**. Whenever I report metrics to VPs, I answer four questions in order:\n> 1. **What changed?** (Trend against baseline—never a lonely snapshot.)\n> 2. **So what?** (Translate it to the North Star—e.g., *'Cutting onboarding friction 22% lifts 60-day GMV by 18%.'*)\n> 3. **What's driving it?** (Separate validated causes from open hypotheses.)\n> 4. **What's our move?** (Who owns the fix, and what do we need from leadership?)\n>\n> *[Quick Proof — Labubu 1-Slide Pitch]*: When I pitched our brand analytics platform to our GM, I didn't say *'let's build better support tooling'*—I'd have lost him in 30 seconds. I showed **one slide**: 15 brands with the same pain, the GMV upside, and the cost of building it once vs. 15 custom favors. He approved it in 15 minutes.\"\n\n### 3B. Explaining Tech Trade-Offs to Non-Tech Stakeholders (SAIO Confidence Threshold)\n> \"I never lead with model scores or milliseconds—I translate technical dials into **customer and business risk**.\n>\n> When we rolled out **SAIO**, our GenAI support agent at TikTok Shop, I didn't ask non-tech leaders whether our confidence threshold should be `0.80` or `0.90`. Nobody cares about a decimal! Instead, I showed them the curve in plain English:\n> - At the **strictest** setting (`0.90`), we only automate **15%** of tickets—meaning we spent millions building an AI that barely moves the needle.\n> - At the **loosest** setting (`0.80`), we automate more, but **6% of answers are unsupported**—meaning we're potentially giving a seller wrong advice on a refund or account ban.\n> - In the **middle** (`0.85`), we safely automate **~30%** while keeping unsupported answers under **2%**.\n>\n> Instantly, the conversation stopped being about ML math and became: *'Which low-risk questions can we automate today, and what stays human?'\"*\n\n---",
@@ -583,7 +663,7 @@ export const SUCCESS_STORIES_COURSE: CourseSyllabus = {
               "published": true
             },
             {
-              "id": "ss-mod-6-les-11",
+              "id": "sdb-mod-2-les-5",
               "title": "4. Communicating with Engineers (Brazil Seller Onboarding)",
               "kind": "lesson",
               "content": "## 4. Communicating with Engineers (Brazil Seller Onboarding)\n\n> \"My philosophy with engineers is simple: **never throw a vague PRD over the wall and ask SDEs to estimate in the dark**. I bring them customer context, concrete system behavior, and invite them to poke holes in my spec.\n>\n> A great example was **seller onboarding in Brazil**. Growth wanted zero friction; Legal wanted near-zero risk. Engineering was stuck in the middle getting vague requests like *'make it more compliant,'* while 40% of sellers were dropping off.\n>\n> So I sat down with Legal first to translate policy into an exact risk matrix, then brought Engineering **two concrete system paths**: a **Strict Mode** for high-risk sellers and a **Deferred Mode** for low-risk sellers. Instead of hand-waving, we aligned on exact inputs, missing-data edge cases, and acceptance criteria—and I explicitly asked SDEs: *'Where is this painful to maintain?'* We launched on time and cut listing rejections by **23%**.\"\n\n---",
@@ -592,7 +672,7 @@ export const SUCCESS_STORIES_COURSE: CourseSyllabus = {
               "published": true
             },
             {
-              "id": "ss-mod-6-les-12",
+              "id": "sdb-mod-2-les-6",
               "title": "5. Communicating with Cross-Functional (XFN) Teams (No Authority & Deadlocks)",
               "kind": "lesson",
               "content": "## 5. Communicating with Cross-Functional (XFN) Teams (No Authority & Deadlocks)\n\n> \"When you don't have formal authority—like aligning Legal, Growth, Engineering, and Ops in **Germany**—asking teams to 'compromise' usually fails because nobody wants to miss their own KPI.\n>\n> Instead, I use three moves: **reframe around a shared customer truth, build a transparent decision mechanism, and keep the initial ask small**.\n> - In Germany, auditing logs showed 80% of blocks were seller confusion, not fraud—turning a Legal vs. Growth fight into *'how do we help sellers get it right?'*\n> - When **War Room** deadlocks hit, I don't hold more meetings—I run a single risk register where every open blocker has one owner, one deadline, and a clear escalation path.\n> - And if a partner misses a deadline? I don't start with blame—I front-load a **4-week visibility calendar** at kickoff and ask in weekly syncs: *'What bottleneck can my team remove for you?'\"*\n\n---",
@@ -601,7 +681,7 @@ export const SUCCESS_STORIES_COURSE: CourseSyllabus = {
               "published": true
             },
             {
-              "id": "ss-mod-6-les-13",
+              "id": "sdb-mod-2-les-7",
               "title": "6. Communicating with Enterprise Customers (FDPM / FDE Track)",
               "kind": "lesson",
               "content": "## 6. Communicating with Enterprise Customers (FDPM / FDE Track)\n\n### 6A. Handling an Enterprise Executive Complaint (*\"The AI is too slow—agents won't use it\"*)\n> \"With an enterprise executive—say a COO telling me *'Your AI is too slow, our agents hate it'*—I want them to leave the room clear on three things: **what's actually happening, what trade-off we're choosing, and how we'll prove it works**.\n>\n> 1. **Clarify before diagnosing**: *'Are agents waiting during a live customer call, or reviewing completed tickets afterward? And is it always slow, or just occasional 10-second spikes?'* (Because averages lie—a good average hides terrible tail latency.)\n> 2. **Explain the bottleneck in plain English**: *'Every answer has three steps: searching your docs, checking your order system, and writing the reply. Let's measure which step is dragging before we guess.'*\n> 3. **Give concrete options + bounded pilot**: *'We can switch to a smaller, faster model—and test if it still handles your messy edge cases; we can stream the first words immediately; or we can pre-fetch order context before the agent opens the ticket. Let's run a 2-week pilot on one workflow with clear speed and quality targets—and a clear fallback if we miss them. Does that scope work for your team?'*\"\n\n### 6B. Field Deployment Example (Bomie at a Local Café)\n> \"A concrete example from **Bomie** was deploying with a neighborhood café owner in Seattle/Las Vegas who wanted local creators to drive walk-in traffic for a new seasonal drink.\n>\n> I didn't start by pitching AI—I started by learning how the café actually ran: which drinks had the best margin, when their slow afternoon hours were, and what would make a campaign worth repeating.\n>\n> Two practical issues came up fast: first, the owner didn't know how to write prompts or creative briefs, and second, they worried about paying creators upfront who might flake. So I was completely honest about what Bomie's AI should and shouldn't own: we used **one-tap campaign templates + 30-second script copilots** to remove the blank-screen work, **automated FTC compliance checks**, and locked payouts behind our **30/40/30 Stripe milestone escrow** so the owner never felt exposed.\n>\n> We started with one clearly scoped pilot campaign—tracked via **QR vouchers** at the register so the owner could see actual walk-in redemptions, not just TikTok views. When early feedback showed creators needed clearer shot lists, we tweaked the template that same week. Seeing real foot traffic from QR scans gave the owner the confidence to run repeat campaigns.\n>\n> **Debrief One-Liner**: *With enterprise or SMB customers, earn the right to talk about technology by understanding their P&L first—and stay accountable all the way to the business outcome.*\"",
@@ -615,5 +695,14 @@ export const SUCCESS_STORIES_COURSE: CourseSyllabus = {
     }
   ],
   "published": true,
-  "updatedAt": "2026-12-01T13:05:00.000Z"
+  "updatedAt": "2026-12-01T13:15:00.000Z"
 };
+
+export function pruneSplitModulesFromSuccessStories(course: CourseSyllabus): CourseSyllabus {
+  const splitIds = new Set(["ss-mod-4", "ss-mod-5", "ss-mod-6"]);
+  if (!course.modules.some((m) => splitIds.has(m.id))) return course;
+  return {
+    ...course,
+    modules: course.modules.filter((m) => !splitIds.has(m.id)),
+  };
+}
