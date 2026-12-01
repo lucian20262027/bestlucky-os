@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef } from 'react';
-import { Bold, Eraser, Highlighter, Italic } from 'lucide-react';
+import { Bold, Eraser, Highlighter, Italic, Underline } from 'lucide-react';
 import { HtmlSyncWidget } from '@/components/HtmlSyncWidget';
 
 interface RichAnswerEditorProps {
@@ -210,6 +210,19 @@ export function RichAnswerEditor({
           title="Italic"
         >
           <Italic className="h-3 w-3" />
+        </button>
+
+        <button
+          type="button"
+          data-testid="rich-editor-underline"
+          onMouseDown={(e) => {
+            e.preventDefault();
+            applyCommand('underline');
+          }}
+          className="rounded-lg border border-[#ECECF2] bg-white p-1.5 text-[#525260] hover:border-[#6E32F5] hover:text-[#6E32F5]"
+          title="Underline"
+        >
+          <Underline className="h-3 w-3" />
         </button>
 
         <button

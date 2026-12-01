@@ -1717,9 +1717,25 @@ function CourseSyllabusContent() {
                             ? 'Article is inline-editable. Sync HTML or append a video block below.'
                             : 'Lesson Editor — 可直接上传/同步 HTML 讲义、插入视频或编辑下方正文。'}
                         </span>
-                        {inlineNotice && (
-                          <span className="font-medium text-emerald-700">{inlineNotice}</span>
-                        )}
+                        <div className="flex items-center gap-1.5">
+                          {activeHtmlPage && editingInlineArticle && (
+                            <button
+                              type="button"
+                              data-testid="inline-article-underline"
+                              onMouseDown={(e) => {
+                                e.preventDefault();
+                                inlineIframeRef.current?.contentDocument?.execCommand('underline');
+                              }}
+                              className="inline-flex items-center gap-1 rounded-lg border border-[#D4C5FD] bg-white px-2.5 py-1 text-[11px] font-semibold text-[#5D26D9] underline hover:bg-[#EFE8FF]"
+                              title="Underline selected text inside HTML article"
+                            >
+                              U 下划线
+                            </button>
+                          )}
+                          {inlineNotice && (
+                            <span className="font-medium text-emerald-700">{inlineNotice}</span>
+                          )}
+                        </div>
                       </div>
                       <HtmlSyncWidget
                         linkedPageId={activeHtmlPage?.id}
