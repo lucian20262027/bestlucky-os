@@ -67,6 +67,12 @@ interface AppContextValue {
   deleteCustomQuestion: (id: string) => void;
   updateQuestionNotes: (questionId: string, patch: Partial<QuestionUserNotes>) => void;
   updateCourseSyllabus: (role: CourseTrackId, syllabus: CourseSyllabus) => void;
+  createCourse: (input: {
+    title: string;
+    subtitle?: string;
+    badge?: string;
+  }) => CourseSyllabus;
+  deleteCourse: (role: CourseTrackId) => void;
   toggleCourseLessonComplete: (
     role: CourseTrackId,
     moduleId: string,
@@ -1241,6 +1247,95 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     [commit]
   );
 
+  const createCourse = useCallback(
+    (input: { title: string; subtitle?: string; badge?: string }): CourseSyllabus => {
+      const cleanTitle = input.title.trim() || 'New Custom Course';
+      const slug = cleanTitle
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/(^-|-$)/g, '')
+        .slice(0, 28);
+      const id: CourseTrackId = `custom-${slug || 'course'}-${Date.now().toString(36)}`;
+      const now = new Date().toISOString();
+      const created: CourseSyllabus = {
+        role: id,
+        editionBadge: input.badge?.trim() || 'Custom',
+        heroTitle: cleanTitle,
+        heroTitleStyle: { fontFamily: 'sans', fontSize: '2xl' },
+        heroSubtitle:
+          input.subtitle?.trim() ||
+          'Custom study track — add HTML guides, notes, and YouTube walkthroughs.',
+        highlights: [
+          'Upload self-contained HTML guides or write custom scripts',
+          'Attach multiple YouTube walkthroughs per lesson',
+          'Track lesson completion across modules',
+        ],
+        modules: [
+          {
+            id: `${id}-mod-1`,
+            title: 'Module 1 · Foundations',
+            description: 'Click + Add to add your first HTML guide, script, or YouTube lesson.',
+            titleStyle: { fontFamily: 'sans', fontSize: 'lg' },
+            subSections: [
+              {
+                id: `${id}-mod-1-sub-1`,
+                title: 'Overview',
+                titleStyle: { fontFamily: 'sans', fontSize: 'base' },
+                lessons: [],
+              },
+            ],
+          },
+        ],
+        published: true,
+        updatedAt: now,
+      };
+      commit((prev) => {
+        const prevOrder = prev.courseNavOrder ?? Object.keys(prev.courses);
+        const nextOrder = prevOrder.includes(id) ? prevOrder : [...prevOrder, id];
+        const nextHidden = (prev.hiddenCourseTracks ?? []).filter((x) => x !== id);
+        return {
+          ...prev,
+          courses: {
+            ...prev.courses,
+            [id]: created,
+          },
+          courseNavOrder: nextOrder,
+          hiddenCourseTracks: nextHidden,
+        };
+      });
+      return created;
+    },
+    [commit]
+  );
+
+  const deleteCourse = useCallback(
+    (role: CourseTrackId) => {
+      commit((prev) => {
+        const isBuiltIn =
+          role === 'self-intro' ||
+          ['fde', 'fdpm', 'ai-pm', 'pm', 'operations', 'program-manager', 'consulting'].includes(
+            role
+          );
+        if (isBuiltIn) {
+          const nextHidden = Array.from(new Set([...(prev.hiddenCourseTracks ?? []), role]));
+          return {
+            ...prev,
+            hiddenCourseTracks: nextHidden,
+          };
+        }
+        const nextCourses = { ...prev.courses };
+        delete nextCourses[role];
+        return {
+          ...prev,
+          courses: nextCourses,
+          courseNavOrder: (prev.courseNavOrder ?? []).filter((id) => id !== role),
+          hiddenCourseTracks: (prev.hiddenCourseTracks ?? []).filter((id) => id !== role),
+        };
+      });
+    },
+    [commit]
+  );
+
   const updateGoogleCalendarUrl = useCallback(
     (url: string) => {
       commit((prev) => ({
@@ -1326,6 +1421,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         syncThemeFromHtml,
         updateCustomCategories,
         updateCourseNav,
+        createCourse,
+        deleteCourse,
         updateGoogleCalendarUrl,
         exportBackup,
         importBackup,

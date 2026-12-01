@@ -60,7 +60,18 @@ const ROLE_ICON_MAP: Record<RoleTrack, typeof Rocket> = {
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const { state, mounted, syncStatus, lastSyncError, retryCloudSync, updateCourseNav, setSettingsOpen } = useApp();
+  const {
+    state,
+    mounted,
+    syncStatus,
+    lastSyncError,
+    retryCloudSync,
+    updateCourseNav,
+    createCourse,
+    deleteCourse,
+    setSettingsOpen,
+  } = useApp();
+  const [newCourseTitle, setNewCourseTitle] = useState('');
   const [mobileOpen, setMobileOpen] = useState(false);
   const [heroMantraOpen, setHeroMantraOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -519,6 +530,17 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 </div>
                 <div className="mt-1 space-y-0.5">
                   {(() => {
+                    const builtInIds = new Set<string>([
+                      ...ROLE_LIST.map((r) => r.id),
+                      'self-intro',
+                    ]);
+                    const customEntries = Object.entries(state.courses)
+                      .filter(([id]) => !builtInIds.has(id))
+                      .map(([id, c]) => ({
+                        id,
+                        defaultLabel: c.heroTitle || 'Custom Course',
+                        Icon: BookOpen,
+                      }));
                     const defaultEntries = [
                       ...ROLE_LIST.map((r) => ({
                         id: r.id,
@@ -530,6 +552,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                         defaultLabel: 'Self Intro & Company Culture Fit',
                         Icon: Sparkles,
                       },
+                      ...customEntries,
                     ];
 
                     if (flyout !== 'courses') {
@@ -623,9 +646,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                                   </button>
                                   <button
                                     type="button"
-                                    onClick={() => hideCourse(entry.id)}
+                                    onClick={() => deleteCourse(entry.id)}
                                     className="rounded p-1 text-[#848494] hover:bg-white hover:text-rose-600"
-                                    title="Hide course"
+                                    title={builtInIds.has(entry.id) ? 'Hide course' : 'Delete course'}
                                   >
                                     <Trash2 className="h-3 w-3" />
                                   </button>
@@ -634,15 +657,48 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                             </div>
                           );
                         })}
-                        {coursesEditMode && hiddenSet.size > 0 && (
-                          <button
-                            type="button"
-                            onClick={() => updateCourseNav(orderedEntries.map((e) => e.id), [])}
-                            className="mt-1 flex w-full items-center justify-center gap-1 rounded-lg border border-dashed border-[#D4C5FD] py-1 text-[11px] font-semibold text-[#6E32F5] hover:bg-[#F5F3FF]"
-                          >
-                            <RotateCcw className="h-3 w-3" />
-                            Restore hidden ({hiddenSet.size})
-                          </button>
+                        {coursesEditMode && (
+                          <div className="mt-2 space-y-1.5 border-t border-[#ECECF2] pt-2">
+                            <div className="flex items-center gap-1">
+                              <input
+                                type="text"
+                                data-testid="flyout-add-course-input"
+                                value={newCourseTitle}
+                                onChange={(e) => setNewCourseTitle(e.target.value)}
+                                onKeyDown={(e) => {
+                                  if (e.key === 'Enter' && newCourseTitle.trim()) {
+                                    e.preventDefault();
+                                    createCourse({ title: newCourseTitle.trim() });
+                                    setNewCourseTitle('');
+                                  }
+                                }}
+                                placeholder="New course name..."
+                                className="min-w-0 flex-1 rounded-lg border border-[#D4D8E4] bg-white px-2.5 py-1 text-xs text-[#111118] focus:border-[#6E32F5] focus:outline-none"
+                              />
+                              <button
+                                type="button"
+                                data-testid="flyout-add-course-btn"
+                                onClick={() => {
+                                  if (!newCourseTitle.trim()) return;
+                                  createCourse({ title: newCourseTitle.trim() });
+                                  setNewCourseTitle('');
+                                }}
+                                className="rounded-lg bg-[#6E32F5] px-2.5 py-1 text-xs font-semibold text-white hover:bg-[#5B24D6]"
+                              >
+                                + Add
+                              </button>
+                            </div>
+                            {hiddenSet.size > 0 && (
+                              <button
+                                type="button"
+                                onClick={() => updateCourseNav(orderedEntries.map((e) => e.id), [])}
+                                className="flex w-full items-center justify-center gap-1 rounded-lg border border-dashed border-[#D4C5FD] py-1 text-[11px] font-semibold text-[#6E32F5] hover:bg-[#F5F3FF]"
+                              >
+                                <RotateCcw className="h-3 w-3" />
+                                Restore hidden ({hiddenSet.size})
+                              </button>
+                            )}
+                          </div>
                         )}
                       </>
                     );

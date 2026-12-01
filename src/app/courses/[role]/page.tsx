@@ -130,13 +130,6 @@ function estimateSpeakingStats(text: string): {
 function CourseSyllabusContent() {
   const params = useParams<{ role: string }>();
   const rawRole = typeof params?.role === 'string' ? params.role : 'fde';
-  const role: CourseTrackId =
-    rawRole === 'self-intro'
-      ? 'self-intro'
-      : ROLES_BY_ID[rawRole as RoleTrack]
-        ? (rawRole as RoleTrack)
-        : 'fde';
-  const questionDefaultRole: RoleTrack = role === 'self-intro' ? 'fde' : role;
 
   const {
     state,
@@ -148,6 +141,16 @@ function CourseSyllabusContent() {
     deployHtmlPage,
     updateHtmlPage,
   } = useApp();
+
+  const role: CourseTrackId =
+    rawRole === 'self-intro' ||
+    Boolean(ROLES_BY_ID[rawRole as RoleTrack]) ||
+    Boolean(state.courses[rawRole])
+      ? (rawRole as CourseTrackId)
+      : 'fde';
+  const questionDefaultRole: RoleTrack = ROLES_BY_ID[role as RoleTrack]
+    ? (role as RoleTrack)
+    : 'pm';
 
   const [editMode, setEditMode] = useState(false);
   const [collapsedSubs, setCollapsedSubs] = useState<Record<string, boolean>>({});
@@ -404,7 +407,16 @@ function CourseSyllabusContent() {
             'Future: Why This Company & Team (30s)',
           ],
         }
-      : ROLES_BY_ID[role];
+      : ROLES_BY_ID[role as RoleTrack] ?? {
+          id: role,
+          shortLabel: course?.editionBadge || 'Custom',
+          label: course?.heroTitle || 'Custom Course',
+          defaultScratchpadSections: [
+            'Core Thesis & Framing',
+            'Key Trade-offs & Metrics',
+            'Examples & Follow-Ups',
+          ],
+        };
 
   const stats = useMemo(() => {
     if (!course) return { total: 0, done: 0, pct: 0, videos: 0 };

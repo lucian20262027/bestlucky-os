@@ -248,7 +248,10 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
                       {c.heroTitle}
                     </span>
                     <span className="text-[11px] text-[var(--ink-muted)]">
-                      {c.role === 'self-intro' ? 'Self Intro & Culture' : ROLES_BY_ID[c.role].shortLabel}
+                      {c.role === 'self-intro'
+                        ? 'Self Intro & Culture'
+                        : ROLES_BY_ID[c.role as keyof typeof ROLES_BY_ID]?.shortLabel ??
+                          (c.editionBadge || 'Course')}
                     </span>
                   </Link>
                 ))}

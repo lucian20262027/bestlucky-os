@@ -7,7 +7,7 @@ export type RoleTrack =
   | 'pgm'
   | 'consulting';
 
-export type CourseTrackId = RoleTrack | 'self-intro';
+export type CourseTrackId = RoleTrack | 'self-intro' | (string & {});
 
 export type RoundType =
   | 'phone-screen'
