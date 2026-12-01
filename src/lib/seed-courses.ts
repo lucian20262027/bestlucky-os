@@ -1,5 +1,6 @@
 import { ROLES_BY_ID } from './roles';
 import { SEED_QUESTIONS } from './seed-questions';
+import { SUCCESS_STORIES_COURSE } from './seed-success-stories';
 import {
   DEFAULT_HERO_STYLE,
   DEFAULT_MODULE_STYLE,
@@ -607,4 +608,5 @@ export const SEED_COURSES: Record<CourseTrackId, CourseSyllabus> = {
     published: true,
     updatedAt: '2026-11-22T00:00:00Z',
   },
+  'success-stories': SUCCESS_STORIES_COURSE,
 };

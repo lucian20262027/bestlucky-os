@@ -1,5 +1,6 @@
 import { mergePmAcedSyllabus } from './pm-syllabus-merge';
 import { SEED_COURSES } from './seed-courses';
+import { SUCCESS_STORIES_COURSE } from './seed-success-stories';
 import { SEED_KNOWLEDGE_SNIPPETS, SEED_VOCAB_ITEMS } from './seed-knowledge';
 import { SEED_LIBRARY_ITEMS, SEED_QUESTION_NOTES } from './seed-library';
 import { DEFAULT_RESUME_SUMMARY, SEED_STORIES } from './seed-stories';
@@ -235,6 +236,7 @@ export function createDefaultState(baseTodayISO?: string): AppState {
     courses: {
       ...SEED_COURSES,
       pm: mergePmAcedSyllabus(SEED_COURSES.pm).merged,
+      'success-stories': SUCCESS_STORIES_COURSE,
     },
     userGoals: {
       summary:
@@ -314,6 +316,7 @@ export function loadAppState(): AppState {
         return {
           ...rawCourses,
           pm: mergePmAcedSyllabus(rawCourses.pm).merged,
+          'success-stories': rawCourses['success-stories'] ?? SUCCESS_STORIES_COURSE,
         };
       })(),
       userGoals: {
@@ -450,6 +453,7 @@ export function parseImportedState(jsonText: string): AppState | null {
         return {
           ...rawCourses,
           pm: mergePmAcedSyllabus(rawCourses.pm).merged,
+          'success-stories': rawCourses['success-stories'] ?? SUCCESS_STORIES_COURSE,
         };
       })(),
       userGoals: { ...defaults.userGoals, ...(parsed.userGoals ?? {}) },
