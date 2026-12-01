@@ -64,90 +64,6 @@ export const SUCCESS_STORIES_COURSE: CourseSyllabus = {
       ]
     },
     {
-      "id": "ss-mod-1",
-      "title": "Personal Fit & Philosophy",
-      "description": "Builder identity, product intuition, and AI-native leadership philosophy.",
-      "titleStyle": {
-        "fontFamily": "sans",
-        "fontSize": "lg"
-      },
-      "subSections": [
-        {
-          "id": "ss-mod-1-sub-1",
-          "title": "Overview",
-          "titleStyle": {
-            "fontFamily": "sans",
-            "fontSize": "base"
-          },
-          "lessons": [
-            {
-              "id": "ss-mod-1-les-1",
-              "title": "1. Tell Me About Yourself",
-              "kind": "lesson",
-              "content": "## 1. Tell Me About Yourself\nSee [00-tell-me-about-yourself.md](file:///Users/chenxingwang/.gemini/antigravity/scratch/pm-interview-dojo/my-stories/00-tell-me-about-yourself.md) for your finalized A (AI PM), B (FDPM/FDE), and C (Big Tech Core PM) scripts.\n\n---",
-              "contentHtml": "<h2 style=\"margin:20px 0 10px;font-size:18px;font-weight:700;color:#111118;\">1. Tell Me About Yourself</h2>\n<p style=\"margin:8px 0;\">See [00-tell-me-about-yourself.md](file:///Users/chenxingwang/.gemini/antigravity/scratch/pm-interview-dojo/my-stories/00-tell-me-about-yourself.md) for your finalized A (AI PM), B (FDPM/FDE), and C (Big Tech Core PM) scripts.</p>\n<hr style=\"margin:16px 0;border:none;border-top:1px solid #ECEEF4;\" />",
-              "summary": "1. Tell Me About Yourself See [00 tell me about yourself.md](file:///Users/chenxingwang/.gemini/antigravity/scratch/pm interview dojo/my sto",
-              "published": true
-            },
-            {
-              "id": "ss-mod-1-les-2",
-              "title": "2. Tell Me About Bomie / Why Aren't You Continuing Bomie Full-Time?",
-              "kind": "lesson",
-              "content": "## 2. Tell Me About Bomie / Why Aren't You Continuing Bomie Full-Time?\n\n### Spoken Answer (~65s)\n> \"Bomie is an AI Commerce OS I built to connect neighborhood businesses—like local cafés or salons—with local micro-creators. Think of a coffee shop owner who just wants three creators to film their new seasonal latte this Friday, without paying $5,000 to an agency. Bomie handles the matching, 30-second video scripts, FTC compliance checks, Stripe milestone payouts, and tracked QR vouchers for walk-in traffic.\n>\n> As for stepping back from active mobile app development: I'll be completely honest—building a consumer AI wrapper as a solo bootstrapped founder right now is brutal. Every three weeks, OpenAI or Anthropic ships something that eats half your roadmap before breakfast.\n>\n> What Bomie *did* give me was clarity on where I'm at my best: sitting with real users, figuring out where AI actually breaks in messy workflows, and building evals and guardrails that make it reliable. Now I want to bring that founder ownership to a team operating at massive scale—where the moat isn't a clever prompt, it's distribution, data, and deep workflow integration.\"\n\n---",
-              "contentHtml": "<h2 style=\"margin:20px 0 10px;font-size:18px;font-weight:700;color:#111118;\">2. Tell Me About Bomie / Why Aren't You Continuing Bomie Full-Time?</h2>\n<h3 style=\"margin:18px 0 8px;font-size:16px;font-weight:700;color:#111118;\">Spoken Answer (~65s)</h3>\n<blockquote style=\"margin:10px 0;padding:10px 14px;border-left:3px solid #6E32F5;background:#F8F6FF;border-radius:0 8px 8px 0;color:#344054;\">\"Bomie is an AI Commerce OS I built to connect neighborhood businesses—like local cafés or salons—with local micro-creators. Think of a coffee shop owner who just wants three creators to film their new seasonal latte this Friday, without paying $5,000 to an agency. Bomie handles the matching, 30-second video scripts, FTC compliance checks, Stripe milestone payouts, and tracked QR vouchers for walk-in traffic.</blockquote>\n<p style=\"margin:8px 0;\">&gt;</p>\n<blockquote style=\"margin:10px 0;padding:10px 14px;border-left:3px solid #6E32F5;background:#F8F6FF;border-radius:0 8px 8px 0;color:#344054;\">As for stepping back from active mobile app development: I'll be completely honest—building a consumer AI wrapper as a solo bootstrapped founder right now is brutal. Every three weeks, OpenAI or Anthropic ships something that eats half your roadmap before breakfast.</blockquote>\n<p style=\"margin:8px 0;\">&gt;</p>\n<blockquote style=\"margin:10px 0;padding:10px 14px;border-left:3px solid #6E32F5;background:#F8F6FF;border-radius:0 8px 8px 0;color:#344054;\">What Bomie <em>did</em> give me was clarity on where I'm at my best: sitting with real users, figuring out where AI actually breaks in messy workflows, and building evals and guardrails that make it reliable. Now I want to bring that founder ownership to a team operating at massive scale—where the moat isn't a clever prompt, it's distribution, data, and deep workflow integration.\"</blockquote>\n<hr style=\"margin:16px 0;border:none;border-top:1px solid #ECEEF4;\" />",
-              "summary": "2. Tell Me About Bomie / Why Aren't You Continuing Bomie Full Time? Spoken Answer (~65s) \"Bomie is an AI Commerce OS I built to connect neig",
-              "published": true
-            },
-            {
-              "id": "ss-mod-1-les-3",
-              "title": "3. Why [Company] / Why This Role? (Universal Master Version)",
-              "kind": "lesson",
-              "content": "## 3. Why [Company] / Why This Role? (Universal Master Version)\n\n### Spoken Script (~75–85s — Only Swap `[Track]` & `[Company]`)\n> \"I believe the next generation of **[AI products / platform growth / enterprise AI]** looks fundamentally different; most outcomes will be delivered through scalable systems, not manual workflows, and increasingly without a human in the loop. As a **[Product Leader / FDPM]**, I want to own a portfolio of those systems and flex across whatever the team needs to drive adoption and value at scale.\n>\n> As a builder, I think *'How could we solve this with an agent or automated workflow?'* as a reflex—my default is to build a scalable mechanism before I build a manual process. But I'm also fluent in the craft of staying close to users: I've personally run 0-to-1 concierge pilots, diagnosed raw funnel drops, and aligned cross-functional war rooms. I move comfortably between shipping an AI-native workflow on Monday and sitting with engineers or customers on Tuesday.\n>\n> Across TikTok Shop and my own AI startup Bomie, I've designed and shipped products that take users from activation to retention and real revenue. Instead of just shipping isolated features, I manage a portfolio of compounding assets—each one serving more users, more effectively, every week it ships. And I hold a high bar for measurable impact: I instrument what I build, and retire what doesn't earn its keep.\n>\n> I understand the PM job market is brutally oversupplied right now, so why not go build the thing a saturated market actually pays for: the operator who can scope a problem, map the process, clean the data, and get a room to agree—and that's exactly what I want to bring to **[Company]**.\"\n\n---",
-              "contentHtml": "<h2 style=\"margin:20px 0 10px;font-size:18px;font-weight:700;color:#111118;\">3. Why [Company] / Why This Role? (Universal Master Version)</h2>\n<h3 style=\"margin:18px 0 8px;font-size:16px;font-weight:700;color:#111118;\">Spoken Script (~75–85s — Only Swap <code style=\"background:#F4F0FF;color:#5D26D9;padding:1px 5px;border-radius:4px;font-size:0.9em;\">[Track]</code> &amp; <code style=\"background:#F4F0FF;color:#5D26D9;padding:1px 5px;border-radius:4px;font-size:0.9em;\">[Company]</code>)</h3>\n<blockquote style=\"margin:10px 0;padding:10px 14px;border-left:3px solid #6E32F5;background:#F8F6FF;border-radius:0 8px 8px 0;color:#344054;\">\"I believe the next generation of <strong>[AI products / platform growth / enterprise AI]</strong> looks fundamentally different; most outcomes will be delivered through scalable systems, not manual workflows, and increasingly without a human in the loop. As a <strong>[Product Leader / FDPM]</strong>, I want to own a portfolio of those systems and flex across whatever the team needs to drive adoption and value at scale.</blockquote>\n<p style=\"margin:8px 0;\">&gt;</p>\n<blockquote style=\"margin:10px 0;padding:10px 14px;border-left:3px solid #6E32F5;background:#F8F6FF;border-radius:0 8px 8px 0;color:#344054;\">As a builder, I think <em>'How could we solve this with an agent or automated workflow?'</em> as a reflex—my default is to build a scalable mechanism before I build a manual process. But I'm also fluent in the craft of staying close to users: I've personally run 0-to-1 concierge pilots, diagnosed raw funnel drops, and aligned cross-functional war rooms. I move comfortably between shipping an AI-native workflow on Monday and sitting with engineers or customers on Tuesday.</blockquote>\n<p style=\"margin:8px 0;\">&gt;</p>\n<blockquote style=\"margin:10px 0;padding:10px 14px;border-left:3px solid #6E32F5;background:#F8F6FF;border-radius:0 8px 8px 0;color:#344054;\">Across TikTok Shop and my own AI startup Bomie, I've designed and shipped products that take users from activation to retention and real revenue. Instead of just shipping isolated features, I manage a portfolio of compounding assets—each one serving more users, more effectively, every week it ships. And I hold a high bar for measurable impact: I instrument what I build, and retire what doesn't earn its keep.</blockquote>\n<p style=\"margin:8px 0;\">&gt;</p>\n<blockquote style=\"margin:10px 0;padding:10px 14px;border-left:3px solid #6E32F5;background:#F8F6FF;border-radius:0 8px 8px 0;color:#344054;\">I understand the PM job market is brutally oversupplied right now, so why not go build the thing a saturated market actually pays for: the operator who can scope a problem, map the process, clean the data, and get a room to agree—and that's exactly what I want to bring to <strong>[Company]</strong>.\"</blockquote>\n<hr style=\"margin:16px 0;border:none;border-top:1px solid #ECEEF4;\" />",
-              "summary": "3. Why [Company] / Why This Role? (Universal Master Version) Spoken Script (~75–85s — Only Swap [Track] & [Company] ) \"I believe the next ge",
-              "published": true
-            },
-            {
-              "id": "ss-mod-1-les-4",
-              "title": "4. What's Your Biggest Strength & Weakness?",
-              "kind": "lesson",
-              "content": "## 4. What's Your Biggest Strength & Weakness?\n\n### Strength (~40s)\n> \"Staying calm and creating clarity when everything is on fire—which honestly comes from running over 200 marathons, with a personal best of 2 hours 38 minutes. When you're at mile 22 and your legs are screaming, panic doesn't help; you just break it down to the next mile marker. In product, when a launch is breaking or stakeholders are yelling, I'm usually the person who quietly pulls the logs, separates facts from noise, and gets everyone focused on the next concrete decision.\"\n\n### Weakness (~45s)\n> \"My founder background gave me a slight 'bias for speed' problem—especially early on. Under tight deadlines, I used to think, *'Why schedule three alignment meetings when I can just ship it by Friday?'* Turns out, shipping fast without bringing people along just means you spend next Monday apologizing.\n>\n> I learned that the hard way at TikTok after a global launch where a few regional leads felt steamrolled. Now, I deliberately slow down at kickoff—I share a 4-week visibility calendar and ask partners *'what breaks on your side if we do this?'*—so we move fast *together* instead of me sprinting ahead alone.\"\n\n---",
-              "contentHtml": "<h2 style=\"margin:20px 0 10px;font-size:18px;font-weight:700;color:#111118;\">4. What's Your Biggest Strength &amp; Weakness?</h2>\n<h3 style=\"margin:18px 0 8px;font-size:16px;font-weight:700;color:#111118;\">Strength (~40s)</h3>\n<blockquote style=\"margin:10px 0;padding:10px 14px;border-left:3px solid #6E32F5;background:#F8F6FF;border-radius:0 8px 8px 0;color:#344054;\">\"Staying calm and creating clarity when everything is on fire—which honestly comes from running over 200 marathons, with a personal best of 2 hours 38 minutes. When you're at mile 22 and your legs are screaming, panic doesn't help; you just break it down to the next mile marker. In product, when a launch is breaking or stakeholders are yelling, I'm usually the person who quietly pulls the logs, separates facts from noise, and gets everyone focused on the next concrete decision.\"</blockquote>\n<h3 style=\"margin:18px 0 8px;font-size:16px;font-weight:700;color:#111118;\">Weakness (~45s)</h3>\n<blockquote style=\"margin:10px 0;padding:10px 14px;border-left:3px solid #6E32F5;background:#F8F6FF;border-radius:0 8px 8px 0;color:#344054;\">\"My founder background gave me a slight 'bias for speed' problem—especially early on. Under tight deadlines, I used to think, <em>'Why schedule three alignment meetings when I can just ship it by Friday?'</em> Turns out, shipping fast without bringing people along just means you spend next Monday apologizing.</blockquote>\n<p style=\"margin:8px 0;\">&gt;</p>\n<blockquote style=\"margin:10px 0;padding:10px 14px;border-left:3px solid #6E32F5;background:#F8F6FF;border-radius:0 8px 8px 0;color:#344054;\">I learned that the hard way at TikTok after a global launch where a few regional leads felt steamrolled. Now, I deliberately slow down at kickoff—I share a 4-week visibility calendar and ask partners <em>'what breaks on your side if we do this?'</em>—so we move fast <em>together</em> instead of me sprinting ahead alone.\"</blockquote>\n<hr style=\"margin:16px 0;border:none;border-top:1px solid #ECEEF4;\" />",
-              "summary": "4. What's Your Biggest Strength & Weakness? Strength (~40s) \"Staying calm and creating clarity when everything is on fire—which honestly com",
-              "published": true
-            },
-            {
-              "id": "ss-mod-1-les-5",
-              "title": "5. How Do You Adapt When a New Urgent \"P0\" Lands Mid-Sprint?",
-              "kind": "lesson",
-              "content": "## 5. How Do You Adapt When a New Urgent \"P0\" Lands Mid-Sprint?\n\n### Spoken Answer (~55s)\n> \"First, I don't ask *'How do we cram this in?'* I ask: **'What changed in the business?'** Because if something is truly a P0, a customer assumption or revenue risk just shifted.\n>\n> Next, I treat it as **replacement work, not addition work**. If everything is P0, nothing is P0—and burning out engineers is a terrible strategy. I go straight to leadership with a simple trade-off menu: *'To take this on today, we need to pause Project A or trim scope on Project B. Which trade-off do you want?'*\n>\n> Teams actually handle sudden pivots really well—as long as you're honest about what's getting dropped.\"\n\n---",
-              "contentHtml": "<h2 style=\"margin:20px 0 10px;font-size:18px;font-weight:700;color:#111118;\">5. How Do You Adapt When a New Urgent \"P0\" Lands Mid-Sprint?</h2>\n<h3 style=\"margin:18px 0 8px;font-size:16px;font-weight:700;color:#111118;\">Spoken Answer (~55s)</h3>\n<blockquote style=\"margin:10px 0;padding:10px 14px;border-left:3px solid #6E32F5;background:#F8F6FF;border-radius:0 8px 8px 0;color:#344054;\">\"First, I don't ask <em>'How do we cram this in?'</em> I ask: <strong>'What changed in the business?'</strong> Because if something is truly a P0, a customer assumption or revenue risk just shifted.</blockquote>\n<p style=\"margin:8px 0;\">&gt;</p>\n<blockquote style=\"margin:10px 0;padding:10px 14px;border-left:3px solid #6E32F5;background:#F8F6FF;border-radius:0 8px 8px 0;color:#344054;\">Next, I treat it as <strong>replacement work, not addition work</strong>. If everything is P0, nothing is P0—and burning out engineers is a terrible strategy. I go straight to leadership with a simple trade-off menu: <em>'To take this on today, we need to pause Project A or trim scope on Project B. Which trade-off do you want?'</em></blockquote>\n<p style=\"margin:8px 0;\">&gt;</p>\n<blockquote style=\"margin:10px 0;padding:10px 14px;border-left:3px solid #6E32F5;background:#F8F6FF;border-radius:0 8px 8px 0;color:#344054;\">Teams actually handle sudden pivots really well—as long as you're honest about what's getting dropped.\"</blockquote>\n<hr style=\"margin:16px 0;border:none;border-top:1px solid #ECEEF4;\" />",
-              "summary": "5. How Do You Adapt When a New Urgent \"P0\" Lands Mid Sprint? Spoken Answer (~55s) \"First, I don't ask 'How do we cram this in?' I ask: 'What",
-              "published": true
-            },
-            {
-              "id": "ss-mod-1-les-6",
-              "title": "6. How Do You Describe Your Communication Style?",
-              "kind": "lesson",
-              "content": "## 6. How Do You Describe Your Communication Style?\n\n### Spoken Answer (~45s)\n> \"I translate the exact same problem into whatever language helps the person across from me make a decision.\n>\n> With **executives**, I lead with business impact, the decision needed, and two clear options—never model architecture. With **engineers**, I skip the hype and talk system constraints, edge cases, and acceptance criteria. With **Legal**, I talk blast radius and non-negotiable guardrails.\n>\n> My goal isn't to sound smart in every room; it's to make it effortless for each team to say 'yes, let's build.'\"\n\n---",
-              "contentHtml": "<h2 style=\"margin:20px 0 10px;font-size:18px;font-weight:700;color:#111118;\">6. How Do You Describe Your Communication Style?</h2>\n<h3 style=\"margin:18px 0 8px;font-size:16px;font-weight:700;color:#111118;\">Spoken Answer (~45s)</h3>\n<blockquote style=\"margin:10px 0;padding:10px 14px;border-left:3px solid #6E32F5;background:#F8F6FF;border-radius:0 8px 8px 0;color:#344054;\">\"I translate the exact same problem into whatever language helps the person across from me make a decision.</blockquote>\n<p style=\"margin:8px 0;\">&gt;</p>\n<blockquote style=\"margin:10px 0;padding:10px 14px;border-left:3px solid #6E32F5;background:#F8F6FF;border-radius:0 8px 8px 0;color:#344054;\">With <strong>executives</strong>, I lead with business impact, the decision needed, and two clear options—never model architecture. With <strong>engineers</strong>, I skip the hype and talk system constraints, edge cases, and acceptance criteria. With <strong>Legal</strong>, I talk blast radius and non-negotiable guardrails.</blockquote>\n<p style=\"margin:8px 0;\">&gt;</p>\n<blockquote style=\"margin:10px 0;padding:10px 14px;border-left:3px solid #6E32F5;background:#F8F6FF;border-radius:0 8px 8px 0;color:#344054;\">My goal isn't to sound smart in every room; it's to make it effortless for each team to say 'yes, let's build.'\"</blockquote>\n<hr style=\"margin:16px 0;border:none;border-top:1px solid #ECEEF4;\" />",
-              "summary": "6. How Do You Describe Your Communication Style? Spoken Answer (~45s) \"I translate the exact same problem into whatever language helps the p",
-              "published": true
-            },
-            {
-              "id": "ss-mod-1-les-7",
-              "title": "7. Tell Me About a Time You Had to Learn a New Skill Fast",
-              "kind": "lesson",
-              "content": "## 7. Tell Me About a Time You Had to Learn a New Skill Fast\n\n### Spoken Answer (~45s)\n> \"For me, learning a new skill always starts with hitting a real wall—not reading blog posts.\n>\n> When I started shipping LLM support and copywriting tools at TikTok and Bomie, I hit a wall fast: the model looked brilliant in demos, right up until it **confidently hallucinated a fake refund rule or promo discount**. That's when I realized I needed to master **taming AI hallucinations in production**—building severity-weighted eval rubrics, RAG grounding, and confidence guardrails.\n>\n> So instead of chasing every new model paper, I paired my CS Master's in AI with live production testing. Every time I learned a new eval or grounding technique, I threw it straight at messy merchant inputs that same week—because nothing teaches you prompt engineering faster than watching a real user trick your bot into inventing a discount in 10 seconds.\"",
-              "contentHtml": "<h2 style=\"margin:20px 0 10px;font-size:18px;font-weight:700;color:#111118;\">7. Tell Me About a Time You Had to Learn a New Skill Fast</h2>\n<h3 style=\"margin:18px 0 8px;font-size:16px;font-weight:700;color:#111118;\">Spoken Answer (~45s)</h3>\n<blockquote style=\"margin:10px 0;padding:10px 14px;border-left:3px solid #6E32F5;background:#F8F6FF;border-radius:0 8px 8px 0;color:#344054;\">\"For me, learning a new skill always starts with hitting a real wall—not reading blog posts.</blockquote>\n<p style=\"margin:8px 0;\">&gt;</p>\n<blockquote style=\"margin:10px 0;padding:10px 14px;border-left:3px solid #6E32F5;background:#F8F6FF;border-radius:0 8px 8px 0;color:#344054;\">When I started shipping LLM support and copywriting tools at TikTok and Bomie, I hit a wall fast: the model looked brilliant in demos, right up until it <strong>confidently hallucinated a fake refund rule or promo discount</strong>. That's when I realized I needed to master <strong>taming AI hallucinations in production</strong>—building severity-weighted eval rubrics, RAG grounding, and confidence guardrails.</blockquote>\n<p style=\"margin:8px 0;\">&gt;</p>\n<blockquote style=\"margin:10px 0;padding:10px 14px;border-left:3px solid #6E32F5;background:#F8F6FF;border-radius:0 8px 8px 0;color:#344054;\">So instead of chasing every new model paper, I paired my CS Master's in AI with live production testing. Every time I learned a new eval or grounding technique, I threw it straight at messy merchant inputs that same week—because nothing teaches you prompt engineering faster than watching a real user trick your bot into inventing a discount in 10 seconds.\"</blockquote>",
-              "summary": "7. Tell Me About a Time You Had to Learn a New Skill Fast Spoken Answer (~45s) \"For me, learning a new skill always starts with hitting a re",
-              "published": true
-            }
-          ]
-        }
-      ]
-    },
-    {
       "id": "ss-mod-2",
       "title": "Bomie 360° & 0→1 AI Product",
       "description": "Bomie Concierge → AI Commerce OS, Open Prompt Box Evals, Burst Traffic, and SAIO.",
@@ -317,7 +233,111 @@ export const SUCCESS_STORIES_COURSE: CourseSyllabus = {
     }
   ],
   "published": true,
-  "updatedAt": "2026-12-01T13:15:00.000Z"
+  "updatedAt": "2026-12-01T15:21:00.000Z"
+};
+
+export const PERSONAL_FIT_PHILOSOPHY_COURSE: CourseSyllabus = {
+  "role": "personal-fit-philosophy",
+  "editionBadge": "Personal Fit",
+  "heroTitle": "Personal Fit & Philosophy",
+  "heroTitleStyle": {
+    "fontFamily": "sans",
+    "fontSize": "2xl"
+  },
+  "heroSubtitle": "Builder identity, product intuition, and AI-native leadership philosophy.",
+  "highlights": [
+    "Why PM / Why AI-Native Builder positioning",
+    "Product philosophy, taste & high-agency execution",
+    "L7 Principal & AI Lab calibrated personal fit narratives"
+  ],
+  "modules": [
+    {
+      "id": "pfp-mod-1",
+      "title": "Personal Fit & Philosophy",
+      "description": "Builder identity, product intuition, and AI-native leadership philosophy.",
+      "titleStyle": {
+        "fontFamily": "sans",
+        "fontSize": "lg"
+      },
+      "subSections": [
+        {
+          "id": "pfp-mod-1-sub-1",
+          "title": "Overview",
+          "titleStyle": {
+            "fontFamily": "sans",
+            "fontSize": "base"
+          },
+          "lessons": [
+            {
+              "id": "pfp-mod-1-les-1",
+              "title": "1. Tell Me About Yourself",
+              "kind": "lesson",
+              "content": "## 1. Tell Me About Yourself\nSee [00-tell-me-about-yourself.md](file:///Users/chenxingwang/.gemini/antigravity/scratch/pm-interview-dojo/my-stories/00-tell-me-about-yourself.md) for your finalized A (AI PM), B (FDPM/FDE), and C (Big Tech Core PM) scripts.\n\n---",
+              "contentHtml": "<h2 style=\"margin:20px 0 10px;font-size:18px;font-weight:700;color:#111118;\">1. Tell Me About Yourself</h2>\n<p style=\"margin:8px 0;\">See [00-tell-me-about-yourself.md](file:///Users/chenxingwang/.gemini/antigravity/scratch/pm-interview-dojo/my-stories/00-tell-me-about-yourself.md) for your finalized A (AI PM), B (FDPM/FDE), and C (Big Tech Core PM) scripts.</p>\n<hr style=\"margin:16px 0;border:none;border-top:1px solid #ECEEF4;\" />",
+              "summary": "1. Tell Me About Yourself See [00 tell me about yourself.md](file:///Users/chenxingwang/.gemini/antigravity/scratch/pm interview dojo/my sto",
+              "published": true
+            },
+            {
+              "id": "pfp-mod-1-les-2",
+              "title": "2. Tell Me About Bomie / Why Aren't You Continuing Bomie Full-Time?",
+              "kind": "lesson",
+              "content": "## 2. Tell Me About Bomie / Why Aren't You Continuing Bomie Full-Time?\n\n### Spoken Answer (~65s)\n> \"Bomie is an AI Commerce OS I built to connect neighborhood businesses—like local cafés or salons—with local micro-creators. Think of a coffee shop owner who just wants three creators to film their new seasonal latte this Friday, without paying $5,000 to an agency. Bomie handles the matching, 30-second video scripts, FTC compliance checks, Stripe milestone payouts, and tracked QR vouchers for walk-in traffic.\n>\n> As for stepping back from active mobile app development: I'll be completely honest—building a consumer AI wrapper as a solo bootstrapped founder right now is brutal. Every three weeks, OpenAI or Anthropic ships something that eats half your roadmap before breakfast.\n>\n> What Bomie *did* give me was clarity on where I'm at my best: sitting with real users, figuring out where AI actually breaks in messy workflows, and building evals and guardrails that make it reliable. Now I want to bring that founder ownership to a team operating at massive scale—where the moat isn't a clever prompt, it's distribution, data, and deep workflow integration.\"\n\n---",
+              "contentHtml": "<h2 style=\"margin:20px 0 10px;font-size:18px;font-weight:700;color:#111118;\">2. Tell Me About Bomie / Why Aren't You Continuing Bomie Full-Time?</h2>\n<h3 style=\"margin:18px 0 8px;font-size:16px;font-weight:700;color:#111118;\">Spoken Answer (~65s)</h3>\n<blockquote style=\"margin:10px 0;padding:10px 14px;border-left:3px solid #6E32F5;background:#F8F6FF;border-radius:0 8px 8px 0;color:#344054;\">\"Bomie is an AI Commerce OS I built to connect neighborhood businesses—like local cafés or salons—with local micro-creators. Think of a coffee shop owner who just wants three creators to film their new seasonal latte this Friday, without paying $5,000 to an agency. Bomie handles the matching, 30-second video scripts, FTC compliance checks, Stripe milestone payouts, and tracked QR vouchers for walk-in traffic.</blockquote>\n<p style=\"margin:8px 0;\">&gt;</p>\n<blockquote style=\"margin:10px 0;padding:10px 14px;border-left:3px solid #6E32F5;background:#F8F6FF;border-radius:0 8px 8px 0;color:#344054;\">As for stepping back from active mobile app development: I'll be completely honest—building a consumer AI wrapper as a solo bootstrapped founder right now is brutal. Every three weeks, OpenAI or Anthropic ships something that eats half your roadmap before breakfast.</blockquote>\n<p style=\"margin:8px 0;\">&gt;</p>\n<blockquote style=\"margin:10px 0;padding:10px 14px;border-left:3px solid #6E32F5;background:#F8F6FF;border-radius:0 8px 8px 0;color:#344054;\">What Bomie <em>did</em> give me was clarity on where I'm at my best: sitting with real users, figuring out where AI actually breaks in messy workflows, and building evals and guardrails that make it reliable. Now I want to bring that founder ownership to a team operating at massive scale—where the moat isn't a clever prompt, it's distribution, data, and deep workflow integration.\"</blockquote>\n<hr style=\"margin:16px 0;border:none;border-top:1px solid #ECEEF4;\" />",
+              "summary": "2. Tell Me About Bomie / Why Aren't You Continuing Bomie Full Time? Spoken Answer (~65s) \"Bomie is an AI Commerce OS I built to connect neig",
+              "published": true
+            },
+            {
+              "id": "pfp-mod-1-les-3",
+              "title": "3. Why [Company] / Why This Role? (Universal Master Version)",
+              "kind": "lesson",
+              "content": "## 3. Why [Company] / Why This Role? (Universal Master Version)\n\n### Spoken Script (~75–85s — Only Swap `[Track]` & `[Company]`)\n> \"I believe the next generation of **[AI products / platform growth / enterprise AI]** looks fundamentally different; most outcomes will be delivered through scalable systems, not manual workflows, and increasingly without a human in the loop. As a **[Product Leader / FDPM]**, I want to own a portfolio of those systems and flex across whatever the team needs to drive adoption and value at scale.\n>\n> As a builder, I think *'How could we solve this with an agent or automated workflow?'* as a reflex—my default is to build a scalable mechanism before I build a manual process. But I'm also fluent in the craft of staying close to users: I've personally run 0-to-1 concierge pilots, diagnosed raw funnel drops, and aligned cross-functional war rooms. I move comfortably between shipping an AI-native workflow on Monday and sitting with engineers or customers on Tuesday.\n>\n> Across TikTok Shop and my own AI startup Bomie, I've designed and shipped products that take users from activation to retention and real revenue. Instead of just shipping isolated features, I manage a portfolio of compounding assets—each one serving more users, more effectively, every week it ships. And I hold a high bar for measurable impact: I instrument what I build, and retire what doesn't earn its keep.\n>\n> I understand the PM job market is brutally oversupplied right now, so why not go build the thing a saturated market actually pays for: the operator who can scope a problem, map the process, clean the data, and get a room to agree—and that's exactly what I want to bring to **[Company]**.\"\n\n---",
+              "contentHtml": "<h2 style=\"margin:20px 0 10px;font-size:18px;font-weight:700;color:#111118;\">3. Why [Company] / Why This Role? (Universal Master Version)</h2>\n<h3 style=\"margin:18px 0 8px;font-size:16px;font-weight:700;color:#111118;\">Spoken Script (~75–85s — Only Swap <code style=\"background:#F4F0FF;color:#5D26D9;padding:1px 5px;border-radius:4px;font-size:0.9em;\">[Track]</code> &amp; <code style=\"background:#F4F0FF;color:#5D26D9;padding:1px 5px;border-radius:4px;font-size:0.9em;\">[Company]</code>)</h3>\n<blockquote style=\"margin:10px 0;padding:10px 14px;border-left:3px solid #6E32F5;background:#F8F6FF;border-radius:0 8px 8px 0;color:#344054;\">\"I believe the next generation of <strong>[AI products / platform growth / enterprise AI]</strong> looks fundamentally different; most outcomes will be delivered through scalable systems, not manual workflows, and increasingly without a human in the loop. As a <strong>[Product Leader / FDPM]</strong>, I want to own a portfolio of those systems and flex across whatever the team needs to drive adoption and value at scale.</blockquote>\n<p style=\"margin:8px 0;\">&gt;</p>\n<blockquote style=\"margin:10px 0;padding:10px 14px;border-left:3px solid #6E32F5;background:#F8F6FF;border-radius:0 8px 8px 0;color:#344054;\">As a builder, I think <em>'How could we solve this with an agent or automated workflow?'</em> as a reflex—my default is to build a scalable mechanism before I build a manual process. But I'm also fluent in the craft of staying close to users: I've personally run 0-to-1 concierge pilots, diagnosed raw funnel drops, and aligned cross-functional war rooms. I move comfortably between shipping an AI-native workflow on Monday and sitting with engineers or customers on Tuesday.</blockquote>\n<p style=\"margin:8px 0;\">&gt;</p>\n<blockquote style=\"margin:10px 0;padding:10px 14px;border-left:3px solid #6E32F5;background:#F8F6FF;border-radius:0 8px 8px 0;color:#344054;\">Across TikTok Shop and my own AI startup Bomie, I've designed and shipped products that take users from activation to retention and real revenue. Instead of just shipping isolated features, I manage a portfolio of compounding assets—each one serving more users, more effectively, every week it ships. And I hold a high bar for measurable impact: I instrument what I build, and retire what doesn't earn its keep.</blockquote>\n<p style=\"margin:8px 0;\">&gt;</p>\n<blockquote style=\"margin:10px 0;padding:10px 14px;border-left:3px solid #6E32F5;background:#F8F6FF;border-radius:0 8px 8px 0;color:#344054;\">I understand the PM job market is brutally oversupplied right now, so why not go build the thing a saturated market actually pays for: the operator who can scope a problem, map the process, clean the data, and get a room to agree—and that's exactly what I want to bring to <strong>[Company]</strong>.\"</blockquote>\n<hr style=\"margin:16px 0;border:none;border-top:1px solid #ECEEF4;\" />",
+              "summary": "3. Why [Company] / Why This Role? (Universal Master Version) Spoken Script (~75–85s — Only Swap [Track] & [Company] ) \"I believe the next ge",
+              "published": true
+            },
+            {
+              "id": "pfp-mod-1-les-4",
+              "title": "4. What's Your Biggest Strength & Weakness?",
+              "kind": "lesson",
+              "content": "## 4. What's Your Biggest Strength & Weakness?\n\n### Strength (~40s)\n> \"Staying calm and creating clarity when everything is on fire—which honestly comes from running over 200 marathons, with a personal best of 2 hours 38 minutes. When you're at mile 22 and your legs are screaming, panic doesn't help; you just break it down to the next mile marker. In product, when a launch is breaking or stakeholders are yelling, I'm usually the person who quietly pulls the logs, separates facts from noise, and gets everyone focused on the next concrete decision.\"\n\n### Weakness (~45s)\n> \"My founder background gave me a slight 'bias for speed' problem—especially early on. Under tight deadlines, I used to think, *'Why schedule three alignment meetings when I can just ship it by Friday?'* Turns out, shipping fast without bringing people along just means you spend next Monday apologizing.\n>\n> I learned that the hard way at TikTok after a global launch where a few regional leads felt steamrolled. Now, I deliberately slow down at kickoff—I share a 4-week visibility calendar and ask partners *'what breaks on your side if we do this?'*—so we move fast *together* instead of me sprinting ahead alone.\"\n\n---",
+              "contentHtml": "<h2 style=\"margin:20px 0 10px;font-size:18px;font-weight:700;color:#111118;\">4. What's Your Biggest Strength &amp; Weakness?</h2>\n<h3 style=\"margin:18px 0 8px;font-size:16px;font-weight:700;color:#111118;\">Strength (~40s)</h3>\n<blockquote style=\"margin:10px 0;padding:10px 14px;border-left:3px solid #6E32F5;background:#F8F6FF;border-radius:0 8px 8px 0;color:#344054;\">\"Staying calm and creating clarity when everything is on fire—which honestly comes from running over 200 marathons, with a personal best of 2 hours 38 minutes. When you're at mile 22 and your legs are screaming, panic doesn't help; you just break it down to the next mile marker. In product, when a launch is breaking or stakeholders are yelling, I'm usually the person who quietly pulls the logs, separates facts from noise, and gets everyone focused on the next concrete decision.\"</blockquote>\n<h3 style=\"margin:18px 0 8px;font-size:16px;font-weight:700;color:#111118;\">Weakness (~45s)</h3>\n<blockquote style=\"margin:10px 0;padding:10px 14px;border-left:3px solid #6E32F5;background:#F8F6FF;border-radius:0 8px 8px 0;color:#344054;\">\"My founder background gave me a slight 'bias for speed' problem—especially early on. Under tight deadlines, I used to think, <em>'Why schedule three alignment meetings when I can just ship it by Friday?'</em> Turns out, shipping fast without bringing people along just means you spend next Monday apologizing.</blockquote>\n<p style=\"margin:8px 0;\">&gt;</p>\n<blockquote style=\"margin:10px 0;padding:10px 14px;border-left:3px solid #6E32F5;background:#F8F6FF;border-radius:0 8px 8px 0;color:#344054;\">I learned that the hard way at TikTok after a global launch where a few regional leads felt steamrolled. Now, I deliberately slow down at kickoff—I share a 4-week visibility calendar and ask partners <em>'what breaks on your side if we do this?'</em>—so we move fast <em>together</em> instead of me sprinting ahead alone.\"</blockquote>\n<hr style=\"margin:16px 0;border:none;border-top:1px solid #ECEEF4;\" />",
+              "summary": "4. What's Your Biggest Strength & Weakness? Strength (~40s) \"Staying calm and creating clarity when everything is on fire—which honestly com",
+              "published": true
+            },
+            {
+              "id": "pfp-mod-1-les-5",
+              "title": "5. How Do You Adapt When a New Urgent \"P0\" Lands Mid-Sprint?",
+              "kind": "lesson",
+              "content": "## 5. How Do You Adapt When a New Urgent \"P0\" Lands Mid-Sprint?\n\n### Spoken Answer (~55s)\n> \"First, I don't ask *'How do we cram this in?'* I ask: **'What changed in the business?'** Because if something is truly a P0, a customer assumption or revenue risk just shifted.\n>\n> Next, I treat it as **replacement work, not addition work**. If everything is P0, nothing is P0—and burning out engineers is a terrible strategy. I go straight to leadership with a simple trade-off menu: *'To take this on today, we need to pause Project A or trim scope on Project B. Which trade-off do you want?'*\n>\n> Teams actually handle sudden pivots really well—as long as you're honest about what's getting dropped.\"\n\n---",
+              "contentHtml": "<h2 style=\"margin:20px 0 10px;font-size:18px;font-weight:700;color:#111118;\">5. How Do You Adapt When a New Urgent \"P0\" Lands Mid-Sprint?</h2>\n<h3 style=\"margin:18px 0 8px;font-size:16px;font-weight:700;color:#111118;\">Spoken Answer (~55s)</h3>\n<blockquote style=\"margin:10px 0;padding:10px 14px;border-left:3px solid #6E32F5;background:#F8F6FF;border-radius:0 8px 8px 0;color:#344054;\">\"First, I don't ask <em>'How do we cram this in?'</em> I ask: <strong>'What changed in the business?'</strong> Because if something is truly a P0, a customer assumption or revenue risk just shifted.</blockquote>\n<p style=\"margin:8px 0;\">&gt;</p>\n<blockquote style=\"margin:10px 0;padding:10px 14px;border-left:3px solid #6E32F5;background:#F8F6FF;border-radius:0 8px 8px 0;color:#344054;\">Next, I treat it as <strong>replacement work, not addition work</strong>. If everything is P0, nothing is P0—and burning out engineers is a terrible strategy. I go straight to leadership with a simple trade-off menu: <em>'To take this on today, we need to pause Project A or trim scope on Project B. Which trade-off do you want?'</em></blockquote>\n<p style=\"margin:8px 0;\">&gt;</p>\n<blockquote style=\"margin:10px 0;padding:10px 14px;border-left:3px solid #6E32F5;background:#F8F6FF;border-radius:0 8px 8px 0;color:#344054;\">Teams actually handle sudden pivots really well—as long as you're honest about what's getting dropped.\"</blockquote>\n<hr style=\"margin:16px 0;border:none;border-top:1px solid #ECEEF4;\" />",
+              "summary": "5. How Do You Adapt When a New Urgent \"P0\" Lands Mid Sprint? Spoken Answer (~55s) \"First, I don't ask 'How do we cram this in?' I ask: 'What",
+              "published": true
+            },
+            {
+              "id": "pfp-mod-1-les-6",
+              "title": "6. How Do You Describe Your Communication Style?",
+              "kind": "lesson",
+              "content": "## 6. How Do You Describe Your Communication Style?\n\n### Spoken Answer (~45s)\n> \"I translate the exact same problem into whatever language helps the person across from me make a decision.\n>\n> With **executives**, I lead with business impact, the decision needed, and two clear options—never model architecture. With **engineers**, I skip the hype and talk system constraints, edge cases, and acceptance criteria. With **Legal**, I talk blast radius and non-negotiable guardrails.\n>\n> My goal isn't to sound smart in every room; it's to make it effortless for each team to say 'yes, let's build.'\"\n\n---",
+              "contentHtml": "<h2 style=\"margin:20px 0 10px;font-size:18px;font-weight:700;color:#111118;\">6. How Do You Describe Your Communication Style?</h2>\n<h3 style=\"margin:18px 0 8px;font-size:16px;font-weight:700;color:#111118;\">Spoken Answer (~45s)</h3>\n<blockquote style=\"margin:10px 0;padding:10px 14px;border-left:3px solid #6E32F5;background:#F8F6FF;border-radius:0 8px 8px 0;color:#344054;\">\"I translate the exact same problem into whatever language helps the person across from me make a decision.</blockquote>\n<p style=\"margin:8px 0;\">&gt;</p>\n<blockquote style=\"margin:10px 0;padding:10px 14px;border-left:3px solid #6E32F5;background:#F8F6FF;border-radius:0 8px 8px 0;color:#344054;\">With <strong>executives</strong>, I lead with business impact, the decision needed, and two clear options—never model architecture. With <strong>engineers</strong>, I skip the hype and talk system constraints, edge cases, and acceptance criteria. With <strong>Legal</strong>, I talk blast radius and non-negotiable guardrails.</blockquote>\n<p style=\"margin:8px 0;\">&gt;</p>\n<blockquote style=\"margin:10px 0;padding:10px 14px;border-left:3px solid #6E32F5;background:#F8F6FF;border-radius:0 8px 8px 0;color:#344054;\">My goal isn't to sound smart in every room; it's to make it effortless for each team to say 'yes, let's build.'\"</blockquote>\n<hr style=\"margin:16px 0;border:none;border-top:1px solid #ECEEF4;\" />",
+              "summary": "6. How Do You Describe Your Communication Style? Spoken Answer (~45s) \"I translate the exact same problem into whatever language helps the p",
+              "published": true
+            },
+            {
+              "id": "pfp-mod-1-les-7",
+              "title": "7. Tell Me About a Time You Had to Learn a New Skill Fast",
+              "kind": "lesson",
+              "content": "## 7. Tell Me About a Time You Had to Learn a New Skill Fast\n\n### Spoken Answer (~45s)\n> \"For me, learning a new skill always starts with hitting a real wall—not reading blog posts.\n>\n> When I started shipping LLM support and copywriting tools at TikTok and Bomie, I hit a wall fast: the model looked brilliant in demos, right up until it **confidently hallucinated a fake refund rule or promo discount**. That's when I realized I needed to master **taming AI hallucinations in production**—building severity-weighted eval rubrics, RAG grounding, and confidence guardrails.\n>\n> So instead of chasing every new model paper, I paired my CS Master's in AI with live production testing. Every time I learned a new eval or grounding technique, I threw it straight at messy merchant inputs that same week—because nothing teaches you prompt engineering faster than watching a real user trick your bot into inventing a discount in 10 seconds.\"",
+              "contentHtml": "<h2 style=\"margin:20px 0 10px;font-size:18px;font-weight:700;color:#111118;\">7. Tell Me About a Time You Had to Learn a New Skill Fast</h2>\n<h3 style=\"margin:18px 0 8px;font-size:16px;font-weight:700;color:#111118;\">Spoken Answer (~45s)</h3>\n<blockquote style=\"margin:10px 0;padding:10px 14px;border-left:3px solid #6E32F5;background:#F8F6FF;border-radius:0 8px 8px 0;color:#344054;\">\"For me, learning a new skill always starts with hitting a real wall—not reading blog posts.</blockquote>\n<p style=\"margin:8px 0;\">&gt;</p>\n<blockquote style=\"margin:10px 0;padding:10px 14px;border-left:3px solid #6E32F5;background:#F8F6FF;border-radius:0 8px 8px 0;color:#344054;\">When I started shipping LLM support and copywriting tools at TikTok and Bomie, I hit a wall fast: the model looked brilliant in demos, right up until it <strong>confidently hallucinated a fake refund rule or promo discount</strong>. That's when I realized I needed to master <strong>taming AI hallucinations in production</strong>—building severity-weighted eval rubrics, RAG grounding, and confidence guardrails.</blockquote>\n<p style=\"margin:8px 0;\">&gt;</p>\n<blockquote style=\"margin:10px 0;padding:10px 14px;border-left:3px solid #6E32F5;background:#F8F6FF;border-radius:0 8px 8px 0;color:#344054;\">So instead of chasing every new model paper, I paired my CS Master's in AI with live production testing. Every time I learned a new eval or grounding technique, I threw it straight at messy merchant inputs that same week—because nothing teaches you prompt engineering faster than watching a real user trick your bot into inventing a discount in 10 seconds.\"</blockquote>",
+              "summary": "7. Tell Me About a Time You Had to Learn a New Skill Fast Spoken Answer (~45s) \"For me, learning a new skill always starts with hitting a re",
+              "published": true
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "published": true,
+  "updatedAt": "2026-12-01T15:21:00.000Z"
 };
 
 export const DATA_METRICS_GROWTH_COURSE: CourseSyllabus = {
@@ -412,7 +432,7 @@ export const DATA_METRICS_GROWTH_COURSE: CourseSyllabus = {
     }
   ],
   "published": true,
-  "updatedAt": "2026-12-01T13:15:00.000Z"
+  "updatedAt": "2026-12-01T15:21:00.000Z"
 };
 
 export const XFN_CONFLICT_FAILURES_COURSE: CourseSyllabus = {
@@ -516,7 +536,7 @@ export const XFN_CONFLICT_FAILURES_COURSE: CourseSyllabus = {
     }
   ],
   "published": true,
-  "updatedAt": "2026-12-01T13:15:00.000Z"
+  "updatedAt": "2026-12-01T15:21:00.000Z"
 };
 
 export const SYSTEM_DESIGN_BUYIN_COURSE: CourseSyllabus = {
@@ -695,11 +715,11 @@ export const SYSTEM_DESIGN_BUYIN_COURSE: CourseSyllabus = {
     }
   ],
   "published": true,
-  "updatedAt": "2026-12-01T13:15:00.000Z"
+  "updatedAt": "2026-12-01T15:21:00.000Z"
 };
 
 export function pruneSplitModulesFromSuccessStories(course: CourseSyllabus): CourseSyllabus {
-  const splitIds = new Set(["ss-mod-4", "ss-mod-5", "ss-mod-6"]);
+  const splitIds = new Set(["ss-mod-1", "ss-mod-4", "ss-mod-5", "ss-mod-6"]);
   if (!course.modules.some((m) => splitIds.has(m.id))) return course;
   return {
     ...course,

@@ -2,6 +2,7 @@ import { mergePmAcedSyllabus } from './pm-syllabus-merge';
 import { SEED_COURSES } from './seed-courses';
 import {
   DATA_METRICS_GROWTH_COURSE,
+  PERSONAL_FIT_PHILOSOPHY_COURSE,
   pruneSplitModulesFromSuccessStories,
   SUCCESS_STORIES_COURSE,
   SYSTEM_DESIGN_BUYIN_COURSE,
@@ -243,6 +244,7 @@ export function createDefaultState(baseTodayISO?: string): AppState {
       ...SEED_COURSES,
       pm: mergePmAcedSyllabus(SEED_COURSES.pm).merged,
       'success-stories': SUCCESS_STORIES_COURSE,
+      'personal-fit-philosophy': PERSONAL_FIT_PHILOSOPHY_COURSE,
       'data-metrics-growth': DATA_METRICS_GROWTH_COURSE,
       'xfn-conflict-failures': XFN_CONFLICT_FAILURES_COURSE,
       'system-design-buyin': SYSTEM_DESIGN_BUYIN_COURSE,
@@ -328,6 +330,8 @@ export function loadAppState(): AppState {
           'success-stories': pruneSplitModulesFromSuccessStories(
             rawCourses['success-stories'] ?? SUCCESS_STORIES_COURSE
           ),
+          'personal-fit-philosophy':
+            rawCourses['personal-fit-philosophy'] ?? PERSONAL_FIT_PHILOSOPHY_COURSE,
           'data-metrics-growth':
             rawCourses['data-metrics-growth'] ?? DATA_METRICS_GROWTH_COURSE,
           'xfn-conflict-failures':
@@ -473,6 +477,8 @@ export function parseImportedState(jsonText: string): AppState | null {
           'success-stories': pruneSplitModulesFromSuccessStories(
             rawCourses['success-stories'] ?? SUCCESS_STORIES_COURSE
           ),
+          'personal-fit-philosophy':
+            rawCourses['personal-fit-philosophy'] ?? PERSONAL_FIT_PHILOSOPHY_COURSE,
           'data-metrics-growth':
             rawCourses['data-metrics-growth'] ?? DATA_METRICS_GROWTH_COURSE,
           'xfn-conflict-failures':
