@@ -2,7 +2,7 @@ import { mergePmAcedSyllabus } from './pm-syllabus-merge';
 import { SEED_COURSES } from './seed-courses';
 import {
   DATA_METRICS_GROWTH_COURSE,
-  PERSONAL_FIT_PHILOSOPHY_COURSE,
+  mergePersonalFitIntoSelfIntro,
   pruneSplitModulesFromSuccessStories,
   SUCCESS_STORIES_COURSE,
   SYSTEM_DESIGN_BUYIN_COURSE,
@@ -242,9 +242,9 @@ export function createDefaultState(baseTodayISO?: string): AppState {
     },
     courses: {
       ...SEED_COURSES,
+      'self-intro': mergePersonalFitIntoSelfIntro(SEED_COURSES['self-intro']),
       pm: mergePmAcedSyllabus(SEED_COURSES.pm).merged,
       'success-stories': SUCCESS_STORIES_COURSE,
-      'personal-fit-philosophy': PERSONAL_FIT_PHILOSOPHY_COURSE,
       'data-metrics-growth': DATA_METRICS_GROWTH_COURSE,
       'xfn-conflict-failures': XFN_CONFLICT_FAILURES_COURSE,
       'system-design-buyin': SYSTEM_DESIGN_BUYIN_COURSE,
@@ -324,14 +324,13 @@ export function loadAppState(): AppState {
           ...defaults.courses,
           ...(parsed.courses && typeof parsed.courses === 'object' ? parsed.courses : {}),
         };
-        return {
+        const nextCourses = {
           ...rawCourses,
+          'self-intro': mergePersonalFitIntoSelfIntro(rawCourses['self-intro']),
           pm: mergePmAcedSyllabus(rawCourses.pm).merged,
           'success-stories': pruneSplitModulesFromSuccessStories(
             rawCourses['success-stories'] ?? SUCCESS_STORIES_COURSE
           ),
-          'personal-fit-philosophy':
-            rawCourses['personal-fit-philosophy'] ?? PERSONAL_FIT_PHILOSOPHY_COURSE,
           'data-metrics-growth':
             rawCourses['data-metrics-growth'] ?? DATA_METRICS_GROWTH_COURSE,
           'xfn-conflict-failures':
@@ -339,6 +338,8 @@ export function loadAppState(): AppState {
           'system-design-buyin':
             rawCourses['system-design-buyin'] ?? SYSTEM_DESIGN_BUYIN_COURSE,
         };
+        delete (nextCourses as Record<string, unknown>)['personal-fit-philosophy'];
+        return nextCourses;
       })(),
       userGoals: {
         ...defaults.userGoals,
@@ -471,14 +472,13 @@ export function parseImportedState(jsonText: string): AppState | null {
       larkSettings: { ...defaults.larkSettings, ...(parsed.larkSettings ?? {}) },
       courses: (() => {
         const rawCourses = { ...defaults.courses, ...(parsed.courses ?? {}) };
-        return {
+        const nextCourses = {
           ...rawCourses,
+          'self-intro': mergePersonalFitIntoSelfIntro(rawCourses['self-intro']),
           pm: mergePmAcedSyllabus(rawCourses.pm).merged,
           'success-stories': pruneSplitModulesFromSuccessStories(
             rawCourses['success-stories'] ?? SUCCESS_STORIES_COURSE
           ),
-          'personal-fit-philosophy':
-            rawCourses['personal-fit-philosophy'] ?? PERSONAL_FIT_PHILOSOPHY_COURSE,
           'data-metrics-growth':
             rawCourses['data-metrics-growth'] ?? DATA_METRICS_GROWTH_COURSE,
           'xfn-conflict-failures':
@@ -486,6 +486,8 @@ export function parseImportedState(jsonText: string): AppState | null {
           'system-design-buyin':
             rawCourses['system-design-buyin'] ?? SYSTEM_DESIGN_BUYIN_COURSE,
         };
+        delete (nextCourses as Record<string, unknown>)['personal-fit-philosophy'];
+        return nextCourses;
       })(),
       userGoals: { ...defaults.userGoals, ...(parsed.userGoals ?? {}) },
       practiceDatesISO: Array.isArray(parsed.practiceDatesISO)

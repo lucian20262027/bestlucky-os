@@ -2,7 +2,7 @@ import { ROLES_BY_ID } from './roles';
 import { SEED_QUESTIONS } from './seed-questions';
 import {
   DATA_METRICS_GROWTH_COURSE,
-  PERSONAL_FIT_PHILOSOPHY_COURSE,
+  mergePersonalFitIntoSelfIntro,
   SUCCESS_STORIES_COURSE,
   SYSTEM_DESIGN_BUYIN_COURSE,
   XFN_CONFLICT_FAILURES_COURSE,
@@ -505,7 +505,7 @@ export const SEED_COURSES: Record<CourseTrackId, CourseSyllabus> = {
       },
     ]
   ),
-  'self-intro': {
+  'self-intro': mergePersonalFitIntoSelfIntro({
     role: 'self-intro',
     editionBadge: '2026 EDITION',
     heroTitle: 'Self Intro & Company Culture Fit',
@@ -613,9 +613,8 @@ export const SEED_COURSES: Record<CourseTrackId, CourseSyllabus> = {
     ],
     published: true,
     updatedAt: '2026-11-22T00:00:00Z',
-  },
+  }),
   'success-stories': SUCCESS_STORIES_COURSE,
-  'personal-fit-philosophy': PERSONAL_FIT_PHILOSOPHY_COURSE,
   'data-metrics-growth': DATA_METRICS_GROWTH_COURSE,
   'xfn-conflict-failures': XFN_CONFLICT_FAILURES_COURSE,
   'system-design-buyin': SYSTEM_DESIGN_BUYIN_COURSE,

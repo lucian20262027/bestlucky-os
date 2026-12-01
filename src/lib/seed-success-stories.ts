@@ -726,3 +726,13 @@ export function pruneSplitModulesFromSuccessStories(course: CourseSyllabus): Cou
     modules: course.modules.filter((m) => !splitIds.has(m.id)),
   };
 }
+
+export function mergePersonalFitIntoSelfIntro(selfIntro: CourseSyllabus): CourseSyllabus {
+  const existingIds = new Set(selfIntro.modules.map((m) => m.id));
+  const toAdd = PERSONAL_FIT_PHILOSOPHY_COURSE.modules.filter((m) => !existingIds.has(m.id));
+  if (toAdd.length === 0) return selfIntro;
+  return {
+    ...selfIntro,
+    modules: [...selfIntro.modules, ...toAdd],
+  };
+}
