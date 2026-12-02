@@ -5,13 +5,11 @@ import {
   DATA_METRICS_GROWTH_COURSE,
   DEPLOYMENT_COURSE,
   FAIL_STORIES_COURSE,
-  GTM_EXECUTION_COURSE,
   mergePersonalFitIntoSelfIntro,
   pruneSplitModulesFromSuccessStories,
   refreshCommunicationBuyinCourse,
   refreshDataMetricsCourse,
   refreshDeploymentCourse,
-  refreshGtmExecutionCourse,
   refreshSystemDesignCourse,
   refreshXfnConflictCourse,
   SUCCESS_STORIES_COURSE,
@@ -261,7 +259,6 @@ export function createDefaultState(baseTodayISO?: string): AppState {
       'communication-buyin': COMMUNICATION_BUYIN_COURSE,
       'fail-stories': FAIL_STORIES_COURSE,
       deployment: DEPLOYMENT_COURSE,
-      'gtm-execution': GTM_EXECUTION_COURSE,
     },
     userGoals: {
       summary:
@@ -361,12 +358,10 @@ export function loadAppState(): AppState {
           deployment: refreshDeploymentCourse(
             rawCourses.deployment ?? DEPLOYMENT_COURSE
           ),
-          'gtm-execution': refreshGtmExecutionCourse(
-            rawCourses['gtm-execution'] ?? GTM_EXECUTION_COURSE
-          ),
         };
         delete (nextCourses as Record<string, unknown>)['personal-fit-philosophy'];
         delete (nextCourses as Record<string, unknown>)['system-design-buyin'];
+        delete (nextCourses as Record<string, unknown>)['gtm-execution'];
         return nextCourses;
       })(),
       userGoals: {
@@ -549,12 +544,10 @@ export function parseImportedState(jsonText: string): AppState | null {
           deployment: refreshDeploymentCourse(
             rawCourses.deployment ?? DEPLOYMENT_COURSE
           ),
-          'gtm-execution': refreshGtmExecutionCourse(
-            rawCourses['gtm-execution'] ?? GTM_EXECUTION_COURSE
-          ),
         };
         delete (nextCourses as Record<string, unknown>)['personal-fit-philosophy'];
         delete (nextCourses as Record<string, unknown>)['system-design-buyin'];
+        delete (nextCourses as Record<string, unknown>)['gtm-execution'];
         return nextCourses;
       })(),
       userGoals: { ...defaults.userGoals, ...(parsed.userGoals ?? {}) },
