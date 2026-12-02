@@ -241,11 +241,29 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     setLastSyncError(null);
     try {
       const payloadState = compactStateForCloudSync(nextState);
-      const res = await fetch('/api/sync/state', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ workspaceId: 'lucian-main', state: payloadState }),
-      });
+      const rawBody = JSON.stringify({ workspaceId: 'lucian-main', state: payloadState });
+
+      let res: Response;
+      if (typeof CompressionStream !== 'undefined' && rawBody.length > 200_000) {
+        const compressedStream = new Blob([rawBody])
+          .stream()
+          .pipeThrough(new CompressionStream('gzip'));
+        const compressedBuffer = await new Response(compressedStream).arrayBuffer();
+        res = await fetch('/api/sync/state', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/octet-stream',
+            'x-bl-encoding': 'gzip',
+          },
+          body: compressedBuffer,
+        });
+      } else {
+        res = await fetch('/api/sync/state', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: rawBody,
+        });
+      }
       const raw = await res.text();
       let json: {
         configured?: boolean;

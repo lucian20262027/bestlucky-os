@@ -395,8 +395,34 @@ export function loadAppState(): AppState {
 }
 
 function compactStateForLocalStorage(state: AppState, aggressive: boolean): AppState {
+  const stripLargeImages = (val?: string) =>
+    val ? val.replace(/data:image\/[^"')\s]{20000,}/gi, '') : val;
+
   return {
     ...state,
+    ...(aggressive
+      ? {
+          courses: Object.fromEntries(
+            Object.entries(state.courses).map(([k, course]) => [
+              k,
+              {
+                ...course,
+                modules: course.modules.map((m) => ({
+                  ...m,
+                  subSections: m.subSections.map((s) => ({
+                    ...s,
+                    lessons: s.lessons.map((l) => ({
+                      ...l,
+                      contentHtml: stripLargeImages(l.contentHtml),
+                      summary: l.summary?.slice(0, 140),
+                    })),
+                  })),
+                })),
+              },
+            ])
+          ) as AppState['courses'],
+        }
+      : {}),
     deployedHtmlPages: (state.deployedHtmlPages ?? []).map((p) => ({
       ...p,
       // Full lossless HTML is already persisted in IndexedDB (html-snapshot-db) & R2

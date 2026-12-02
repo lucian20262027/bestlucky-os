@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { neon, type NeonQueryFunction } from '@neondatabase/serverless';
+import { gunzipSync } from 'zlib';
 
 const DEFAULT_WORKSPACE = 'lucian-main';
 
@@ -76,10 +77,17 @@ export async function POST(req: NextRequest) {
   }
 
   try {
-    const body = (await req.json()) as {
-      workspaceId?: string;
-      state?: unknown;
-    };
+    let body: { workspaceId?: string; state?: unknown };
+    if (req.headers.get('x-bl-encoding') === 'gzip') {
+      const buf = Buffer.from(await req.arrayBuffer());
+      const jsonText = gunzipSync(buf).toString('utf8');
+      body = JSON.parse(jsonText) as { workspaceId?: string; state?: unknown };
+    } else {
+      body = (await req.json()) as {
+        workspaceId?: string;
+        state?: unknown;
+      };
+    }
     const workspaceId = body.workspaceId?.trim() || DEFAULT_WORKSPACE;
     if (!body.state || typeof body.state !== 'object') {
       return NextResponse.json(
