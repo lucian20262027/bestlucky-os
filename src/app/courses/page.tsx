@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import {
   ArrowRight,
   BookOpen,
+  Download,
   Plus,
   RotateCcw,
   Sparkles,
@@ -14,6 +15,7 @@ import {
   X,
 } from 'lucide-react';
 import { useApp } from '@/components/AppProvider';
+import { downloadOfflineFlashcardPack } from '@/lib/offline-export';
 import { ROLE_LIST } from '@/lib/roles';
 import { SELF_INTRO_COURSE_META } from '@/lib/seed-courses';
 import { CourseTrackId } from '@/lib/types';
@@ -126,6 +128,15 @@ export default function CoursesDirectoryPage() {
               Restore Hidden ({hiddenCount})
             </button>
           )}
+          <button
+            type="button"
+            data-testid="export-offline-pack-btn"
+            onClick={downloadOfflineFlashcardPack}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#ECECF2] bg-white px-3.5 py-2 text-xs font-semibold text-[#111118] transition hover:border-[#6E32F5] hover:text-[#6E32F5]"
+          >
+            <Download className="h-3.5 w-3.5 text-[#6E32F5]" />
+            Offline Study Pack
+          </button>
           <button
             type="button"
             data-testid="add-course-btn"

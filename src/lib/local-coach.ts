@@ -1,4 +1,5 @@
 import { PERSONA_CONFIGS, ROLES_BY_ID, ROUND_LABELS } from './roles';
+import { matchCasesForQuestion } from './case-matcher';
 import {
   ChatMessage,
   CustomLoopPlan,
@@ -345,6 +346,48 @@ export function evaluateSessionLocally(params: {
       ? `【本地教练评分引擎】综合得分 ${overallScore}/5.0（${verdict}）。你在「${weakestDim.labelZh}」还有最大提分空间（${weakestDim.score}/5.0）。建议立刻点击下方「针对最弱维度加练 3 分钟」把该项拉高到 4.2+。`
       : `Local Coach Rubric Score: ${overallScore}/5.0 (${verdict}). Your highest-leverage improvement area is "${weakestDim.label}" (${weakestDim.score}/5.0). Run a 3-minute targeted drill below to lock in Strong Hire signals.`;
 
+  const matchedCase = matchCasesForQuestion(question);
+  const firstTurn = candidateMsgs[0]?.text ?? '';
+  const hasStrongOpening = firstTurn.trim().split(/\s+/).length >= 12 && (hasStructure || hasNumbers || hasTradeoffs);
+  const hasGuardrailSignal = /(\bguardrail|\bcounter-?metric|\bfallback|\bholdout|\brollback|\bhitl|\bcircuit breaker|护栏|兜底|回滚|抽检)/i.test(
+    allCandidateEvidence
+  );
+  const hasSecondaryFailure = /(\bsecondary|\bfailure mode|\bscale|\bedge case|\bbypass|\bautomation bias|\bdrift|次生|失效|漂移|绕过)/i.test(
+    allCandidateEvidence
+  );
+
+  const l7Checklist = [
+    {
+      label: '10s Opening Hook',
+      passed: hasStrongOpening,
+      note: hasStrongOpening
+        ? 'Led with decisive framing early in the response.'
+        : `Lead with the core decision first: "${matchedCase.primary.openingHook.slice(0, 90)}..."`,
+    },
+    {
+      label: 'Real Metrics & Baseline',
+      passed: hasNumbers && hasMetrics,
+      note:
+        hasNumbers && hasMetrics
+          ? 'Cited quantified metrics alongside KPI definitions.'
+          : `Anchor on concrete metrics like: ${matchedCase.primary.headlineMetric}`,
+    },
+    {
+      label: 'Counter-Metric / Guardrail',
+      passed: hasGuardrailSignal,
+      note: hasGuardrailSignal
+        ? 'Included explicit guardrail / fallback protection.'
+        : `Missing explicit guardrail — target: ${matchedCase.primary.guardrail}`,
+    },
+    {
+      label: 'Secondary Failure Mode',
+      passed: hasSecondaryFailure,
+      note: hasSecondaryFailure
+        ? 'Addressed what breaks next at scale or under edge cases.'
+        : 'Add 1 sentence on secondary failure modes (e.g., automation bias, bypass rate, or silent drift).',
+    },
+  ];
+
   return {
     overallScore,
     verdict,
@@ -354,6 +397,7 @@ export function evaluateSessionLocally(params: {
     missingSignals: missingSignals.slice(0, 4),
     rewrites,
     recommendedDrillFocus: `${weakestDim.label}: ${weakestDim.advice}`,
+    l7Checklist,
     engineMode: 'local_fallback',
   };
 }

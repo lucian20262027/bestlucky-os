@@ -31,6 +31,7 @@ import { useApp } from './AppProvider';
 import { DiagramBoard } from './DiagramBoard';
 import { VoiceCoachPanel } from './VoiceCoachPanel';
 import { requestInterviewerTurn, requestSessionEvaluation } from '@/lib/ai-client';
+import { matchCasesForQuestion } from '@/lib/case-matcher';
 import {
   formatDuration,
   getQuestionById,
@@ -892,6 +893,30 @@ export function MockRoom({ questionId }: { questionId: string }) {
                       </button>
                     </div>
 
+                    <div className="mt-4 rounded-xl border border-[#E4D9FF] bg-[#FAF8FF] p-3.5">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-[11px] font-semibold uppercase tracking-wider text-[#5D26D9]">
+                          Recommended L7 Target Case
+                        </span>
+                        <span className="rounded-md bg-white px-2 py-0.5 text-[11px] font-semibold text-[#111118] border border-[#E4D9FF]">
+                          {matchCasesForQuestion(question).primary.headlineMetric}
+                        </span>
+                      </div>
+                      <div className="mt-1 text-xs font-semibold text-[#111118]">
+                        {matchCasesForQuestion(question).primary.title}
+                      </div>
+                      <div className="mt-2 grid gap-2 text-[11px] sm:grid-cols-2">
+                        <div className="rounded-lg bg-white p-2 border border-[#ECECF2]">
+                          <span className="font-semibold text-[#5D26D9]">10s Hook: </span>
+                          &ldquo;{matchCasesForQuestion(question).primary.openingHook}&rdquo;
+                        </div>
+                        <div className="rounded-lg bg-white p-2 border border-[#ECECF2]">
+                          <span className="font-semibold text-[#5D26D9]">Guardrail: </span>
+                          {matchCasesForQuestion(question).primary.guardrail}
+                        </div>
+                      </div>
+                    </div>
+
                     <div className="mt-5 grid gap-3 sm:grid-cols-2">
                       <div className="rounded-xl border border-emerald-200 bg-emerald-50/50 p-4">
                         <div className="text-xs font-semibold text-emerald-800">
@@ -956,6 +981,42 @@ export function MockRoom({ questionId }: { questionId: string }) {
                           Drill Weakest Dimension (3m)
                         </button>
                       </div>
+
+                      {/* L7 4-Point Hard Rubric Checklist */}
+                      {evaluation.l7Checklist && evaluation.l7Checklist.length > 0 && (
+                        <div
+                          data-testid="l7-hard-checklist"
+                          className="mt-4 rounded-xl border border-[#E4D9FF] bg-[#FAF8FF] p-3.5"
+                        >
+                          <div className="text-[11px] font-semibold uppercase tracking-wider text-[#5D26D9]">
+                            L7 Principal 4-Point Hard Check
+                          </div>
+                          <div className="mt-2 grid gap-2 sm:grid-cols-2">
+                            {evaluation.l7Checklist.map((item, idx) => (
+                              <div
+                                key={idx}
+                                className={`rounded-lg border p-2.5 text-xs ${
+                                  item.passed
+                                    ? 'border-emerald-200 bg-emerald-50/70'
+                                    : 'border-rose-200 bg-rose-50/70'
+                                }`}
+                              >
+                                <div className="flex items-center gap-1.5 font-semibold">
+                                  <span>{item.passed ? '✓' : '✕'}</span>
+                                  <span
+                                    className={
+                                      item.passed ? 'text-emerald-900' : 'text-rose-900'
+                                    }
+                                  >
+                                    {item.label}
+                                  </span>
+                                </div>
+                                <p className="mt-1 text-[11px] text-[#2E2E3A]">{item.note}</p>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      )}
 
                       {/* 5 Dimensions */}
                       <div className="mt-5 space-y-3">

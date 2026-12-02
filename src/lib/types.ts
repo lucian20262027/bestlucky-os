@@ -137,6 +137,11 @@ export interface SessionEvaluation {
   missingSignals: string[];
   rewrites: RewriteSuggestion[];
   recommendedDrillFocus: string;
+  l7Checklist?: Array<{
+    label: string;
+    passed: boolean;
+    note: string;
+  }>;
   engineMode?: 'live_gemini' | 'local_fallback';
 }
 
@@ -442,6 +447,10 @@ export interface JobApplication {
   recruiterName?: string;
   notes?: string;
   debriefs: PostInterviewDebrief[];
+  roundStoryLocks?: Array<{
+    roundLabel: string;
+    caseId: string;
+  }>;
   updatedAt: string;
 }
 

@@ -6,6 +6,7 @@ import {
   generateLocalInterviewerReply,
 } from '@/lib/local-coach';
 import { PERSONA_CONFIGS, ROLES_BY_ID } from '@/lib/roles';
+import { matchCasesForQuestion } from '@/lib/case-matcher';
 import { analyzeVocabFallback } from '@/lib/vocab-analyzer';
 import {
   ChatMessage,
@@ -831,6 +832,7 @@ Rules:
       const diagramNodes = (payload.diagramNodes as DiagramNode[]) ?? [];
       const diagramEdges = (payload.diagramEdges as DiagramEdge[]) ?? [];
       const roleCfg = ROLES_BY_ID[question.role];
+      const matchedCase = matchCasesForQuestion(question);
 
       const systemInstruction = `You are a calibrating ${roleCfg.label} Hiring Committee Bar-Raiser.
 Evaluate the candidate rigorously on a 1.0 to 5.0 scale across 5 dimensions:
@@ -839,6 +841,12 @@ Evaluate the candidate rigorously on a 1.0 to 5.0 scale across 5 dimensions:
 3. execution_metrics ("Execution, Metrics & Quantification" / "执行落地与定量指标")
 4. customer_stakeholder ("Customer & Stakeholder Judgment" / "客户洞察与跨团队协同")
 5. communication_conciseness ("Executive Synthesis & Conciseness" / "表达清晰度与高层总结")
+
+ALSO evaluate 4 mandatory L7 Principal Hard Checks in l7Checklist:
+1. "10s Opening Hook": Did the candidate lead immediately with a decisive framing/judgment rather than rambling setup?
+2. "Real Metrics & Baseline": Did they cite concrete numbers & baseline rather than vague adjectives?
+3. "Counter-Metric / Guardrail": Did they state an explicit guardrail or counter-metric? (Target case guardrail: ${matchedCase.primary.guardrail})
+4. "Secondary Failure Mode": Did they identify what breaks next at scale or under edge cases?
 
 Be fair, specific, and evidence-based. Quote or paraphrase actual gaps from their transcript/notes. Provide concrete "Before -> Strong Hire Rewrite" upgrades.
 ${getLangInstruction(language)}`;
@@ -899,6 +907,18 @@ ${getLangInstruction(language)}`;
               },
             },
             recommendedDrillFocus: { type: 'string' },
+            l7Checklist: {
+              type: 'array',
+              items: {
+                type: 'object',
+                properties: {
+                  label: { type: 'string' },
+                  passed: { type: 'boolean' },
+                  note: { type: 'string' },
+                },
+                required: ['label', 'passed', 'note'],
+              },
+            },
           },
           required: [
             'overallScore',
@@ -909,6 +929,7 @@ ${getLangInstruction(language)}`;
             'missingSignals',
             'rewrites',
             'recommendedDrillFocus',
+            'l7Checklist',
           ],
         },
         systemInstruction

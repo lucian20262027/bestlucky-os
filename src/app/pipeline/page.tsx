@@ -27,6 +27,7 @@ import {
   X,
 } from 'lucide-react';
 import { useApp } from '@/components/AppProvider';
+import { CANONICAL_CASES } from '@/lib/case-catalog';
 import {
   daysUntil,
   getAllQuestions,
@@ -94,6 +95,50 @@ const STAGES: Array<{
 ];
 
 const STAGE_ORDER = STAGES.map((s) => s.id);
+
+const DEFAULT_STORY_ROUNDS = [
+  'Round 1: Screen / HM',
+  'Round 2: Product / Case',
+  'Round 3: System / Execution',
+  'Round 4: XFN / Behavioral',
+];
+
+function getStoryLockCollisions(
+  locks?: Array<{ roundLabel: string; caseId: string }>
+): string[] {
+  if (!locks || locks.length === 0) return [];
+  const warnings: string[] = [];
+  const seenCases = new Map<string, string>();
+  const seenGroups = new Map<string, { roundLabel: string; title: string }>();
+
+  for (const lock of locks) {
+    if (!lock.caseId) continue;
+    const c = CANONICAL_CASES.find((item) => item.id === lock.caseId);
+    if (!c) continue;
+    if (seenCases.has(c.id)) {
+      warnings.push(
+        `Duplicate case "${c.shortTitle}" used in both ${seenCases.get(c.id)} and ${lock.roundLabel}.`
+      );
+    } else {
+      seenCases.set(c.id, lock.roundLabel);
+    }
+
+    if (c.antiCollisionGroup) {
+      const prev = seenGroups.get(c.antiCollisionGroup);
+      if (prev && prev.title !== c.shortTitle) {
+        warnings.push(
+          `Anti-collision overlap (${c.antiCollisionGroup}): "${prev.title}" (${prev.roundLabel}) & "${c.shortTitle}" (${lock.roundLabel}).`
+        );
+      } else if (!prev) {
+        seenGroups.set(c.antiCollisionGroup, {
+          roundLabel: lock.roundLabel,
+          title: c.shortTitle,
+        });
+      }
+    }
+  }
+  return warnings;
+}
 
 function getStageMeta(stage: PipelineStage) {
   return STAGES.find((s) => s.id === stage) ?? STAGES[0];
@@ -529,6 +574,27 @@ function PipelineInner() {
                                       {app.debriefs.length === 1 ? 'debrief' : 'debriefs'}
                                     </span>
                                   )}
+                                  {(() => {
+                                    const lockedCount = (app.roundStoryLocks ?? []).filter(
+                                      (l) => Boolean(l.caseId)
+                                    ).length;
+                                    const collisions = getStoryLockCollisions(app.roundStoryLocks);
+                                    if (collisions.length > 0) {
+                                      return (
+                                        <span className="inline-flex items-center gap-1 rounded-md bg-rose-50 px-2 py-0.5 text-[11px] font-semibold text-rose-700 ring-1 ring-rose-200">
+                                          Story Collision ({collisions.length})
+                                        </span>
+                                      );
+                                    }
+                                    if (lockedCount > 0) {
+                                      return (
+                                        <span className="inline-flex items-center gap-1 rounded-md bg-[#f4efff] px-2 py-0.5 text-[11px] font-medium text-[#5d26d9]">
+                                          {lockedCount}/4 Stories Locked
+                                        </span>
+                                      );
+                                    }
+                                    return null;
+                                  })()}
                                 </div>
                               )}
 
@@ -1285,6 +1351,85 @@ function WarRoomModal({
                   No post-interview debriefs logged yet. Capture signals right after each round while details are fresh.
                 </p>
               )}
+            </section>
+
+            {/* 4-Round Story Lock (Onsite Anti-Collision Allocator) */}
+            <section
+              data-testid="four-round-story-lock"
+              className="rounded-xl border border-[#e2d4ff] bg-[#faf8ff] p-4"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="text-sm font-semibold text-[#111118]">
+                  4-Round Story Lock (Anti-Collision)
+                </h3>
+                <span className="text-[11px] font-medium text-[#5d26d9]">
+                  Lock distinct cases per round
+                </span>
+              </div>
+
+              <div className="mt-3 space-y-2">
+                {DEFAULT_STORY_ROUNDS.map((roundLabel, idx) => {
+                  const locks = app.roundStoryLocks ?? [];
+                  const currentCaseId =
+                    locks.find((l) => l.roundLabel === roundLabel)?.caseId ?? '';
+                  return (
+                    <div key={roundLabel} className="space-y-1">
+                      <label className="block text-[11px] font-medium text-[#5b5b6b]">
+                        {roundLabel}
+                      </label>
+                      <select
+                        data-testid={`story-lock-round-${idx + 1}`}
+                        value={currentCaseId}
+                        onChange={(e) => {
+                          const nextCaseId = e.target.value;
+                          const nextLocks = DEFAULT_STORY_ROUNDS.map((rl) => {
+                            if (rl === roundLabel) {
+                              return { roundLabel: rl, caseId: nextCaseId };
+                            }
+                            return (
+                              locks.find((l) => l.roundLabel === rl) ?? {
+                                roundLabel: rl,
+                                caseId: '',
+                              }
+                            );
+                          });
+                          onUpdateApp({
+                            ...app,
+                            roundStoryLocks: nextLocks,
+                            updatedAt: new Date().toISOString(),
+                          });
+                        }}
+                        className="w-full rounded-lg border border-[#e2e2ec] bg-white px-2.5 py-1.5 text-xs text-[#111118] focus:border-[#6e32f5] focus:outline-none"
+                      >
+                        <option value="">— Select L7 Case —</option>
+                        {CANONICAL_CASES.map((c) => (
+                          <option key={c.id} value={c.id}>
+                            {c.shortTitle} ({c.courseLabel})
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {(() => {
+                const collisions = getStoryLockCollisions(app.roundStoryLocks);
+                if (collisions.length === 0) return null;
+                return (
+                  <div
+                    data-testid="story-lock-collision-warning"
+                    className="mt-3 rounded-lg border border-rose-200 bg-rose-50 p-2.5 text-[11px] text-rose-800"
+                  >
+                    <strong className="block font-semibold">Collision Warning:</strong>
+                    <ul className="mt-1 list-disc pl-4 space-y-0.5">
+                      {collisions.map((w, i) => (
+                        <li key={i}>{w}</li>
+                      ))}
+                    </ul>
+                  </div>
+                );
+              })()}
             </section>
 
             {/* Reverse Q&A Builder & Company Notes */}

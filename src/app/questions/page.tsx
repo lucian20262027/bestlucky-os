@@ -11,6 +11,7 @@ import {
   ChevronDown,
   ChevronUp,
   Clock,
+  Download,
   Edit3,
   FileText,
   FileUp,
@@ -18,10 +19,13 @@ import {
   Plus,
   Search,
   Sparkles,
+  Timer,
   Trash2,
   Video,
 } from 'lucide-react';
+import { DrillTeleprompter } from '@/components/DrillTeleprompter';
 import { matchCasesForPrompt, matchCasesForQuestion } from '@/lib/case-matcher';
+import { downloadOfflineFlashcardPack } from '@/lib/offline-export';
 import { useApp } from '@/components/AppProvider';
 import { BankHubTabs } from '@/components/BankHubTabs';
 import { QuestionModal } from '@/components/QuestionModal';
@@ -71,6 +75,8 @@ function QuestionBankInner() {
   const [expandedRubrics, setExpandedRubrics] = useState<Record<string, boolean>>({});
   const [expandedAnswers, setExpandedAnswers] = useState<Record<string, boolean>>({});
   const [expandedMatches, setExpandedMatches] = useState<Record<string, boolean>>({});
+  const [expandedDrills, setExpandedDrills] = useState<Record<string, boolean>>({});
+  const [instantDrillOpen, setInstantDrillOpen] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
   const [editingQuestion, setEditingQuestion] = useState<InterviewQuestion | null>(null);
 
@@ -200,6 +206,16 @@ function QuestionBankInner() {
             className="rounded-xl border border-[#ECECF2] bg-white px-3 py-2 text-xs font-medium text-[#525260] hover:text-[#111118]"
           >
             {state.aiSettings.language === 'en' ? 'Hints: EN Only' : 'Bilingual Hints: On'}
+          </button>
+
+          <button
+            type="button"
+            data-testid="questions-offline-pack-btn"
+            onClick={downloadOfflineFlashcardPack}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#ECECF2] bg-white px-3.5 py-2 text-xs font-semibold text-[#111118] hover:border-[#6E32F5]"
+          >
+            <Download className="h-3.5 w-3.5 text-[#6E32F5]" />
+            Offline Pack
           </button>
 
           <Link
@@ -512,14 +528,39 @@ function QuestionBankInner() {
                   </span>
                 )}
               </div>
-              <Link
-                href={`/courses/${instantMatch.primary.courseRole}`}
-                className="inline-flex items-center gap-1 rounded-lg border border-[#D4C5FD] bg-[#F9F6FF] px-2.5 py-1 text-[11px] font-semibold text-[#5D26D9] hover:bg-[#F1EAFF]"
-              >
-                Open {instantMatch.primary.courseLabel}
-                <ArrowUpRight className="h-3 w-3" />
-              </Link>
+              <div className="flex flex-wrap items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => setInstantDrillOpen((v) => !v)}
+                  className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition ${
+                    instantDrillOpen
+                      ? 'border-[#6E32F5] bg-[#6E32F5] text-white'
+                      : 'border-[#D4C5FD] bg-white text-[#5D26D9] hover:bg-[#F1EAFF]'
+                  }`}
+                >
+                  <Timer className="h-3 w-3" />
+                  {instantDrillOpen ? 'Hide 90s Drill' : '90s Drill Mode'}
+                </button>
+                <Link
+                  href={`/courses/${instantMatch.primary.courseRole}`}
+                  className="inline-flex items-center gap-1 rounded-lg border border-[#D4C5FD] bg-[#F9F6FF] px-2.5 py-1 text-[11px] font-semibold text-[#5D26D9] hover:bg-[#F1EAFF]"
+                >
+                  Open {instantMatch.primary.courseLabel}
+                  <ArrowUpRight className="h-3 w-3" />
+                </Link>
+              </div>
             </div>
+
+            {instantDrillOpen && (
+              <DrillTeleprompter
+                caseTitle={instantMatch.primary.shortTitle}
+                keywords={instantMatch.primary.keywords}
+                headlineMetric={instantMatch.primary.headlineMetric}
+                openingHook={instantMatch.primary.openingHook}
+                guardrail={instantMatch.primary.guardrail}
+                oneLiner={instantMatch.primary.oneLiner}
+              />
+            )}
 
             <div className="grid gap-2.5 text-xs md:grid-cols-3">
               <div className="rounded-lg bg-[#FAFAFC] p-2.5">
@@ -763,14 +804,41 @@ function QuestionBankInner() {
                           {caseMatch.primary.headlineMetric}
                         </span>
                       </div>
-                      <Link
-                        href={`/courses/${caseMatch.primary.courseRole}`}
-                        className="inline-flex items-center gap-1 rounded-lg border border-[#D4C5FD] bg-white px-2.5 py-1 text-[11px] font-semibold text-[#5D26D9] hover:bg-[#F3ECFF]"
-                      >
-                        Open {caseMatch.primary.courseLabel}
-                        <ArrowUpRight className="h-3 w-3" />
-                      </Link>
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setExpandedDrills((prev) => ({ ...prev, [q.id]: !prev[q.id] }))
+                          }
+                          className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition ${
+                            expandedDrills[q.id]
+                              ? 'border-[#6E32F5] bg-[#6E32F5] text-white'
+                              : 'border-[#D4C5FD] bg-white text-[#5D26D9] hover:bg-[#F3ECFF]'
+                          }`}
+                        >
+                          <Timer className="h-3 w-3" />
+                          {expandedDrills[q.id] ? 'Hide 90s Drill' : '90s Drill'}
+                        </button>
+                        <Link
+                          href={`/courses/${caseMatch.primary.courseRole}`}
+                          className="inline-flex items-center gap-1 rounded-lg border border-[#D4C5FD] bg-white px-2.5 py-1 text-[11px] font-semibold text-[#5D26D9] hover:bg-[#F3ECFF]"
+                        >
+                          Open {caseMatch.primary.courseLabel}
+                          <ArrowUpRight className="h-3 w-3" />
+                        </Link>
+                      </div>
                     </div>
+
+                    {expandedDrills[q.id] && (
+                      <DrillTeleprompter
+                        caseTitle={caseMatch.primary.shortTitle}
+                        keywords={caseMatch.primary.keywords}
+                        headlineMetric={caseMatch.primary.headlineMetric}
+                        openingHook={caseMatch.primary.openingHook}
+                        guardrail={caseMatch.primary.guardrail}
+                        oneLiner={caseMatch.primary.oneLiner}
+                      />
+                    )}
 
                     <div className="grid gap-2.5 text-xs md:grid-cols-3">
                       <div className="rounded-lg bg-white p-2.5 border border-[#ECECF2]">
