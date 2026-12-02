@@ -7,6 +7,7 @@ import {
   pruneSplitModulesFromSuccessStories,
   refreshCommunicationModule,
   refreshDataMetricsCourse,
+  refreshXfnConflictCourse,
   SUCCESS_STORIES_COURSE,
   SYSTEM_DESIGN_BUYIN_COURSE,
   XFN_CONFLICT_FAILURES_COURSE,
@@ -338,8 +339,9 @@ export function loadAppState(): AppState {
           'data-metrics-growth': refreshDataMetricsCourse(
             rawCourses['data-metrics-growth'] ?? DATA_METRICS_GROWTH_COURSE
           ),
-          'xfn-conflict-failures':
-            rawCourses['xfn-conflict-failures'] ?? XFN_CONFLICT_FAILURES_COURSE,
+          'xfn-conflict-failures': refreshXfnConflictCourse(
+            rawCourses['xfn-conflict-failures'] ?? XFN_CONFLICT_FAILURES_COURSE
+          ),
           'system-design-buyin': refreshCommunicationModule(
             rawCourses['system-design-buyin'] ?? SYSTEM_DESIGN_BUYIN_COURSE
           ),
@@ -515,8 +517,9 @@ export function parseImportedState(jsonText: string): AppState | null {
           'data-metrics-growth': refreshDataMetricsCourse(
             rawCourses['data-metrics-growth'] ?? DATA_METRICS_GROWTH_COURSE
           ),
-          'xfn-conflict-failures':
-            rawCourses['xfn-conflict-failures'] ?? XFN_CONFLICT_FAILURES_COURSE,
+          'xfn-conflict-failures': refreshXfnConflictCourse(
+            rawCourses['xfn-conflict-failures'] ?? XFN_CONFLICT_FAILURES_COURSE
+          ),
           'system-design-buyin': refreshCommunicationModule(
             rawCourses['system-design-buyin'] ?? SYSTEM_DESIGN_BUYIN_COURSE
           ),
