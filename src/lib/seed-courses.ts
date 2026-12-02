@@ -5,6 +5,7 @@ import {
   DATA_METRICS_GROWTH_COURSE,
   DEPLOYMENT_COURSE,
   FAIL_STORIES_COURSE,
+  GTM_EXECUTION_COURSE,
   mergePersonalFitIntoSelfIntro,
   SUCCESS_STORIES_COURSE,
   SYSTEM_DESIGN_COURSE,
@@ -624,4 +625,5 @@ export const SEED_COURSES: Record<CourseTrackId, CourseSyllabus> = {
   'communication-buyin': COMMUNICATION_BUYIN_COURSE,
   'fail-stories': FAIL_STORIES_COURSE,
   deployment: DEPLOYMENT_COURSE,
+  'gtm-execution': GTM_EXECUTION_COURSE,
 };

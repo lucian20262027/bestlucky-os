@@ -5,11 +5,13 @@ import {
   DATA_METRICS_GROWTH_COURSE,
   DEPLOYMENT_COURSE,
   FAIL_STORIES_COURSE,
+  GTM_EXECUTION_COURSE,
   mergePersonalFitIntoSelfIntro,
   pruneSplitModulesFromSuccessStories,
   refreshCommunicationBuyinCourse,
   refreshDataMetricsCourse,
   refreshDeploymentCourse,
+  refreshGtmExecutionCourse,
   refreshSystemDesignCourse,
   refreshXfnConflictCourse,
   SUCCESS_STORIES_COURSE,
@@ -259,6 +261,7 @@ export function createDefaultState(baseTodayISO?: string): AppState {
       'communication-buyin': COMMUNICATION_BUYIN_COURSE,
       'fail-stories': FAIL_STORIES_COURSE,
       deployment: DEPLOYMENT_COURSE,
+      'gtm-execution': GTM_EXECUTION_COURSE,
     },
     userGoals: {
       summary:
@@ -357,6 +360,9 @@ export function loadAppState(): AppState {
           'fail-stories': rawCourses['fail-stories'] ?? FAIL_STORIES_COURSE,
           deployment: refreshDeploymentCourse(
             rawCourses.deployment ?? DEPLOYMENT_COURSE
+          ),
+          'gtm-execution': refreshGtmExecutionCourse(
+            rawCourses['gtm-execution'] ?? GTM_EXECUTION_COURSE
           ),
         };
         delete (nextCourses as Record<string, unknown>)['personal-fit-philosophy'];
@@ -542,6 +548,9 @@ export function parseImportedState(jsonText: string): AppState | null {
           'fail-stories': rawCourses['fail-stories'] ?? FAIL_STORIES_COURSE,
           deployment: refreshDeploymentCourse(
             rawCourses.deployment ?? DEPLOYMENT_COURSE
+          ),
+          'gtm-execution': refreshGtmExecutionCourse(
+            rawCourses['gtm-execution'] ?? GTM_EXECUTION_COURSE
           ),
         };
         delete (nextCourses as Record<string, unknown>)['personal-fit-philosophy'];
