@@ -1,4 +1,5 @@
 import { CourseSyllabus } from './types';
+import { ELEVEN_SCENARIOS_MODULE } from './seed-11-scenarios';
 
 function inlineMd(text: string): string {
   return text
@@ -152,9 +153,9 @@ export const MASTER_CONTROL_COURSE: CourseSyllabus = {
   modules: [
     {
       id: 'mc-mod-1',
-      title: '10 Loop Lessons & High-Frequency Story Routing Matrix',
+      title: 'Master Routing, Anti-Collision & V1↔V2 Playbook',
       description:
-        'Core L7 Principal delivery rules and exact Primary + Backup story routing for 19 high-frequency interview prompts.',
+        '10 Loop Lessons, 19-Topic Story Routing Matrix, Pre-Flight Checklist, 6 Anti-Collision Rules, V1↔V2 Term Switch, and 8-Point Audio Audit.',
       titleStyle: {
         fontFamily: 'sans',
         fontSize: 'lg',
@@ -162,7 +163,7 @@ export const MASTER_CONTROL_COURSE: CourseSyllabus = {
       subSections: [
         {
           id: 'mc-mod-1-sub-1',
-          title: 'Routing & Golden Rules',
+          title: 'Global Control Center (1–6)',
           titleStyle: {
             fontFamily: 'sans',
             fontSize: 'base',
@@ -217,28 +218,6 @@ export const MASTER_CONTROL_COURSE: CourseSyllabus = {
 | **GenAI Safety / Evals / RAG** | **SAIO** (0.85 threshold, 28% auto) | **Bomie Prompt Box** (Real-user golden set) | System Design / Success |
 | **System Design (AI / Routing)** | **GenAI Resolution** (Understand/Resolve/Prevent) | **Channel Arbiter** (Utility-ranked routing) | System Design |`
             ),
-          ],
-        },
-      ],
-    },
-    {
-      id: 'mc-mod-2',
-      title: 'Pre-Flight Checklist, 6 Anti-Collision Rules & Course Navigation',
-      description:
-        'Pre-interview 10-min / 5-min ritual, 6 overlapping-story collision locks, and cross-course navigation map.',
-      titleStyle: {
-        fontFamily: 'sans',
-        fontSize: 'lg',
-      },
-      subSections: [
-        {
-          id: 'mc-mod-2-sub-1',
-          title: 'Control Center Playbook',
-          titleStyle: {
-            fontFamily: 'sans',
-            fontSize: 'base',
-          },
-          lessons: [
             makeLesson(
               'mc-mod-2-les-1',
               '3. 考前 10 分钟清单 & 6 组同源防撞铁律 (0.1 & 0.2)',
@@ -282,28 +261,6 @@ export const MASTER_CONTROL_COURSE: CourseSyllabus = {
 | **Communication & Buy-In** | \`/courses/communication-buyin\` | 报坏消息、高管权衡、非技术翻译、实地发现 | \`Bad News\`、\`VP Pushback\`、\`FDE Discovery\` |
 | **Fail Stories** | \`/courses/fail-stories\` | 失败复盘、责任认领、自动化偏误与不可逆信任 | \`Creator Tipping\`、\`TikTok Ban\`、\`Prompt Box\` |`
             ),
-          ],
-        },
-      ],
-    },
-    {
-      id: 'mc-mod-3',
-      title: 'V1↔V2 Term Switch, AI Lab 3 Anchors & 8-Point Audio Audit',
-      description:
-        'Terminology translation between Big Tech Principal and AI Lab FDE/FDPM, 3 mandatory AI Lab anchors, Honest Boundary template, and 80–95s recording audit.',
-      titleStyle: {
-        fontFamily: 'sans',
-        fontSize: 'lg',
-      },
-      subSections: [
-        {
-          id: 'mc-mod-3-sub-1',
-          title: 'Appendices A–D',
-          titleStyle: {
-            fontFamily: 'sans',
-            fontSize: 'base',
-          },
-          lessons: [
             makeLesson(
               'mc-mod-3-les-1',
               '5. 附录 A/B/C｜V1↔V2 术语切换表 & AI Lab 3 必答锚点',
@@ -358,7 +315,8 @@ export const MASTER_CONTROL_COURSE: CourseSyllabus = {
         },
       ],
     },
+    ELEVEN_SCENARIOS_MODULE,
   ],
   published: true,
-  updatedAt: '2026-12-02T13:55:00Z',
+  updatedAt: '2026-12-02T14:22:00Z',
 };

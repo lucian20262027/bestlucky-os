@@ -871,27 +871,7 @@ export function mergePersonalFitIntoSelfIntro(selfIntro: CourseSyllabus): Course
     );
   }
 
-  const existing11 = nextModules.find((m) => m.id === ELEVEN_SCENARIOS_MODULE.id);
-  const existing11Lessons = existing11?.subSections[0]?.lessons ?? [];
-  const target11Lessons = ELEVEN_SCENARIOS_MODULE.subSections[0]?.lessons ?? [];
-  const is11UpToDate =
-    existing11 &&
-    existing11Lessons.length === target11Lessons.length &&
-    existing11Lessons.every((l, i) => l.content === target11Lessons[i]?.content);
-
-  if (!existing11) {
-    const ctrlIdx = nextModules.findIndex((m) => m.id === GLOBAL_CONTROL_CENTER_MODULE.id);
-    const insertAt = ctrlIdx >= 0 ? ctrlIdx + 1 : 0;
-    nextModules = [
-      ...nextModules.slice(0, insertAt),
-      ELEVEN_SCENARIOS_MODULE,
-      ...nextModules.slice(insertAt),
-    ];
-  } else if (!is11UpToDate) {
-    nextModules = nextModules.map((m) =>
-      m.id === ELEVEN_SCENARIOS_MODULE.id ? ELEVEN_SCENARIOS_MODULE : m
-    );
-  }
+  nextModules = nextModules.filter((m) => m.id !== ELEVEN_SCENARIOS_MODULE.id);
 
   const existingIds = new Set(nextModules.map((m) => m.id));
   const toAdd = PERSONAL_FIT_PHILOSOPHY_COURSE.modules.filter((m) => !existingIds.has(m.id));
