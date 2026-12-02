@@ -3,6 +3,7 @@ import { SEED_QUESTIONS } from './seed-questions';
 import {
   COMMUNICATION_BUYIN_COURSE,
   DATA_METRICS_GROWTH_COURSE,
+  DEPLOYMENT_COURSE,
   FAIL_STORIES_COURSE,
   mergePersonalFitIntoSelfIntro,
   SUCCESS_STORIES_COURSE,
@@ -622,4 +623,5 @@ export const SEED_COURSES: Record<CourseTrackId, CourseSyllabus> = {
   'system-design': SYSTEM_DESIGN_COURSE,
   'communication-buyin': COMMUNICATION_BUYIN_COURSE,
   'fail-stories': FAIL_STORIES_COURSE,
+  deployment: DEPLOYMENT_COURSE,
 };
