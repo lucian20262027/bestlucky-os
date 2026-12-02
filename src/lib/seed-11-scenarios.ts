@@ -44,9 +44,10 @@ function mdToStyledHtml(md: string): string {
       i++;
       continue;
     }
-    if (line.startsWith('> ')) {
+    if (line.trimStart().startsWith('> ')) {
+      const content = line.trimStart().slice(2);
       out.push(
-        `<blockquote style="margin:10px 0;padding:10px 14px;border-left:3px solid #6E32F5;background:#F8F6FF;border-radius:0 8px 8px 0;color:#1F2430;line-height:1.7;">${inlineMd(line.slice(2))}</blockquote>`
+        `<blockquote style="margin:8px 0;padding:10px 14px;border-left:3px solid #6E32F5;background:#F8F6FF;border-radius:0 8px 8px 0;color:#1F2430;line-height:1.7;">${inlineMd(content)}</blockquote>`
       );
       i++;
       continue;
@@ -70,7 +71,7 @@ function mdToStyledHtml(md: string): string {
   return out.join('\n');
 }
 
-const PART_1_MD = `# 汉语版：11 种面试高情商临场话术（场景 1–6：突发与抗压）
+const MERGED_11_SCENARIOS_MD = `# 汉语版：11 种面试高情商临场话术（完整合集）
 
 > **核心原则**：听起来真诚、松弛、不装懂、不背稿，在压力下依然有 L7 Principal 的掌控感。每轮最多用 1–2 次自然接话词，切忌每道题都套模板。
 
@@ -132,9 +133,7 @@ const PART_1_MD = `# 汉语版：11 种面试高情商临场话术（场景 1–
 **中文心法**：千万别猜着答！礼貌请对方复述一遍，既专业又避免答非所问。
 
 - **专业复述请求**：
-  > *"I'm sorry, could you say that again? I want to make sure I answer exactly what you're asking."*`;
-
-const PART_2_MD = `# 汉语版：11 种面试高情商临场话术（场景 7–11：破冰、接话与收官）
+  > *"I'm sorry, could you say that again? I want to make sure I answer exactly what you're asking."*
 
 ---
 
@@ -194,11 +193,104 @@ const PART_2_MD = `# 汉语版：11 种面试高情商临场话术（场景 7–
 - **最后 10 秒优雅收尾**：
   > *"Really enjoyed jamming on these problems with you—thanks again for the thoughtful pushbacks today!"*`;
 
+const CONVERSATIONAL_HOOKS_8_MD = `# High-EQ Interview Vibe & Curveball Playbook (8 Scenarios)
+
+> **Goal**: Sound refreshing, genuine, zero-BS, easy to work with, and rock-solid under pressure.
+> **Frequency Rule**: Pick **3–4 phrases** that fit your natural voice. Use reaction openers **max 1–2 times per 45-min round** on genuinely sharp follow-ups—never on every question.
+
+---
+
+## Scenario 1: The "I Don't Know" / Unfamiliar Domain Moment (Zero Bluffing)
+*Junior PMs bluff; Senior/Staff PMs own the gap and reason from first principles.*
+
+- **Forgot an exact historical metric**:
+  > *"Honestly, I don't have the exact number for that cohort off the top of my head—I don't want to make one up. But here's how we scoped and measured it: [explain logic/scale]."*
+- **Unfamiliar tech stack, market, or domain**:
+  > *"I haven't worked directly with [Tech/Domain X], so I won't pretend I have. But from first principles, I'd expect the main bottleneck to be [A] and [B]. Does that line up with how your team sees it?"*
+- **Interviewer points out a genuine blind spot**:
+  > *"You know what—that's a blind spot I didn't account for. If we factor that in, I'd actually adjust Phase 1 like this..."*
+
+---
+
+## Scenario 2: Skeptical Pushback ("I don't buy that" / "Unrealistic")
+*Collaborative defense: validate without caving, or stand your ground with evidence.*
+
+- **Validation + diagnostic question back**:
+  > *"That's a fair pushback. When you look at that risk, are you more worried about the engineering lift, or cannibalizing the existing funnel?"*
+- **Standing your ground with evidence (Have Backbone)**:
+  > *"I totally see why that looks risky on paper. We saw the exact same skepticism at TikTok—so instead of betting the whole funnel, we ran a 5% smoke test with a hard kill switch. Here's what happened..."*
+- **Never say "You're wrong"** → Say:
+  > *"I see it slightly differently based on [data/experience]..."*
+
+---
+
+## Scenario 3: Interrupted Mid-Sentence (New Constraint / Time Steering)
+*Shows you're coachable and agile, not reciting a memorized script.*
+
+- **Pivoting gracefully to a new constraint**:
+  > *"Ah, zero engineering headcount completely changes the math—let's pivot. If I can't write code, here's the no-code / ops lever I'd pull first..."*
+- **5-second wrap before shifting**:
+  > *"Got it—just to wrap that last point in five seconds, it came down to [X]. Now factoring in your new constraint of [Y]..."*
+
+---
+
+## Scenario 4: Brain Freeze / Thinking Out Loud / Self-Correcting
+*Self-correcting out loud is one of the strongest Staff PM signals—it proves zero ego.*
+
+- **Buying 10 seconds cleanly**:
+  > *"Let me take ten seconds to organize my thoughts so I don't ramble."* *(Then pause silently for 5–8 seconds—looks calm and executive.)*
+- **Self-correcting mid-stream**:
+  > *"Actually, as I say that out loud, I realize that metric creates a bad incentive for sales. Let's tweak that assumption..."*
+
+---
+
+## Scenario 5: Rambling / Realizing You Went Off Track (Self-Rescue)
+- **Cutting yourself off cleanly**:
+  > *"Let me pause myself—I'm getting into the weeds. Stepping back to the big picture, the core point is [X]."*
+
+---
+
+## Scenario 6: Didn't Catch Fast Speech (Comprehension Shield)
+- **Professional clarification**:
+  > *"I'm sorry, could you say that again? I want to make sure I answer exactly what you're asking."*
+
+---
+
+## Scenario 7: Weird Curveball / Extreme Hypothetical
+- **Bound assumptions out loud before solving**:
+  > *"There are a few ways to interpret this—let me bound two assumptions first: [A] and [B]. In the first 10 minutes, I care about three things: containment, user communication, and root cause..."*
+
+---
+
+## Scenario 8: Natural Reactions, Transitions & Peer Hooks
+- **Sharp follow-up reaction (1–2x max per round)**:
+  - *"Ooh, that's a sharp question—I'm glad you pushed on that."*
+  - *"Honestly, that's the exact tension we spent a week arguing over."*
+- **Mid-answer transitions**:
+  - *"Going back to your point on [X]—..."*
+  - *"Flipping that around for a second—..."*
+  - *"One quick nuance there—..."* / *"And here's the funny part—..."*
+- **Mid-story pause & steering**:
+  - *"I'll pause there—does that setup make sense, or should I clarify anything before I jump into the fix?"*
+  - *"There are two layers here—the technical trade-off and the org alignment. Which one would you like me to zoom into?"*
+- **Closers & peer curiosity**:
+  - *"Looking back, talking through it with you makes me realize how much earlier we should have caught that."*
+  - *"I'm curious—is that a trade-off your team runs into a lot with [evals / enterprise clients] too?"*
+  - *"I'll stop there so we don't eat all our time—happy to dig deeper into any piece of that."*
+
+---
+
+## Phrases to Avoid (Chinglish / Stiff Traps)
+- ❌ *"Oh I really fascinate with your question"* → ✅ *"Ooh, that's a sharp angle."*
+- ❌ *"Here I want to add one more point"* → ✅ *"One quick nuance there—"*
+- ❌ *"Your question raises me a deeper reflection"* → ✅ *"Talking through this makes me realize—"*
+- ❌ *"At the end of the answer I wanna ask you a question"* → ✅ *"I'm curious—do you see that on your team too?"*`;
+
 export const ELEVEN_SCENARIOS_MODULE: CourseModuleSection = {
   id: 'self-intro-11-scenarios-mod',
-  title: '高情商临场接话与突发应对（11 种场景汉语话术）',
+  title: '高情商临场接话与突发应对（11 场景汉语 + 8 场景英文原版）',
   description:
-    '基于 00-CONVERSATIONAL-HOOKS 扩展的 11 种高频面试突发/破冰/控时/反问场景中文解析与地道英文口语话术。',
+    '第 1 节合并为完整 11 种场景汉语话术，第 2 节为 00-CONVERSATIONAL-HOOKS 英文原版 8 场景 Playbook。',
   titleStyle: {
     fontFamily: 'sans',
     fontSize: 'lg',
@@ -206,7 +298,7 @@ export const ELEVEN_SCENARIOS_MODULE: CourseModuleSection = {
   subSections: [
     {
       id: 'self-intro-11-scenarios-sub-1',
-      title: '11 Scenarios Playbook (CN + EN)',
+      title: '11 Scenarios (CN) + 8 Hooks (EN)',
       titleStyle: {
         fontFamily: 'sans',
         fontSize: 'base',
@@ -214,25 +306,25 @@ export const ELEVEN_SCENARIOS_MODULE: CourseModuleSection = {
       lessons: [
         {
           id: 'self-intro-11-scenarios-les-1',
-          title: '场景 1–6：突发应对与抗压话术（零瞎编 / 被质疑 / 被打断 / 卡壳 / 跑偏 / 没听清）',
+          title: '1. 汉语版：11 种面试高情商临场话术（场景 1–11 完整合集）',
           kind: 'lesson',
           summary:
-            '不懂装懂零瞎编、被质疑反驳、被打断改约束、卡壳自救、跑偏拉回、没听清请复述的中文心法与英文口语原句。',
+            '涵盖零瞎编、被质疑、被打断、卡壳、跑偏、没听清、奇葩假设、防 Chinglish、开场破冰、控时收尾与反问收官的完整 11 场景话术。',
           published: true,
           completed: false,
-          content: PART_1_MD,
-          contentHtml: mdToStyledHtml(PART_1_MD),
+          content: MERGED_11_SCENARIOS_MD,
+          contentHtml: mdToStyledHtml(MERGED_11_SCENARIOS_MD),
         },
         {
           id: 'self-intro-11-scenarios-les-2',
-          title: '场景 7–11：高情商接话、破冰、控时收尾与反问收官（含避坑 Chinglish）',
+          title: '2. 00-CONVERSATIONAL-HOOKS（8 种面试突发场景话术 Playbook）',
           kind: 'lesson',
           summary:
-            '奇葩假设题、自然反应防 Chinglish、开场 30s 破冰、时间不够主动收尾、反问环节高情商收官的完整话术。',
+            'High-EQ Interview Vibe & Curveball Playbook (8 Scenarios) — 英文原版口语接话、过渡、防 Chinglish 与高频突发句式。',
           published: true,
           completed: false,
-          content: PART_2_MD,
-          contentHtml: mdToStyledHtml(PART_2_MD),
+          content: CONVERSATIONAL_HOOKS_8_MD,
+          contentHtml: mdToStyledHtml(CONVERSATIONAL_HOOKS_8_MD),
         },
       ],
     },
