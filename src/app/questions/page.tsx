@@ -4,6 +4,8 @@ import React, { Suspense, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import {
+  AlertTriangle,
+  ArrowUpRight,
   BookOpen,
   CheckCircle2,
   ChevronDown,
@@ -15,9 +17,11 @@ import {
   Play,
   Plus,
   Search,
+  Sparkles,
   Trash2,
   Video,
 } from 'lucide-react';
+import { matchCasesForPrompt, matchCasesForQuestion } from '@/lib/case-matcher';
 import { useApp } from '@/components/AppProvider';
 import { BankHubTabs } from '@/components/BankHubTabs';
 import { QuestionModal } from '@/components/QuestionModal';
@@ -63,10 +67,18 @@ function QuestionBankInner() {
   const [difficultyFilter, setDifficultyFilter] = useState<Difficulty | 'all'>('all');
   const [statusFilter, setStatusFilter] = useState<QuestionStatus | 'all'>('all');
   const [search, setSearch] = useState('');
+  const [quickMatchInput, setQuickMatchInput] = useState('');
   const [expandedRubrics, setExpandedRubrics] = useState<Record<string, boolean>>({});
   const [expandedAnswers, setExpandedAnswers] = useState<Record<string, boolean>>({});
+  const [expandedMatches, setExpandedMatches] = useState<Record<string, boolean>>({});
   const [modalOpen, setModalOpen] = useState(false);
   const [editingQuestion, setEditingQuestion] = useState<InterviewQuestion | null>(null);
+
+  const instantMatch = useMemo(() => {
+    const trimmed = quickMatchInput.trim();
+    if (!trimmed) return null;
+    return matchCasesForPrompt(trimmed, roleFilter);
+  }, [quickMatchInput, roleFilter]);
 
   useEffect(() => {
     setRoleFilter(validParamRole);
@@ -431,6 +443,122 @@ function QuestionBankInner() {
         </select>
       </div>
 
+      {/* Instant Case Quick-Match & Answer Analyzer */}
+      <section className="rounded-2xl border border-[#E4D9FF] bg-gradient-to-br from-[#FAF8FF] via-white to-[#F6F9FF] p-4 shadow-2xs">
+        <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+          <div className="space-y-0.5">
+            <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#5D26D9]">
+              <Sparkles className="h-3.5 w-3.5" />
+              Instant Case Quick-Match &amp; Answer Analyzer
+            </div>
+            <p className="text-[11px] text-[#6E6E80]">
+              Paste any interview prompt to instantly route Primary + Backup L7 cases, anti-collision rules, 10s hook &amp; guardrail.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-1.5">
+            {[
+              'offline evals passed but failed in production',
+              'XFN conflict with legal and engineering',
+              'enterprise AI pilot turning into custom consulting',
+            ].map((sample) => (
+              <button
+                key={sample}
+                type="button"
+                onClick={() => setQuickMatchInput(sample)}
+                className="rounded-full border border-[#E4D9FF] bg-white px-2.5 py-1 text-[11px] font-medium text-[#5D26D9] transition hover:bg-[#F4EFFF]"
+              >
+                {sample.length > 34 ? `${sample.slice(0, 34)}…` : sample}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-3 flex items-center gap-2">
+          <input
+            type="text"
+            data-testid="instant-case-matcher-input"
+            value={quickMatchInput}
+            onChange={(e) => setQuickMatchInput(e.target.value)}
+            placeholder="Paste any interview question here (e.g., 'Tell me about a time offline evals passed but production failed' or 'How do you manage a 2-week enterprise pilot?')..."
+            className="w-full rounded-xl border border-[#DFD6FE] bg-white px-3.5 py-2 text-xs text-[#111118] placeholder-[#848494] focus:border-[#6E32F5] focus:outline-none"
+          />
+          {quickMatchInput && (
+            <button
+              type="button"
+              onClick={() => setQuickMatchInput('')}
+              className="shrink-0 rounded-xl border border-[#ECECF2] bg-white px-3 py-2 text-xs font-medium text-[#525260] hover:text-[#111118]"
+            >
+              Clear
+            </button>
+          )}
+        </div>
+
+        {instantMatch && (
+          <div
+            data-testid="instant-case-matcher-result"
+            className="mt-3 space-y-2.5 rounded-xl border border-[#E4D9FF] bg-white p-3.5"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1 rounded-md bg-[#6E32F5] px-2 py-0.5 text-[11px] font-semibold text-white">
+                  Primary: {instantMatch.primary.title}
+                </span>
+                <span className="rounded-md bg-[#F4EFFF] px-2 py-0.5 text-[11px] font-semibold text-[#5D26D9]">
+                  {instantMatch.primary.headlineMetric}
+                </span>
+                {instantMatch.backup && (
+                  <span className="inline-flex items-center gap-1 rounded-md border border-[#ECECF2] bg-[#FAFAFC] px-2 py-0.5 text-[11px] font-medium text-[#525260]">
+                    Backup: {instantMatch.backup.title}
+                  </span>
+                )}
+              </div>
+              <Link
+                href={`/courses/${instantMatch.primary.courseRole}`}
+                className="inline-flex items-center gap-1 rounded-lg border border-[#D4C5FD] bg-[#F9F6FF] px-2.5 py-1 text-[11px] font-semibold text-[#5D26D9] hover:bg-[#F1EAFF]"
+              >
+                Open {instantMatch.primary.courseLabel}
+                <ArrowUpRight className="h-3 w-3" />
+              </Link>
+            </div>
+
+            <div className="grid gap-2.5 text-xs md:grid-cols-3">
+              <div className="rounded-lg bg-[#FAFAFC] p-2.5">
+                <div className="text-[10px] font-semibold uppercase tracking-wider text-[#848494]">
+                  Why It Fits &amp; Intent
+                </div>
+                <p className="mt-1 text-[11px] leading-relaxed text-[#2E2E3A]">
+                  {instantMatch.whyItFits}
+                </p>
+                <p className="mt-1 text-[11px] text-[#5D26D9]">{instantMatch.howToAnswer.intent}</p>
+              </div>
+              <div className="rounded-lg bg-[#FAFAFC] p-2.5">
+                <div className="text-[10px] font-semibold uppercase tracking-wider text-[#848494]">
+                  10s Opening Hook
+                </div>
+                <p className="mt-1 text-[11px] leading-relaxed text-[#111118]">
+                  &ldquo;{instantMatch.howToAnswer.opening}&rdquo;
+                </p>
+              </div>
+              <div className="rounded-lg bg-[#FAFAFC] p-2.5">
+                <div className="text-[10px] font-semibold uppercase tracking-wider text-[#848494]">
+                  Mandatory Guardrail
+                </div>
+                <p className="mt-1 text-[11px] leading-relaxed text-[#2E2E3A]">
+                  {instantMatch.howToAnswer.guardrail}
+                </p>
+              </div>
+            </div>
+
+            {instantMatch.antiCollisionWarning && (
+              <div className="flex items-start gap-1.5 rounded-lg border border-amber-200 bg-amber-50/80 px-2.5 py-1.5 text-[11px] text-amber-950">
+                <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-600" />
+                <span>{instantMatch.antiCollisionWarning}</span>
+              </div>
+            )}
+          </div>
+        )}
+      </section>
+
       {/* Slim Linear-Style Question Cards */}
       <div className="space-y-3">
         {filteredQuestions.length === 0 ? (
@@ -441,6 +569,8 @@ function QuestionBankInner() {
           filteredQuestions.map((q) => {
             const rubricOpen = Boolean(expandedRubrics[q.id]);
             const answerOpen = Boolean(expandedAnswers[q.id]);
+            const matchOpen = Boolean(expandedMatches[q.id]);
+            const caseMatch = matchCasesForQuestion(q);
             const progress = state.questionProgress[q.id];
             const status = progress?.status ?? 'unpracticed';
             const roleCfg = ROLES_BY_ID[q.role];
@@ -531,6 +661,37 @@ function QuestionBankInner() {
                         {q.promptZhHint}
                       </p>
                     )}
+
+                    {/* Per-Question Case Quick-Match Pills */}
+                    <div className="flex flex-wrap items-center gap-1.5 pt-1">
+                      <span className="inline-flex items-center gap-1 rounded-md bg-[#F4EFFF] px-2 py-0.5 text-[11px] font-semibold text-[#5D26D9]">
+                        <Sparkles className="h-3 w-3" />
+                        Primary: {caseMatch.primary.shortTitle}
+                      </span>
+                      {caseMatch.backup && (
+                        <span className="rounded-md border border-[#ECECF2] bg-[#FAFAFC] px-2 py-0.5 text-[11px] font-medium text-[#525260]">
+                          Backup: {caseMatch.backup.shortTitle}
+                        </span>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setExpandedMatches((prev) => ({ ...prev, [q.id]: !prev[q.id] }))
+                        }
+                        className={`inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[11px] font-semibold transition ${
+                          matchOpen
+                            ? 'border-[#6E32F5] bg-[#6E32F5] text-white'
+                            : 'border-[#DFD6FE] bg-white text-[#5D26D9] hover:bg-[#F4EFFF]'
+                        }`}
+                      >
+                        Quick Analysis
+                        {matchOpen ? (
+                          <ChevronUp className="h-3 w-3" />
+                        ) : (
+                          <ChevronDown className="h-3 w-3" />
+                        )}
+                      </button>
+                    </div>
                   </div>
 
                   {/* Restrained Action Group */}
@@ -589,6 +750,63 @@ function QuestionBankInner() {
                     )}
                   </div>
                 </div>
+
+                {/* On-Demand Case Quick-Match & Answer Analysis */}
+                {matchOpen && (
+                  <div className="mt-3 space-y-2.5 rounded-xl border border-[#E4D9FF] bg-[#FAF8FF] p-3.5">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="text-[11px] font-semibold uppercase tracking-wider text-[#5D26D9]">
+                          Matched Case Playbook
+                        </span>
+                        <span className="rounded-md bg-white px-2 py-0.5 text-[11px] font-semibold text-[#111118] border border-[#E4D9FF]">
+                          {caseMatch.primary.headlineMetric}
+                        </span>
+                      </div>
+                      <Link
+                        href={`/courses/${caseMatch.primary.courseRole}`}
+                        className="inline-flex items-center gap-1 rounded-lg border border-[#D4C5FD] bg-white px-2.5 py-1 text-[11px] font-semibold text-[#5D26D9] hover:bg-[#F3ECFF]"
+                      >
+                        Open {caseMatch.primary.courseLabel}
+                        <ArrowUpRight className="h-3 w-3" />
+                      </Link>
+                    </div>
+
+                    <div className="grid gap-2.5 text-xs md:grid-cols-3">
+                      <div className="rounded-lg bg-white p-2.5 border border-[#ECECF2]">
+                        <div className="text-[10px] font-semibold uppercase tracking-wider text-[#848494]">
+                          Why It Fits
+                        </div>
+                        <p className="mt-1 text-[11px] leading-relaxed text-[#2E2E3A]">
+                          {caseMatch.whyItFits}
+                        </p>
+                      </div>
+                      <div className="rounded-lg bg-white p-2.5 border border-[#ECECF2]">
+                        <div className="text-[10px] font-semibold uppercase tracking-wider text-[#848494]">
+                          10s Opening Hook
+                        </div>
+                        <p className="mt-1 text-[11px] leading-relaxed text-[#111118]">
+                          &ldquo;{caseMatch.howToAnswer.opening}&rdquo;
+                        </p>
+                      </div>
+                      <div className="rounded-lg bg-white p-2.5 border border-[#ECECF2]">
+                        <div className="text-[10px] font-semibold uppercase tracking-wider text-[#848494]">
+                          Mandatory Guardrail
+                        </div>
+                        <p className="mt-1 text-[11px] leading-relaxed text-[#2E2E3A]">
+                          {caseMatch.howToAnswer.guardrail}
+                        </p>
+                      </div>
+                    </div>
+
+                    {caseMatch.antiCollisionWarning && (
+                      <div className="flex items-start gap-1.5 rounded-lg border border-amber-200 bg-amber-50/90 px-2.5 py-1.5 text-[11px] text-amber-950">
+                        <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-600" />
+                        <span>{caseMatch.antiCollisionWarning}</span>
+                      </div>
+                    )}
+                  </div>
+                )}
 
                 {/* On-Demand Model Answer Preview */}
                 {answerOpen && hasModel && (

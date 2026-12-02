@@ -1,3 +1,4 @@
+import { EXPANDED_QUESTIONS } from './seed-questions-expanded';
 import { InterviewQuestion } from './types';
 
 export const SEED_QUESTIONS: InterviewQuestion[] = [
@@ -1038,4 +1039,5 @@ export const SEED_QUESTIONS: InterviewQuestion[] = [
       'Share a real story where you had to deliver tough news to a senior executive quickly—what happened?',
     ],
   },
+  ...EXPANDED_QUESTIONS,
 ];
