@@ -4,6 +4,7 @@ import {
   DATA_METRICS_GROWTH_COURSE,
   mergePersonalFitIntoSelfIntro,
   pruneSplitModulesFromSuccessStories,
+  refreshCommunicationModule,
   SUCCESS_STORIES_COURSE,
   SYSTEM_DESIGN_BUYIN_COURSE,
   XFN_CONFLICT_FAILURES_COURSE,
@@ -335,8 +336,9 @@ export function loadAppState(): AppState {
             rawCourses['data-metrics-growth'] ?? DATA_METRICS_GROWTH_COURSE,
           'xfn-conflict-failures':
             rawCourses['xfn-conflict-failures'] ?? XFN_CONFLICT_FAILURES_COURSE,
-          'system-design-buyin':
-            rawCourses['system-design-buyin'] ?? SYSTEM_DESIGN_BUYIN_COURSE,
+          'system-design-buyin': refreshCommunicationModule(
+            rawCourses['system-design-buyin'] ?? SYSTEM_DESIGN_BUYIN_COURSE
+          ),
         };
         delete (nextCourses as Record<string, unknown>)['personal-fit-philosophy'];
         return nextCourses;
@@ -483,8 +485,9 @@ export function parseImportedState(jsonText: string): AppState | null {
             rawCourses['data-metrics-growth'] ?? DATA_METRICS_GROWTH_COURSE,
           'xfn-conflict-failures':
             rawCourses['xfn-conflict-failures'] ?? XFN_CONFLICT_FAILURES_COURSE,
-          'system-design-buyin':
-            rawCourses['system-design-buyin'] ?? SYSTEM_DESIGN_BUYIN_COURSE,
+          'system-design-buyin': refreshCommunicationModule(
+            rawCourses['system-design-buyin'] ?? SYSTEM_DESIGN_BUYIN_COURSE
+          ),
         };
         delete (nextCourses as Record<string, unknown>)['personal-fit-philosophy'];
         return nextCourses;
