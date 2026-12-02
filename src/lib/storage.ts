@@ -2,6 +2,7 @@ import { mergePmAcedSyllabus } from './pm-syllabus-merge';
 import { SEED_COURSES } from './seed-courses';
 import {
   DATA_METRICS_GROWTH_COURSE,
+  FAIL_STORIES_COURSE,
   mergePersonalFitIntoSelfIntro,
   pruneSplitModulesFromSuccessStories,
   refreshCommunicationModule,
@@ -249,6 +250,7 @@ export function createDefaultState(baseTodayISO?: string): AppState {
       'data-metrics-growth': DATA_METRICS_GROWTH_COURSE,
       'xfn-conflict-failures': XFN_CONFLICT_FAILURES_COURSE,
       'system-design-buyin': SYSTEM_DESIGN_BUYIN_COURSE,
+      'fail-stories': FAIL_STORIES_COURSE,
     },
     userGoals: {
       summary:
@@ -339,6 +341,7 @@ export function loadAppState(): AppState {
           'system-design-buyin': refreshCommunicationModule(
             rawCourses['system-design-buyin'] ?? SYSTEM_DESIGN_BUYIN_COURSE
           ),
+          'fail-stories': rawCourses['fail-stories'] ?? FAIL_STORIES_COURSE,
         };
         delete (nextCourses as Record<string, unknown>)['personal-fit-philosophy'];
         return nextCourses;
@@ -514,6 +517,7 @@ export function parseImportedState(jsonText: string): AppState | null {
           'system-design-buyin': refreshCommunicationModule(
             rawCourses['system-design-buyin'] ?? SYSTEM_DESIGN_BUYIN_COURSE
           ),
+          'fail-stories': rawCourses['fail-stories'] ?? FAIL_STORIES_COURSE,
         };
         delete (nextCourses as Record<string, unknown>)['personal-fit-philosophy'];
         return nextCourses;
