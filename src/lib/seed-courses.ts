@@ -1,11 +1,12 @@
 import { ROLES_BY_ID } from './roles';
 import { SEED_QUESTIONS } from './seed-questions';
 import {
+  COMMUNICATION_BUYIN_COURSE,
   DATA_METRICS_GROWTH_COURSE,
   FAIL_STORIES_COURSE,
   mergePersonalFitIntoSelfIntro,
   SUCCESS_STORIES_COURSE,
-  SYSTEM_DESIGN_BUYIN_COURSE,
+  SYSTEM_DESIGN_COURSE,
   XFN_CONFLICT_FAILURES_COURSE,
 } from './seed-success-stories';
 import {
@@ -618,6 +619,7 @@ export const SEED_COURSES: Record<CourseTrackId, CourseSyllabus> = {
   'success-stories': SUCCESS_STORIES_COURSE,
   'data-metrics-growth': DATA_METRICS_GROWTH_COURSE,
   'xfn-conflict-failures': XFN_CONFLICT_FAILURES_COURSE,
-  'system-design-buyin': SYSTEM_DESIGN_BUYIN_COURSE,
+  'system-design': SYSTEM_DESIGN_COURSE,
+  'communication-buyin': COMMUNICATION_BUYIN_COURSE,
   'fail-stories': FAIL_STORIES_COURSE,
 };

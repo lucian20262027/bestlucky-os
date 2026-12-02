@@ -1,16 +1,17 @@
 import { mergePmAcedSyllabus } from './pm-syllabus-merge';
 import { SEED_COURSES } from './seed-courses';
 import {
+  COMMUNICATION_BUYIN_COURSE,
   DATA_METRICS_GROWTH_COURSE,
   FAIL_STORIES_COURSE,
   mergePersonalFitIntoSelfIntro,
   pruneSplitModulesFromSuccessStories,
-  refreshCommunicationModule,
+  refreshCommunicationBuyinCourse,
   refreshDataMetricsCourse,
-  refreshSystemDesignModule,
+  refreshSystemDesignCourse,
   refreshXfnConflictCourse,
   SUCCESS_STORIES_COURSE,
-  SYSTEM_DESIGN_BUYIN_COURSE,
+  SYSTEM_DESIGN_COURSE,
   XFN_CONFLICT_FAILURES_COURSE,
 } from './seed-success-stories';
 import { SEED_KNOWLEDGE_SNIPPETS, SEED_VOCAB_ITEMS } from './seed-knowledge';
@@ -252,7 +253,8 @@ export function createDefaultState(baseTodayISO?: string): AppState {
       'success-stories': SUCCESS_STORIES_COURSE,
       'data-metrics-growth': DATA_METRICS_GROWTH_COURSE,
       'xfn-conflict-failures': XFN_CONFLICT_FAILURES_COURSE,
-      'system-design-buyin': SYSTEM_DESIGN_BUYIN_COURSE,
+      'system-design': SYSTEM_DESIGN_COURSE,
+      'communication-buyin': COMMUNICATION_BUYIN_COURSE,
       'fail-stories': FAIL_STORIES_COURSE,
     },
     userGoals: {
@@ -343,14 +345,16 @@ export function loadAppState(): AppState {
           'xfn-conflict-failures': refreshXfnConflictCourse(
             rawCourses['xfn-conflict-failures'] ?? XFN_CONFLICT_FAILURES_COURSE
           ),
-          'system-design-buyin': refreshSystemDesignModule(
-            refreshCommunicationModule(
-              rawCourses['system-design-buyin'] ?? SYSTEM_DESIGN_BUYIN_COURSE
-            )
+          'system-design': refreshSystemDesignCourse(
+            rawCourses['system-design'] ?? SYSTEM_DESIGN_COURSE
+          ),
+          'communication-buyin': refreshCommunicationBuyinCourse(
+            rawCourses['communication-buyin'] ?? COMMUNICATION_BUYIN_COURSE
           ),
           'fail-stories': rawCourses['fail-stories'] ?? FAIL_STORIES_COURSE,
         };
         delete (nextCourses as Record<string, unknown>)['personal-fit-philosophy'];
+        delete (nextCourses as Record<string, unknown>)['system-design-buyin'];
         return nextCourses;
       })(),
       userGoals: {
@@ -523,14 +527,16 @@ export function parseImportedState(jsonText: string): AppState | null {
           'xfn-conflict-failures': refreshXfnConflictCourse(
             rawCourses['xfn-conflict-failures'] ?? XFN_CONFLICT_FAILURES_COURSE
           ),
-          'system-design-buyin': refreshSystemDesignModule(
-            refreshCommunicationModule(
-              rawCourses['system-design-buyin'] ?? SYSTEM_DESIGN_BUYIN_COURSE
-            )
+          'system-design': refreshSystemDesignCourse(
+            rawCourses['system-design'] ?? SYSTEM_DESIGN_COURSE
+          ),
+          'communication-buyin': refreshCommunicationBuyinCourse(
+            rawCourses['communication-buyin'] ?? COMMUNICATION_BUYIN_COURSE
           ),
           'fail-stories': rawCourses['fail-stories'] ?? FAIL_STORIES_COURSE,
         };
         delete (nextCourses as Record<string, unknown>)['personal-fit-philosophy'];
+        delete (nextCourses as Record<string, unknown>)['system-design-buyin'];
         return nextCourses;
       })(),
       userGoals: { ...defaults.userGoals, ...(parsed.userGoals ?? {}) },

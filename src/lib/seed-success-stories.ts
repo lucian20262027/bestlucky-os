@@ -548,19 +548,19 @@ export const XFN_CONFLICT_FAILURES_COURSE: CourseSyllabus = {
   "updatedAt": "2026-12-01T20:02:00.000Z"
 };
 
-export const SYSTEM_DESIGN_BUYIN_COURSE: CourseSyllabus = {
-  "role": "system-design-buyin",
-  "editionBadge": "System & Buy-In",
-  "heroTitle": "System Design & Executive Buy-In",
+export const SYSTEM_DESIGN_COURSE: CourseSyllabus = {
+  "role": "system-design",
+  "editionBadge": "System Design",
+  "heroTitle": "System Design & GenAI Architecture",
   "heroTitleStyle": {
     "fontFamily": "sans",
     "fontSize": "2xl"
   },
-  "heroSubtitle": "GenAI Resolution, Channel Arbiter, Real-Time Prompt routing, and high-stakes executive communication.",
+  "heroSubtitle": "L7 Principal system design & GenAI architecture — SAIO, 30ms Fast/Slow Prompt, GenAI CS, Channel Arbiter, Agent Assist & Tailoring Matrix.",
   "highlights": [
-    "GenAI Resolution (Understand / Resolve / Prevent) architecture",
-    "Channel Arbiter & 30ms Fast/Slow Real-Time Prompt routing",
-    "Executive buy-in, board/VP alignment & trade-off framing"
+    "Real Production Cases: SAIO (0.85 gate, -35% AHT) & 30ms Fast/Slow Prompt (+18% CTR)",
+    "Blueprints: GenAI CS (Zero Write-Keys), Channel Arbiter (<3ms Redis) & Agent Assist",
+    "7-Phase Dynamic Tailoring Matrix & 6-Step System Design Self-Check"
   ],
   "modules": [
     {
@@ -646,7 +646,27 @@ export const SYSTEM_DESIGN_BUYIN_COURSE: CourseSyllabus = {
           ]
         }
       ]
-    },
+    }
+  ],
+  "published": true,
+  "updatedAt": "2026-12-01T21:46:00.000Z"
+};
+
+export const COMMUNICATION_BUYIN_COURSE: CourseSyllabus = {
+  "role": "communication-buyin",
+  "editionBadge": "Communication",
+  "heroTitle": "Communication & Executive Buy-In",
+  "heroTitleStyle": {
+    "fontFamily": "sans",
+    "fontSize": "2xl"
+  },
+  "heroSubtitle": "L7 Principal memorizable scripts — Style, Bad News (VP & Team), VP Pushback, XFN Alignment, Tech Trade-offs & FDE/FDPM Discovery.",
+  "highlights": [
+    "Universal L7 scripts for Big Tech PM & AI Lab FDE / FDPM interviews",
+    "VP & Team Bad News scripts, VP Pushback, and 80% log-driven XFN alignment",
+    "Field Discovery & Non-Tech Owner Translation (Bomie 22 stores / 48 creators)"
+  ],
+  "modules": [
     {
       "id": "sdb-mod-2",
       "title": "Communication & Executive Buy-In (L7 Scripts)",
@@ -742,9 +762,8 @@ export const SYSTEM_DESIGN_BUYIN_COURSE: CourseSyllabus = {
     }
   ],
   "published": true,
-  "updatedAt": "2026-12-01T19:19:00.000Z"
+  "updatedAt": "2026-12-01T21:46:00.000Z"
 };
-
 export function pruneSplitModulesFromSuccessStories(course: CourseSyllabus): CourseSyllabus {
   const splitIds = new Set(["ss-mod-1", "ss-mod-4", "ss-mod-5", "ss-mod-6"]);
   if (!course.modules.some((m) => splitIds.has(m.id))) return course;
@@ -805,8 +824,8 @@ export function refreshDataMetricsCourse(course: CourseSyllabus): CourseSyllabus
 }
 
 
-export function refreshSystemDesignModule(course: CourseSyllabus): CourseSyllabus {
-  const targetMod = SYSTEM_DESIGN_BUYIN_COURSE.modules[0];
+export function refreshSystemDesignCourse(course: CourseSyllabus): CourseSyllabus {
+  const targetMod = SYSTEM_DESIGN_COURSE.modules[0];
   if (!targetMod) return course;
   const existing = course.modules.find((m) => m.id === targetMod.id);
   const existingLessons = existing?.subSections[0]?.lessons ?? [];
@@ -819,17 +838,17 @@ export function refreshSystemDesignModule(course: CourseSyllabus): CourseSyllabu
   if (isUpToDate) {
     return course;
   }
-  const hasMod = course.modules.some((m) => m.id === targetMod.id);
   return {
-    ...course,
-    modules: hasMod
-      ? course.modules.map((m) => (m.id === targetMod.id ? targetMod : m))
-      : [targetMod, ...course.modules],
+    ...SYSTEM_DESIGN_COURSE,
+    modules: [
+      targetMod,
+      ...course.modules.filter((m) => m.id !== targetMod.id),
+    ],
   };
 }
 
-export function refreshCommunicationModule(course: CourseSyllabus): CourseSyllabus {
-  const targetMod = SYSTEM_DESIGN_BUYIN_COURSE.modules[1];
+export function refreshCommunicationBuyinCourse(course: CourseSyllabus): CourseSyllabus {
+  const targetMod = COMMUNICATION_BUYIN_COURSE.modules[0];
   if (!targetMod) return course;
   const existing = course.modules.find((m) => m.id === targetMod.id);
   const existingLessons = existing?.subSections[0]?.lessons ?? [];
@@ -842,12 +861,8 @@ export function refreshCommunicationModule(course: CourseSyllabus): CourseSyllab
   if (isUpToDate) {
     return course;
   }
-  const hasMod = course.modules.some((m) => m.id === targetMod.id);
   return {
-    ...course,
-    modules: hasMod
-      ? course.modules.map((m) => (m.id === targetMod.id ? targetMod : m))
-      : [...course.modules, targetMod],
+    ...COMMUNICATION_BUYIN_COURSE,
   };
 }
 
