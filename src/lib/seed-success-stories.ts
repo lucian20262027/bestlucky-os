@@ -793,24 +793,39 @@ export const COMMUNICATION_BUYIN_COURSE: CourseSyllabus = {
 };
 export function pruneSplitModulesFromSuccessStories(course: CourseSyllabus): CourseSyllabus {
   const splitIds = new Set(["ss-mod-1", "ss-mod-4", "ss-mod-5", "ss-mod-6"]);
-  const filteredModules = course.modules.filter((m) => !splitIds.has(m.id));
-  const targetMod3 = SUCCESS_STORIES_COURSE.modules.find((m) => m.id === "ss-mod-3");
-  if (!targetMod3) {
-    return { ...course, modules: filteredModules };
+  let nextModules = course.modules.filter((m) => !splitIds.has(m.id));
+
+  const targetMod0 = SUCCESS_STORIES_COURSE.modules.find((m) => m.id === "ss-mod-0");
+  if (targetMod0) {
+    const existingMod0 = nextModules.find((m) => m.id === "ss-mod-0");
+    const mod0Lessons = existingMod0?.subSections[0]?.lessons ?? [];
+    const target0Lessons = targetMod0.subSections[0]?.lessons ?? [];
+    const mod0UpToDate =
+      existingMod0 &&
+      mod0Lessons.length === target0Lessons.length &&
+      mod0Lessons.every((l, i) => l.content === target0Lessons[i]?.content);
+    if (!existingMod0) {
+      nextModules = [targetMod0, ...nextModules];
+    } else if (!mod0UpToDate) {
+      nextModules = nextModules.map((m) => (m.id === "ss-mod-0" ? targetMod0 : m));
+    }
   }
-  const existingMod3 = filteredModules.find((m) => m.id === "ss-mod-3");
-  const existingLessons = existingMod3?.subSections[0]?.lessons ?? [];
-  const targetLessons = targetMod3.subSections[0]?.lessons ?? [];
-  const mod3UpToDate =
-    existingMod3 &&
-    existingLessons.length === targetLessons.length &&
-    existingLessons.every((l, i) => l.content === targetLessons[i]?.content);
-  return {
-    ...course,
-    modules: mod3UpToDate
-      ? filteredModules
-      : filteredModules.map((m) => (m.id === "ss-mod-3" ? targetMod3 : m)),
-  };
+
+  const targetMod3 = SUCCESS_STORIES_COURSE.modules.find((m) => m.id === "ss-mod-3");
+  if (targetMod3) {
+    const existingMod3 = nextModules.find((m) => m.id === "ss-mod-3");
+    const existingLessons = existingMod3?.subSections[0]?.lessons ?? [];
+    const targetLessons = targetMod3.subSections[0]?.lessons ?? [];
+    const mod3UpToDate =
+      existingMod3 &&
+      existingLessons.length === targetLessons.length &&
+      existingLessons.every((l, i) => l.content === targetLessons[i]?.content);
+    if (!mod3UpToDate) {
+      nextModules = nextModules.map((m) => (m.id === "ss-mod-3" ? targetMod3 : m));
+    }
+  }
+
+  return { ...course, modules: nextModules };
 }
 export function mergePersonalFitIntoSelfIntro(selfIntro: CourseSyllabus): CourseSyllabus {
   const existingIds = new Set(selfIntro.modules.map((m) => m.id));
