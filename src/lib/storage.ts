@@ -9,6 +9,7 @@ import {
   pruneSplitModulesFromSuccessStories,
   refreshCommunicationBuyinCourse,
   refreshDataMetricsCourse,
+  refreshDeploymentCourse,
   refreshSystemDesignCourse,
   refreshXfnConflictCourse,
   SUCCESS_STORIES_COURSE,
@@ -354,7 +355,9 @@ export function loadAppState(): AppState {
             rawCourses['communication-buyin'] ?? COMMUNICATION_BUYIN_COURSE
           ),
           'fail-stories': rawCourses['fail-stories'] ?? FAIL_STORIES_COURSE,
-          deployment: rawCourses.deployment ?? DEPLOYMENT_COURSE,
+          deployment: refreshDeploymentCourse(
+            rawCourses.deployment ?? DEPLOYMENT_COURSE
+          ),
         };
         delete (nextCourses as Record<string, unknown>)['personal-fit-philosophy'];
         delete (nextCourses as Record<string, unknown>)['system-design-buyin'];
@@ -537,7 +540,9 @@ export function parseImportedState(jsonText: string): AppState | null {
             rawCourses['communication-buyin'] ?? COMMUNICATION_BUYIN_COURSE
           ),
           'fail-stories': rawCourses['fail-stories'] ?? FAIL_STORIES_COURSE,
-          deployment: rawCourses.deployment ?? DEPLOYMENT_COURSE,
+          deployment: refreshDeploymentCourse(
+            rawCourses.deployment ?? DEPLOYMENT_COURSE
+          ),
         };
         delete (nextCourses as Record<string, unknown>)['personal-fit-philosophy'];
         delete (nextCourses as Record<string, unknown>)['system-design-buyin'];
