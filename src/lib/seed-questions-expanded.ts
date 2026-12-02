@@ -762,7 +762,7 @@ export const EXPANDED_QUESTIONS: InterviewQuestion[] = [
     ['Upward: 30s brief (Exact Loss, Root Cause, 2 Costed Options, Decision Date)', 'Downward: Own the trade-off directly, never blame Eng/Ops', 'Show crisp 1-week recovery sprint'],
     ['Protects team psychological safety while keeping exec trust', 'Zero finger-pointing'],
     ['Hides behind "data is still coming in"', 'Tells the team "Leadership made us pause"'],
-    ['How do you handle a VP pushing back on the pause?', 'How do you measure trust recovery afterward?']
+    ['How did you know 6 weeks would be enough to fix it?', 'How did the team react when you told them you were pausing?']
   ),
   // Additional cross-role high-frequency prompts to surpass 100+ total questions
   q(
