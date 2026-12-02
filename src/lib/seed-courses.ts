@@ -10,6 +10,7 @@ import {
   SYSTEM_DESIGN_COURSE,
   XFN_CONFLICT_FAILURES_COURSE,
 } from './seed-success-stories';
+import { MASTER_CONTROL_COURSE } from './seed-master-control';
 import {
   DEFAULT_HERO_STYLE,
   DEFAULT_MODULE_STYLE,
@@ -624,4 +625,5 @@ export const SEED_COURSES: Record<CourseTrackId, CourseSyllabus> = {
   'communication-buyin': COMMUNICATION_BUYIN_COURSE,
   'fail-stories': FAIL_STORIES_COURSE,
   deployment: DEPLOYMENT_COURSE,
+  'master-control': MASTER_CONTROL_COURSE,
 };

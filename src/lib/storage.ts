@@ -1,5 +1,6 @@
 import { mergePmAcedSyllabus } from './pm-syllabus-merge';
 import { SEED_COURSES } from './seed-courses';
+import { MASTER_CONTROL_COURSE } from './seed-master-control';
 import {
   COMMUNICATION_BUYIN_COURSE,
   DATA_METRICS_GROWTH_COURSE,
@@ -259,6 +260,7 @@ export function createDefaultState(baseTodayISO?: string): AppState {
       'communication-buyin': COMMUNICATION_BUYIN_COURSE,
       'fail-stories': FAIL_STORIES_COURSE,
       deployment: DEPLOYMENT_COURSE,
+      'master-control': MASTER_CONTROL_COURSE,
     },
     userGoals: {
       summary:
@@ -358,6 +360,10 @@ export function loadAppState(): AppState {
           deployment: refreshDeploymentCourse(
             rawCourses.deployment ?? DEPLOYMENT_COURSE
           ),
+          'master-control':
+            rawCourses['master-control']?.updatedAt === MASTER_CONTROL_COURSE.updatedAt
+              ? rawCourses['master-control']
+              : MASTER_CONTROL_COURSE,
         };
         delete (nextCourses as Record<string, unknown>)['personal-fit-philosophy'];
         delete (nextCourses as Record<string, unknown>)['system-design-buyin'];
@@ -544,6 +550,10 @@ export function parseImportedState(jsonText: string): AppState | null {
           deployment: refreshDeploymentCourse(
             rawCourses.deployment ?? DEPLOYMENT_COURSE
           ),
+          'master-control':
+            rawCourses['master-control']?.updatedAt === MASTER_CONTROL_COURSE.updatedAt
+              ? rawCourses['master-control']
+              : MASTER_CONTROL_COURSE,
         };
         delete (nextCourses as Record<string, unknown>)['personal-fit-philosophy'];
         delete (nextCourses as Record<string, unknown>)['system-design-buyin'];
