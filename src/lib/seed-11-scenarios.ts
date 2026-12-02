@@ -37,6 +37,13 @@ function mdToStyledHtml(md: string): string {
       i++;
       continue;
     }
+    if (line.startsWith('### ')) {
+      out.push(
+        `<h3 style="margin:16px 0 6px;font-size:15.5px;font-weight:700;color:#111118;">${inlineMd(line.slice(4))}</h3>`
+      );
+      i++;
+      continue;
+    }
     if (line.startsWith('## ')) {
       out.push(
         `<h2 style="margin:20px 0 8px;font-size:17px;font-weight:700;color:#111118;">${inlineMd(line.slice(3))}</h2>`
@@ -286,11 +293,115 @@ const CONVERSATIONAL_HOOKS_8_MD = `# High-EQ Interview Vibe & Curveball Playbook
 - ❌ *"Your question raises me a deeper reflection"* → ✅ *"Talking through this makes me realize—"*
 - ❌ *"At the end of the answer I wanna ask you a question"* → ✅ *"I'm curious—do you see that on your team too?"*`;
 
+const APPENDIX_F_PLAYBOOK_MD = `# Appendix F｜L7 & FDE 叙事升级、新增场景 12–19 与口述节奏（Storytelling Playbook）
+
+> **定位与前置铁律**：本节把沟通从“展示我知道什么”升级为“让对方确信我如何判断”。所有句子是口语抓手而非背诵段落；故事事实、数字、根因严格以各课程定稿正文为准；**单场面试同类话术最多使用 1–2 次**，避免模板堆砌。
+
+---
+
+## 一、Storytelling 专属技巧（适配 Principal / FDE / AI Lab）
+
+### 技巧 1｜前置 Stakes 钩子（前 15 秒先抛两难代价）
+普通 STAR 先铺背景很久才说风险；Principal 叙事先亮天平两端的代价，再讲发生了什么：
+> *"This was a tricky tradeoff because if we moved too fast, we exposed users to unvetted risk; if we slowed down, we would miss the contractual launch window with our enterprise partner."*
+
+### 技巧 2｜「我的权衡三角」固定叙事框架（FDE 万能）
+讲任何 AI 安全 / 上线 / 护栏故事，主动亮出三维权衡（**Safety / Harm Risk × Business / Timeline × User Friction**）：
+> *"I framed this around three competing constraints: safety guardrails, partner timeline, and end-user friction. My call was to accept modest UX friction here, because the safety downside was irreversible."*
+
+### 技巧 3｜严格切分「我做的判断」vs「团队执行」（消灭一锅粥的 We）
+L7 必须分清 **what I decided / what I negotiated / what the team executed**：
+> *"I owned the risk call and set the stop conditions; the engineering team owned the implementation of the kill switch."*
+> *"I didn't build the eval suite myself, but I defined what failure modes we needed to test for."*
+
+### 技巧 4｜主动预埋 2 类可控追问钩子（Steering Hook 升级）
+- **技术分层钩子**：
+  > *"One nuance I didn't dive into is how we stratified our risk tiers for different customer segments."*
+- **组织对齐钩子**：
+  > *"The harder part wasn't the metric design—it was getting legal and product aligned on what counted as acceptable residual risk."*
+
+### 技巧 5｜高管压缩框架：STAR+ / STAR-P / SOAR & 反直觉复盘
+- **Context → Decision → Trade-off → Outcome**：用最短路径替代功能流水账（Feature Dumping）。
+- **STAR+（重 Why）**：强制加入 *为什么选 A 而不是 B/C*，严守“I”主语。
+- **STAR-P（Owner 原则收尾）**：Result 后补 1 句可复用判断原则：*"That's how I operate—I find the problem nobody wants to own and I own it."*
+- **反直觉复盘（Zero-Ego）**：讲推翻自己最初假设的时刻：
+  > *"The biggest learning was that our initial risk model overestimated the frequency of this failure mode; after production samples, we rewrote our eval set entirely."*
+
+### 技巧 6｜控制信息带宽：Zoom In / Zoom Out & 2–3 个 High-Leverage Action
+- **Zoom In（放大细节）**：*"Let me zoom into how we validated that threshold."*
+- **Zoom Out（抽离拔高）**：*"Stepping back from the implementation detail, the lasting framework we built here is reusable across all high-risk rollouts."*
+- **只留 2–3 个改变结果的关键动作**：
+  > *"I focused on two levers: first, a tiered exposure ramp; second, a pre-agreed stop-loss metric with stakeholders."*
+
+---
+
+## 二、新增 8 个高频缺失场景话术（场景 12–19，与场景 1–11 零重叠）
+
+### 场景 12｜被追问 Alternatives："为什么不选其他方案？"
+**心法**：展示方案空间思考，主动标注每个备选方案的**主要代价**。
+> *"We considered two other approaches. Option B was simpler but left us without observability; Option C reduced risk but added 6 weeks of engineering lift. That's why I landed on this hybrid path, with a fallback to C if our early signals looked bad."*
+
+### 场景 13｜犯错 / 事故后，如何修复与 Stakeholder 的信任？
+**心法**：先隔离止损、给足可见度，再把教训固化进上线前检查清单。
+> *"First, I separated remediation from root-cause work to give them immediate visibility. Then I scheduled recurring check-ins until we proved the fix was stable, and codified the lesson into our pre-launch checklist so this wouldn't repeat."*
+
+### 场景 14｜Hard Tradeoff 持续逼你二选一
+**心法**：不骑墙也不武断，按**风险分层与触发条件**给出清晰切换规则。
+> *"It depends on our risk tier. For low-risk preview traffic, I'd pick the faster lightweight guardrail. For enterprise production traffic, I'd prioritize the stronger offline eval gate, even with latency overhead."*
+
+### 场景 15｜指出你的方案有第二种叠加风险（Compound Failure）
+**心法**：接纳并切分——可实时监控的可逆风险 vs 必须上线前硬拦截的不可逆伤害。
+> *"That compound risk is real. I would split it into two buckets: the reversible risk we can monitor in real time, and the irreversible harm risk that needs a hard gate before launch."*
+
+### 场景 16｜说服更资深专家 / 模型研究员（Senior Researcher / Security Lead）
+**心法**：不空谈模型理论，用**生产实证 failure mode + 小范围对照测试**对齐。
+> *"I didn't try to debate model capability directly. Instead I framed it around production failure modes we had already seen with similar models, and proposed a small controlled test to surface the gap before broad rollout."*
+
+### 场景 17｜开放式设计题思路散开时结构化锚定（Decode → Select → Deliver）
+**心法**：先用自己的话解码对方意图，再声明 4 段式框架，最后主动暴露最敏感假设。
+> *"Before I jump to solutions, let me make sure I'm solving the right problem. It sounds like the core tension is between [A] and [B]. To work through this, I usually break it into four parts: risk taxonomy, detection controls, escalation paths, and post-incident learning loops."*
+> *"This answer is most sensitive to [Assumption X]—if reality turns out to be [Y], my priority order flips."*
+
+### 场景 18｜判断 Residual Risk 拦不拦（FDE 核心灵魂题）
+**心法**：双维测试——可检测性（Detectable）× 可逆性（Reversible）。
+> *"My test is twofold: first, can we detect it reliably once it's live? Second, is the harm reversible if it occurs? If both answers are no, we hold it back regardless of business upside."*
+
+### 场景 19｜工程抱怨护栏太贵、延迟太高
+**心法**：不站在安全制高点施压，用**高风险切片分级灰度**协商。
+> *"I hear the latency constraint. Instead of enforcing this guardrail for 100% of traffic, could we apply it only to the high-risk segment first, and measure both harm rate and performance impact?"*
+
+---
+
+## 三、ESL 口述节奏、信息流与 AI Lab 文化软技巧
+
+1. **用结构代替口音（降噪四步信号）**：确保每个回答都能被清晰听到 \`Clarify → Structure → Trade-offs → Recommendation\`。
+2. **Signpost 路标词（克制使用）**：\`For context\`（背景） / \`The core tension here\`（权衡） / \`What changed after that\`（结果） / \`One critical caveat\`（边界限制） / \`As a follow-up\`（长期沉淀）。
+3. **数字口述习惯：量级先行，精确数字殿后**：
+   - ❌ *"We saw 12.7% reduction in harmful outputs"*
+   - ✅ *"We saw a double-digit reduction in harmful outputs, around 12.7%"*
+4. **少用连续 \`but\`，改用 \`and\` / \`however\`**：\`and\` 叠加约束，\`however\` 引出关键权衡点，避免听起来不断自我否定。
+5. **Strategic Silence（战略性静气）**：在 Stakes、核心决策、Trade-off 之前刻意停顿 **0.5–1 秒**；思考时宁可安静 1–2 秒，也绝不用 \`um / like / you know\` 填充杂音。
+6. **AI Lab 书面文化与 Low-Ego 语言**：
+   - 体现 One-pager 压缩感：*"If I were to write this as a one-pager, the core argument would be..."*
+   - 服从证据而非立场：*"My initial instinct was A, but the data / [stakeholder]'s framing on Y made me change my mind."*
+   - 展示技术尊重：*"I sat with the research lead to understand the eval limitations before deciding the rollout tier."*
+
+---
+
+## 四、FDE / FDPM 专属沟通红线 & 客户信号顺序
+
+1. **客户信号永远优先于技术信号**：开场前几分钟先讲涉及具体 Stakeholder 与真实客户约束的故事，证明你能“跟客户坐下来谈”，再展开工程/架构深度（避免被错贴成纯 Staff Engineer）。
+2. **部署分诊（Deployment Triage）**：客户不采用时，先排查 **权限 / 数据 / 工作流不匹配** 三类阻塞点，再谈功能设计。
+3. **三大绝对红线（必避坑）**：
+   - ❌ *"We can eliminate all risk."* → ✅ *"We can contain risk, reduce likelihood, and build fast detection for residual risk."*
+   - ❌ 把安全说成 *"blocking business"* → ✅ *"Safety controls let us ship this feature sustainably, without creating irreversible customer harm."*
+   - ❌ 堆砌模型/Eval 术语不落地 → ✅ 每讲一个技术名词，立刻绑定一句：**what customer/production failure mode this mitigates**。`;
+
 export const ELEVEN_SCENARIOS_MODULE: CourseModuleSection = {
   id: 'self-intro-11-scenarios-mod',
-  title: '高情商临场接话与突发应对（11 场景汉语 + 8 场景英文原版）',
+  title: '高情商临场接话与突发应对（11 场景汉语 + Appendix F + 8 场景原版）',
   description:
-    '第 1 节合并为完整 11 种场景汉语话术，第 2 节为 00-CONVERSATIONAL-HOOKS 英文原版 8 场景 Playbook。',
+    '第 1 节为完整 11 场景汉语话术，第 2 节为 Appendix F（L7/FDE 叙事升级 + 场景 12–19 + 口述节奏），第 3 节为 00-CONVERSATIONAL-HOOKS 英文原版。',
   titleStyle: {
     fontFamily: 'sans',
     fontSize: 'lg',
@@ -298,7 +409,7 @@ export const ELEVEN_SCENARIOS_MODULE: CourseModuleSection = {
   subSections: [
     {
       id: 'self-intro-11-scenarios-sub-1',
-      title: '11 Scenarios (CN) + 8 Hooks (EN)',
+      title: '11 Scenarios + Appendix F + 8 Hooks',
       titleStyle: {
         fontFamily: 'sans',
         fontSize: 'base',
@@ -316,8 +427,19 @@ export const ELEVEN_SCENARIOS_MODULE: CourseModuleSection = {
           contentHtml: mdToStyledHtml(MERGED_11_SCENARIOS_MD),
         },
         {
+          id: 'self-intro-11-scenarios-les-appf',
+          title: '2. Appendix F｜L7 & FDE 叙事升级、新增场景 12–19 与口述节奏',
+          kind: 'lesson',
+          summary:
+            'Storytelling 7 招（Stakes 钩子/权衡三角/I vs We/STAR+）、场景 12–19（Alternatives/信任修复/Hard Tradeoff/Residual Risk）、ESL 节奏与 FDE 红线。',
+          published: true,
+          completed: false,
+          content: APPENDIX_F_PLAYBOOK_MD,
+          contentHtml: mdToStyledHtml(APPENDIX_F_PLAYBOOK_MD),
+        },
+        {
           id: 'self-intro-11-scenarios-les-2',
-          title: '2. 00-CONVERSATIONAL-HOOKS（8 种面试突发场景话术 Playbook）',
+          title: '3. 00-CONVERSATIONAL-HOOKS（8 种面试突发场景话术 Playbook）',
           kind: 'lesson',
           summary:
             'High-EQ Interview Vibe & Curveball Playbook (8 Scenarios) — 英文原版口语接话、过渡、防 Chinglish 与高频突发句式。',

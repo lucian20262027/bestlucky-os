@@ -318,5 +318,5 @@ export const MASTER_CONTROL_COURSE: CourseSyllabus = {
     ELEVEN_SCENARIOS_MODULE,
   ],
   published: true,
-  updatedAt: '2026-12-02T14:22:00Z',
+  updatedAt: '2026-12-02T15:01:00Z',
 };
