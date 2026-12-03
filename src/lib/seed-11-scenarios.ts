@@ -200,7 +200,7 @@ const MERGED_11_SCENARIOS_MD = `# 汉语版：11 种面试高情商临场话术�
 - **最后 10 秒优雅收尾**：
   > *"Really enjoyed jamming on these problems with you—thanks again for the thoughtful pushbacks today!"*`;
 
-const CONVERSATIONAL_HOOKS_8_MD = `# High-EQ Interview Vibe & Curveball Playbook (8 Scenarios)
+const CONVERSATIONAL_HOOKS_8_MD = `# High-EQ Interview Vibe & Curveball Playbook (10 Scenarios)
 
 > **Goal**: Sound refreshing, genuine, zero-BS, easy to work with, and rock-solid under pressure.
 > **Frequency Rule**: Pick **3–4 phrases** that fit your natural voice. Use reaction openers **max 1–2 times per 45-min round** on genuinely sharp follow-ups—never on every question.
@@ -434,7 +434,7 @@ L7 必须分清 **what I decided / what I negotiated / what the team executed**�
 
 export const ELEVEN_SCENARIOS_MODULE: CourseModuleSection = {
   id: 'self-intro-11-scenarios-mod',
-  title: '高情商临场接话与突发应对（11 场景汉语 + Appendix F + 8 场景原版）',
+  title: '高情商临场接话与突发应对（11 场景汉语 + Appendix F + 10 场景原版）',
   description:
     '第 1 节为完整 11 场景汉语话术，第 2 节为 Appendix F（L7/FDE 叙事升级 + 场景 12–19 + 口述节奏），第 3 节为 00-CONVERSATIONAL-HOOKS 英文原版。',
   titleStyle: {
@@ -477,7 +477,7 @@ export const ELEVEN_SCENARIOS_MODULE: CourseModuleSection = {
           title: '3. 00-CONVERSATIONAL-HOOKS（8 种面试突发场景话术 Playbook）',
           kind: 'lesson',
           summary:
-            'High-EQ Interview Vibe & Curveball Playbook (8 Scenarios) — 英文原版口语接话、过渡、防 Chinglish 与高频突发句式。',
+            'High-EQ Interview Vibe & Curveball Playbook (10 Scenarios) — 英文原版口语接话、过渡、防 Chinglish、高管极简纪律与反细节陷阱句式。',
           published: true,
           completed: false,
           content: CONVERSATIONAL_HOOKS_8_MD,
