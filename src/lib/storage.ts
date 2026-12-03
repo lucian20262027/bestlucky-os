@@ -361,7 +361,9 @@ export function loadAppState(): AppState {
             rawCourses.deployment ?? DEPLOYMENT_COURSE
           ),
           'master-control':
-            rawCourses['master-control']?.updatedAt === MASTER_CONTROL_COURSE.updatedAt
+            rawCourses['master-control']?.updatedAt &&
+            Date.parse(rawCourses['master-control'].updatedAt) >=
+              Date.parse(MASTER_CONTROL_COURSE.updatedAt)
               ? rawCourses['master-control']
               : MASTER_CONTROL_COURSE,
         };
@@ -551,7 +553,9 @@ export function parseImportedState(jsonText: string): AppState | null {
             rawCourses.deployment ?? DEPLOYMENT_COURSE
           ),
           'master-control':
-            rawCourses['master-control']?.updatedAt === MASTER_CONTROL_COURSE.updatedAt
+            rawCourses['master-control']?.updatedAt &&
+            Date.parse(rawCourses['master-control'].updatedAt) >=
+              Date.parse(MASTER_CONTROL_COURSE.updatedAt)
               ? rawCourses['master-control']
               : MASTER_CONTROL_COURSE,
         };

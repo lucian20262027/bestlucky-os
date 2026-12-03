@@ -894,18 +894,14 @@ export function mergePersonalFitIntoSelfIntro(selfIntro: CourseSyllabus): Course
   };
 }
 
+function isUserNewerOrEqual(course: CourseSyllabus, seed: CourseSyllabus): boolean {
+  const existingMs = course.updatedAt ? Date.parse(course.updatedAt) : NaN;
+  const seedMs = seed.updatedAt ? Date.parse(seed.updatedAt) : NaN;
+  return Number.isFinite(existingMs) && Number.isFinite(seedMs) && existingMs >= seedMs;
+}
+
 export function refreshXfnConflictCourse(course: CourseSyllabus): CourseSyllabus {
-  const targetMod = XFN_CONFLICT_FAILURES_COURSE.modules[0];
-  if (!targetMod) return course;
-  const existing = course.modules.find((m) => m.id === targetMod.id);
-  const existingLessons = existing?.subSections[0]?.lessons ?? [];
-  const targetLessons = targetMod.subSections[0]?.lessons ?? [];
-  const isUpToDate =
-    existing &&
-    existing.title === targetMod.title &&
-    existingLessons.length === targetLessons.length &&
-    existingLessons.every((l, i) => l.content === targetLessons[i]?.content);
-  if (isUpToDate) {
+  if (isUserNewerOrEqual(course, XFN_CONFLICT_FAILURES_COURSE)) {
     return course;
   }
   return {
@@ -914,17 +910,7 @@ export function refreshXfnConflictCourse(course: CourseSyllabus): CourseSyllabus
 }
 
 export function refreshDataMetricsCourse(course: CourseSyllabus): CourseSyllabus {
-  const targetMod = DATA_METRICS_GROWTH_COURSE.modules[0];
-  if (!targetMod) return course;
-  const existing = course.modules.find((m) => m.id === targetMod.id);
-  const existingLessons = existing?.subSections[0]?.lessons ?? [];
-  const targetLessons = targetMod.subSections[0]?.lessons ?? [];
-  const isUpToDate =
-    existing &&
-    existing.title === targetMod.title &&
-    existingLessons.length === targetLessons.length &&
-    existingLessons.every((l, i) => l.content === targetLessons[i]?.content);
-  if (isUpToDate) {
+  if (isUserNewerOrEqual(course, DATA_METRICS_GROWTH_COURSE)) {
     return course;
   }
   return {
@@ -932,21 +918,12 @@ export function refreshDataMetricsCourse(course: CourseSyllabus): CourseSyllabus
   };
 }
 
-
 export function refreshSystemDesignCourse(course: CourseSyllabus): CourseSyllabus {
-  const targetMod = SYSTEM_DESIGN_COURSE.modules[0];
-  if (!targetMod) return course;
-  const existing = course.modules.find((m) => m.id === targetMod.id);
-  const existingLessons = existing?.subSections[0]?.lessons ?? [];
-  const targetLessons = targetMod.subSections[0]?.lessons ?? [];
-  const isUpToDate =
-    existing &&
-    existing.title === targetMod.title &&
-    existingLessons.length === targetLessons.length &&
-    existingLessons.every((l, i) => l.content === targetLessons[i]?.content);
-  if (isUpToDate) {
+  if (isUserNewerOrEqual(course, SYSTEM_DESIGN_COURSE)) {
     return course;
   }
+  const targetMod = SYSTEM_DESIGN_COURSE.modules[0];
+  if (!targetMod) return course;
   return {
     ...SYSTEM_DESIGN_COURSE,
     modules: [
@@ -957,17 +934,7 @@ export function refreshSystemDesignCourse(course: CourseSyllabus): CourseSyllabu
 }
 
 export function refreshCommunicationBuyinCourse(course: CourseSyllabus): CourseSyllabus {
-  const targetMod = COMMUNICATION_BUYIN_COURSE.modules[0];
-  if (!targetMod) return course;
-  const existing = course.modules.find((m) => m.id === targetMod.id);
-  const existingLessons = existing?.subSections[0]?.lessons ?? [];
-  const targetLessons = targetMod.subSections[0]?.lessons ?? [];
-  const isUpToDate =
-    existing &&
-    existing.title === targetMod.title &&
-    existingLessons.length === targetLessons.length &&
-    existingLessons.every((l, i) => l.content === targetLessons[i]?.content);
-  if (isUpToDate) {
+  if (isUserNewerOrEqual(course, COMMUNICATION_BUYIN_COURSE)) {
     return course;
   }
   return {
@@ -1158,17 +1125,7 @@ export const DEPLOYMENT_COURSE: CourseSyllabus = {
 };
 
 export function refreshDeploymentCourse(course: CourseSyllabus): CourseSyllabus {
-  const targetMod = DEPLOYMENT_COURSE.modules[0];
-  if (!targetMod) return course;
-  const existing = course.modules.find((m) => m.id === targetMod.id);
-  const existingLessons = existing?.subSections[0]?.lessons ?? [];
-  const targetLessons = targetMod.subSections[0]?.lessons ?? [];
-  const isUpToDate =
-    existing &&
-    existing.title === targetMod.title &&
-    existingLessons.length === targetLessons.length &&
-    existingLessons.every((l, i) => l.content === targetLessons[i]?.content);
-  if (isUpToDate) {
+  if (isUserNewerOrEqual(course, DEPLOYMENT_COURSE)) {
     return course;
   }
   return {
