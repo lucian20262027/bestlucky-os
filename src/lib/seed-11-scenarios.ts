@@ -287,6 +287,41 @@ const CONVERSATIONAL_HOOKS_8_MD = `# High-EQ Interview Vibe & Curveball Playbook
 
 ---
 
+## Scenario 9: Executive Delivery & Trust-First Influence (Yue Zhao Playbook)
+
+1. **Be Brief, Be Brilliant, Be Gone (收尾纪律)**:
+   - **Be Brief**: Never start in the weeds.
+   - **Be Brilliant**: Connect execution details directly to the company's broader strategic context (*connect the dots*).
+   - **Be Gone**: Stop immediately after your \`Debrief One-Liner\` + \`Steering Hook\`. *"When in doubt, take a breath instead of elaborating. Once you've made your point, stop talking."*
+2. **Lead with Conclusion, Then Caveats**:
+   - ❌ *"If A and B hold and macro doesn't shift... we should hit target."* (Audience zones out halfway.)
+   - ✅ *"We are on track to hit X. Here are the three dependencies we're actively managing..."*
+3. **One-Point Filter (For "Why You?" / Pitching Yourself)**:
+   - Never list 5 accomplishments. Ask first: *"What does this decision-maker need to believe, and what's the single most direct path to that belief?"*
+4. **Breaking a Data Deadlock (XFN Conflict Follow-Up)**:
+   - *"At senior levels, more data doesn't make the argument stronger—it dilutes clarity. If the other person doesn't trust me enough to trust the data, three more data points won't move them."*
+   - **Move**: Lead with curiosity to uncover their **asymmetric context** (*"What constraint are you seeing from your vantage point that I might be missing?"*), route through a mutually trusted peer, or create a low-ego working forum.
+
+---
+
+## Scenario 10: Anti-Rabbit-Hole & Abstraction Control (Signal Over Noise)
+
+*Rule of thumb: Map first (BLUF), coordinates second (Trade-off), magnifying glass only if asked (Steering).*
+
+1. **Zoom-Out Rescue (When You Catch Yourself Going Too Deep)**:
+   - *"Let me step back up to 30,000 feet for a second—the reason this detail mattered wasn't the tech itself, but the fact that it changed our rollout timeline."*
+2. **The "So What" Filter (Trade-off Over Plumbing)**:
+   - *"The detail that actually matters here isn't the [specific tech], but the trade-off decision behind it: I chose X over Y because..."*
+   - *"I'll skip the model hyperparameters—they weren't the bottleneck; the real constraint was the user mental model."*
+3. **SCQA Binary Tension (Replacing Flat Chronology)**:
+   - *"So the crux of the problem we were staring at was this: [Option A] vs. [Option B]."*
+   - *"At that moment, the only question that mattered was whether to shut down the rollout or keep a 15% blast radius and diagnose live."*
+4. **Pre-Empting the Rabbit Hole**:
+   - *"There's a deep rabbit hole around the data pipeline here—I'll skip the plumbing and focus on the outcome, unless you want to zoom in."*
+   - *"I can go deep into the architecture if you'd like, but from a product perspective, the only thing that mattered was [the latency threshold]."*
+
+---
+
 ## Phrases to Avoid (Chinglish / Stiff Traps)
 - ❌ *"Oh I really fascinate with your question"* → ✅ *"Ooh, that's a sharp angle."*
 - ❌ *"Here I want to add one more point"* → ✅ *"One quick nuance there—"*
