@@ -842,19 +842,16 @@ export const GLOBAL_CONTROL_CENTER_MODULE: CourseModuleSection = {
     };
 
 export function pruneSplitModulesFromSuccessStories(course: CourseSyllabus): CourseSyllabus {
+  if (isUserNewerOrEqual(course, SUCCESS_STORIES_COURSE)) {
+    return course;
+  }
   const splitIds = new Set(["ss-mod-control", "ss-mod-1", "ss-mod-4", "ss-mod-5", "ss-mod-6"]);
   let nextModules = course.modules.filter((m) => !splitIds.has(m.id));
 
   const targetMod3 = SUCCESS_STORIES_COURSE.modules.find((m) => m.id === "ss-mod-3");
   if (targetMod3) {
     const existingMod3 = nextModules.find((m) => m.id === "ss-mod-3");
-    const existingLessons = existingMod3?.subSections[0]?.lessons ?? [];
-    const targetLessons = targetMod3.subSections[0]?.lessons ?? [];
-    const mod3UpToDate =
-      existingMod3 &&
-      existingLessons.length === targetLessons.length &&
-      existingLessons.every((l, i) => l.content === targetLessons[i]?.content);
-    if (!mod3UpToDate) {
+    if (existingMod3) {
       nextModules = nextModules.map((m) => (m.id === "ss-mod-3" ? targetMod3 : m));
     }
   }
@@ -862,24 +859,15 @@ export function pruneSplitModulesFromSuccessStories(course: CourseSyllabus): Cou
   return { ...course, modules: nextModules };
 }
 
-export function mergePersonalFitIntoSelfIntro(selfIntro: CourseSyllabus): CourseSyllabus {
-  let nextModules = [...selfIntro.modules];
-  const existingCtrl = nextModules.find((m) => m.id === GLOBAL_CONTROL_CENTER_MODULE.id);
-  const ctrlLessons = existingCtrl?.subSections[0]?.lessons ?? [];
-  const targetLessons = GLOBAL_CONTROL_CENTER_MODULE.subSections[0]?.lessons ?? [];
-  const ctrlUpToDate =
-    existingCtrl &&
-    ctrlLessons.length === targetLessons.length &&
-    ctrlLessons.every((l, i) => l.content === targetLessons[i]?.content);
+const SELF_INTRO_MIGRATION_CUTOFF_MS = Date.parse("2026-12-03T00:00:00.000Z");
 
-  if (!existingCtrl) {
-    nextModules = [GLOBAL_CONTROL_CENTER_MODULE, ...nextModules];
-  } else if (!ctrlUpToDate) {
-    nextModules = nextModules.map((m) =>
-      m.id === GLOBAL_CONTROL_CENTER_MODULE.id ? GLOBAL_CONTROL_CENTER_MODULE : m
-    );
+export function mergePersonalFitIntoSelfIntro(selfIntro: CourseSyllabus): CourseSyllabus {
+  const existingMs = selfIntro.updatedAt ? Date.parse(selfIntro.updatedAt) : NaN;
+  if (Number.isFinite(existingMs) && existingMs >= SELF_INTRO_MIGRATION_CUTOFF_MS) {
+    return selfIntro;
   }
 
+  let nextModules = [...selfIntro.modules];
   nextModules = nextModules.filter((m) => m.id !== ELEVEN_SCENARIOS_MODULE.id);
 
   const existingIds = new Set(nextModules.map((m) => m.id));
