@@ -234,78 +234,133 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [settingsOpen, setSettingsOpen] = useState(false);
   const cloudConfiguredRef = useRef(false);
   const syncTimerRef = useRef<number | null>(null);
+  const isSyncingRef = useRef(false);
+  const queuedSyncStateRef = useRef<AppState | null>(null);
+  const pendingSyncStateRef = useRef<AppState | null>(null);
+  const hasLocalEditsSinceMountRef = useRef(false);
+  const latestStateRef = useRef<AppState>(state);
 
   const pushStateToCloud = useCallback(async (nextState: AppState) => {
     if (!cloudConfiguredRef.current) return;
-    setSyncStatus('syncing');
-    setLastSyncError(null);
-    try {
-      const payloadState = compactStateForCloudSync(nextState);
-      const rawBody = JSON.stringify({ workspaceId: 'lucian-main', state: payloadState });
+    if (isSyncingRef.current) {
+      queuedSyncStateRef.current = nextState;
+      pendingSyncStateRef.current = nextState;
+      setSyncStatus('syncing');
+      return;
+    }
 
-      let res: Response;
-      if (typeof CompressionStream !== 'undefined' && rawBody.length > 200_000) {
-        const compressedStream = new Blob([rawBody])
-          .stream()
-          .pipeThrough(new CompressionStream('gzip'));
-        const compressedBuffer = await new Response(compressedStream).arrayBuffer();
-        res = await fetch('/api/sync/state', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/octet-stream',
-            'x-bl-encoding': 'gzip',
-          },
-          body: compressedBuffer,
-        });
-      } else {
-        res = await fetch('/api/sync/state', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: rawBody,
-        });
-      }
-      const raw = await res.text();
-      let json: {
-        configured?: boolean;
-        saved?: boolean;
-        updatedAt?: string;
-        error?: string;
-      } = {};
-      try {
-        json = raw ? (JSON.parse(raw) as typeof json) : {};
-      } catch {
-        json = {};
-      }
-      if (json.configured === false) {
-        cloudConfiguredRef.current = false;
-        setSyncStatus('local-only');
+    isSyncingRef.current = true;
+    let currentToPush: AppState | null = nextState;
+
+    try {
+      while (currentToPush) {
+        queuedSyncStateRef.current = null;
+        pendingSyncStateRef.current = currentToPush;
+        setSyncStatus('syncing');
         setLastSyncError(null);
-        return;
+        try {
+          const payloadState = compactStateForCloudSync(currentToPush);
+          const rawBody = JSON.stringify({ workspaceId: 'lucian-main', state: payloadState });
+
+          let res: Response;
+          if (typeof CompressionStream !== 'undefined' && rawBody.length > 200_000) {
+            const compressedStream = new Blob([rawBody])
+              .stream()
+              .pipeThrough(new CompressionStream('gzip'));
+            const compressedBuffer = await new Response(compressedStream).arrayBuffer();
+            res = await fetch('/api/sync/state', {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/octet-stream',
+                'x-bl-encoding': 'gzip',
+              },
+              body: compressedBuffer,
+            });
+          } else {
+            res = await fetch('/api/sync/state', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: rawBody,
+            });
+          }
+          const raw = await res.text();
+          let json: {
+            configured?: boolean;
+            saved?: boolean;
+            updatedAt?: string;
+            error?: string;
+          } = {};
+          try {
+            json = raw ? (JSON.parse(raw) as typeof json) : {};
+          } catch {
+            json = {};
+          }
+          if (json.configured === false) {
+            cloudConfiguredRef.current = false;
+            pendingSyncStateRef.current = null;
+            queuedSyncStateRef.current = null;
+            setSyncStatus('local-only');
+            setLastSyncError(null);
+            return;
+          }
+          if (res.ok && json.saved) {
+            if (!queuedSyncStateRef.current) {
+              pendingSyncStateRef.current = null;
+              setSyncStatus('synced');
+            }
+            setLastSyncedAt(json.updatedAt ?? new Date().toISOString());
+            setLastSyncError(null);
+          } else {
+            setSyncStatus('error');
+            setLastSyncError(json.error ?? `HTTP ${res.status}`);
+            return;
+          }
+        } catch (err) {
+          setSyncStatus('error');
+          setLastSyncError(err instanceof Error ? err.message : 'Network error');
+          return;
+        }
+        currentToPush = queuedSyncStateRef.current;
       }
-      if (res.ok && json.saved) {
-        setSyncStatus('synced');
-        setLastSyncedAt(json.updatedAt ?? new Date().toISOString());
-        setLastSyncError(null);
-      } else {
-        setSyncStatus('error');
-        setLastSyncError(json.error ?? `HTTP ${res.status}`);
-      }
-    } catch (err) {
-      setSyncStatus('error');
-      setLastSyncError(err instanceof Error ? err.message : 'Network error');
+    } finally {
+      isSyncingRef.current = false;
     }
   }, []);
 
   const retryCloudSync = useCallback(() => {
     cloudConfiguredRef.current = true;
-    void pushStateToCloud(state);
-  }, [pushStateToCloud, state]);
+    void pushStateToCloud(latestStateRef.current);
+  }, [pushStateToCloud]);
 
   useEffect(() => {
     const loaded = loadAppState();
+    latestStateRef.current = loaded;
     setState(loaded);
     setTodayISO(new Date().toISOString().slice(0, 10));
     setMounted(true);
+
+    const flushPendingOnUnload = () => {
+      const pending = pendingSyncStateRef.current;
+      if (!pending || !cloudConfiguredRef.current) return;
+      if (syncTimerRef.current) {
+        window.clearTimeout(syncTimerRef.current);
+        syncTimerRef.current = null;
+      }
+      try {
+        const payloadState = compactStateForCloudSync(pending);
+        const rawBody = JSON.stringify({ workspaceId: 'lucian-main', state: payloadState });
+        void fetch('/api/sync/state', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: rawBody,
+          keepalive: true,
+        });
+      } catch {
+        // Best-effort flush on unload
+      }
+    };
+    window.addEventListener('pagehide', flushPendingOnUnload);
+    window.addEventListener('beforeunload', flushPendingOnUnload);
 
     let cancelled = false;
     (async () => {
@@ -324,6 +379,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
           return;
         }
         cloudConfiguredRef.current = true;
+        if (hasLocalEditsSinceMountRef.current) {
+          // User already edited before initial cloud GET finished — push local edits instead of overwriting them
+          await pushStateToCloud(latestStateRef.current);
+          return;
+        }
         if (json.state) {
           const parsed = parseImportedState(JSON.stringify(json.state));
           if (parsed && !cancelled) {
@@ -338,6 +398,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
               return cp;
             });
             const mergedState = { ...parsed, deployedHtmlPages: mergedPages };
+            latestStateRef.current = mergedState;
             setState(mergedState);
             saveAppState(mergedState);
           }
@@ -354,21 +415,27 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
     return () => {
       cancelled = true;
+      window.removeEventListener('pagehide', flushPendingOnUnload);
+      window.removeEventListener('beforeunload', flushPendingOnUnload);
       if (syncTimerRef.current) window.clearTimeout(syncTimerRef.current);
     };
   }, [pushStateToCloud]);
 
   const commit = useCallback(
     (updater: (prev: AppState) => AppState) => {
+      hasLocalEditsSinceMountRef.current = true;
       setState((prev) => {
         const next = updater(prev);
+        latestStateRef.current = next;
         saveAppState(next);
+        pendingSyncStateRef.current = next;
         if (cloudConfiguredRef.current) {
           setSyncStatus('syncing');
           if (syncTimerRef.current) window.clearTimeout(syncTimerRef.current);
           syncTimerRef.current = window.setTimeout(() => {
+            syncTimerRef.current = null;
             void pushStateToCloud(next);
-          }, 700);
+          }, 350);
         }
         return next;
       });

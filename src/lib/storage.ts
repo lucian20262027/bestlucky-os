@@ -324,10 +324,9 @@ export function loadAppState(): AppState {
           ? parsed.questionNotes
           : {}),
       },
-      libraryItems:
-        Array.isArray(parsed.libraryItems) && parsed.libraryItems.length > 0
-          ? parsed.libraryItems
-          : defaults.libraryItems,
+      libraryItems: Array.isArray(parsed.libraryItems)
+        ? parsed.libraryItems
+        : defaults.libraryItems,
       larkSettings: {
         ...defaults.larkSettings,
         ...(parsed.larkSettings ?? {}),
@@ -380,38 +379,29 @@ export function loadAppState(): AppState {
         ? parsed.practiceDatesISO
         : [],
       sessions: Array.isArray(parsed.sessions) ? parsed.sessions : [],
-      stories:
-        Array.isArray(parsed.stories) && parsed.stories.length > 0
-          ? parsed.stories
-          : defaults.stories,
-      vocabItems:
-        Array.isArray(parsed.vocabItems) && parsed.vocabItems.length > 0
-          ? parsed.vocabItems
-          : defaults.vocabItems,
-      knowledgeSnippets:
-        Array.isArray(parsed.knowledgeSnippets) && parsed.knowledgeSnippets.length > 0
-          ? parsed.knowledgeSnippets
-          : defaults.knowledgeSnippets,
+      stories: Array.isArray(parsed.stories) ? parsed.stories : defaults.stories,
+      vocabItems: Array.isArray(parsed.vocabItems)
+        ? parsed.vocabItems
+        : defaults.vocabItems,
+      knowledgeSnippets: Array.isArray(parsed.knowledgeSnippets)
+        ? parsed.knowledgeSnippets
+        : defaults.knowledgeSnippets,
       knowledgeArticles: Array.isArray(parsed.knowledgeArticles)
         ? parsed.knowledgeArticles
         : defaults.knowledgeArticles,
       todos: Array.isArray(parsed.todos) ? parsed.todos : defaults.todos,
-      affirmationVideos:
-        Array.isArray(parsed.affirmationVideos) && parsed.affirmationVideos.length > 0
-          ? parsed.affirmationVideos
-          : defaults.affirmationVideos,
-      applications:
-        Array.isArray(parsed.applications) && parsed.applications.length > 0
-          ? parsed.applications
-          : defaults.applications,
-      savedJDs:
-        Array.isArray(parsed.savedJDs) && parsed.savedJDs.length > 0
-          ? parsed.savedJDs
-          : defaults.savedJDs,
-      resumeProfiles:
-        Array.isArray(parsed.resumeProfiles) && parsed.resumeProfiles.length > 0
-          ? parsed.resumeProfiles
-          : defaults.resumeProfiles,
+      affirmationVideos: Array.isArray(parsed.affirmationVideos)
+        ? parsed.affirmationVideos
+        : defaults.affirmationVideos,
+      applications: Array.isArray(parsed.applications)
+        ? parsed.applications
+        : defaults.applications,
+      savedJDs: Array.isArray(parsed.savedJDs)
+        ? parsed.savedJDs
+        : defaults.savedJDs,
+      resumeProfiles: Array.isArray(parsed.resumeProfiles)
+        ? parsed.resumeProfiles
+        : defaults.resumeProfiles,
       googleCalendarIcsUrl:
         typeof parsed.googleCalendarIcsUrl === 'string'
           ? parsed.googleCalendarIcsUrl
@@ -578,22 +568,18 @@ export function parseImportedState(jsonText: string): AppState | null {
         ? parsed.knowledgeArticles
         : defaults.knowledgeArticles,
       todos: Array.isArray(parsed.todos) ? parsed.todos : defaults.todos,
-      affirmationVideos:
-        Array.isArray(parsed.affirmationVideos) && parsed.affirmationVideos.length > 0
-          ? parsed.affirmationVideos
-          : defaults.affirmationVideos,
-      applications:
-        Array.isArray(parsed.applications) && parsed.applications.length > 0
-          ? parsed.applications
-          : defaults.applications,
-      savedJDs:
-        Array.isArray(parsed.savedJDs) && parsed.savedJDs.length > 0
-          ? parsed.savedJDs
-          : defaults.savedJDs,
-      resumeProfiles:
-        Array.isArray(parsed.resumeProfiles) && parsed.resumeProfiles.length > 0
-          ? parsed.resumeProfiles
-          : defaults.resumeProfiles,
+      affirmationVideos: Array.isArray(parsed.affirmationVideos)
+        ? parsed.affirmationVideos
+        : defaults.affirmationVideos,
+      applications: Array.isArray(parsed.applications)
+        ? parsed.applications
+        : defaults.applications,
+      savedJDs: Array.isArray(parsed.savedJDs)
+        ? parsed.savedJDs
+        : defaults.savedJDs,
+      resumeProfiles: Array.isArray(parsed.resumeProfiles)
+        ? parsed.resumeProfiles
+        : defaults.resumeProfiles,
       googleCalendarIcsUrl:
         typeof parsed.googleCalendarIcsUrl === 'string'
           ? parsed.googleCalendarIcsUrl

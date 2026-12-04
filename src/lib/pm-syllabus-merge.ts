@@ -113,11 +113,22 @@ function slugifyId(value: string): string {
  * into an existing PM CourseSyllabus. Existing modules, lessons, attached HTML pages,
  * videos, notes, and completion states are preserved untouched.
  */
+const PM_ACED_MERGE_CUTOFF_MS = Date.parse('2026-12-03T00:00:00.000Z');
+
 export function mergePmAcedSyllabus(existingPm: CourseSyllabus): {
   merged: CourseSyllabus;
   addedModulesCount: number;
   addedLessonsCount: number;
 } {
+  const existingMs = existingPm.updatedAt ? Date.parse(existingPm.updatedAt) : NaN;
+  if (Number.isFinite(existingMs) && existingMs >= PM_ACED_MERGE_CUTOFF_MS) {
+    return {
+      merged: existingPm,
+      addedModulesCount: 0,
+      addedLessonsCount: 0,
+    };
+  }
+
   let addedModulesCount = 0;
   let addedLessonsCount = 0;
 
