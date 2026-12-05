@@ -373,6 +373,129 @@ const UNIFIED_SECTIONS = [
   }
 ];
 
+const MOD2_CS_SECTIONS = [
+  {
+    "id": "fde30-cs-sub-1",
+    "title": "Part 1: Live Customer Simulation (CS1–CS5)",
+    "lessons": [
+      {
+        "id": "fde30-cs-cs1",
+        "title": "CS1. 需求模糊 — \"We want AI to help our customer support team. What do you suggest?\"",
+        "summary": "Customer Sim / Objection Handling: CS1. 需求模糊 — \"We want AI to help our customer support team. What do you suggest?\"",
+        "md": "## CS1. 需求模糊 — \"We want AI to help our customer support team. What do you suggest?\"\n\n- **中文要点**：不直接推方案，先确认目标（省时 vs 降本）、量化现状、定位最大耗时环节、建议“先辅助再全自动”、小范围试点管理预期。\n- **🎙️ Native Spoken English**:\n> \"I love the energy—and before I pitch an AI architecture, I want to make sure we solve the right bottleneck.\n>\n> First, what's the #1 goal for you right now: cutting customer response time, or reducing total agent headcount cost? Second, what does your baseline look like—roughly how many tickets a day, and what's your average handle time? Third, when you watch your agents work, where do they actually lose the most minutes—searching across messy docs, or typing the reply?\n>\n> Usually, the fastest win isn't replacing agents on Day 1—it's an **agent-assist copilot** that drafts grounded replies with citations while humans keep the send button. I'd suggest piloting with three high-volume stores or one queue for two weeks, measuring handle time and override rate, and scaling from there.\""
+      },
+      {
+        "id": "fde30-cs-cs2",
+        "title": "CS2. 客户不满意 — \"Your last deployment is useless—the AI gets everything wrong!\"",
+        "summary": "Customer Sim / Objection Handling: CS2. 客户不满意 — \"Your last deployment is useless—the AI gets everything wrong!\"",
+        "md": "## CS2. 客户不满意 — \"Your last deployment is useless—the AI gets everything wrong!\"\n\n- **中文要点**：绝对不说“客户错了”或“模型就这样”。共情 → 要具体反例 → 定位环节（往往是检索或数据新鲜度）→ 跑 Eval 找失效模式 → 约定演示验证。\n- **🎙️ Native Spoken English**:\n> \"First off, I hear your frustration—and if the team can't trust the answers, that's on us to fix. I'm glad you flagged it directly.\n>\n> Can you pull up two or three specific examples where it gave a wrong answer? I want to see whether it's pulling outdated policy docs in retrieval, misunderstanding the user's question, or hallucinating outside our guardrails.\n>\n> Here's what I'll do next: let's take 20 of those real failed queries, run a quick root-cause eval today, and isolate the failure pattern. Once we patch it, I'll jump back on a call with you and your team lead to test those exact cases live before we turn anything back on.\""
+      },
+      {
+        "id": "fde30-cs-cs3",
+        "title": "CS3. 客户偏好规则引擎 — \"We're thinking of just using a rules engine—AI is too unpredictable.\"",
+        "summary": "Customer Sim / Objection Handling: CS3. 客户偏好规则引擎 — \"We're thinking of just using a rules engine—AI is too unpredictable.\"",
+        "md": "## CS3. 客户偏好规则引擎 — \"We're thinking of just using a rules engine—AI is too unpredictable.\"\n\n- **中文要点**：尊重可控性诉求 → 点出纯规则的维护天花板 → 提出混合架构（确定性规则管红线/核心，AI 管长尾/非结构化）→ 用 A/B 对比实验让数据说话。\n- **🎙️ Native Spoken English**:\n> \"Honestly, I respect that instinct—for deterministic workflows, a rules engine is predictable, auditable, and cheap. You shouldn't use AI where simple `if-else` logic already works!\n>\n> Where rules engines usually hit a wall is maintenance: the moment customer phrasing gets messy or edge cases multiply, your team ends up managing thousands of brittle rules.\n>\n> What we've seen work best is a **hybrid boundary**: keep deterministic rules for hard business logic, permissions, and dollar caps, and only use the LLM to handle messy natural-language intake or draft responses inside those guardrails. If you're open to it, we can run a shadow test side-by-side on 500 historical tickets—no production risk—and let the numbers decide.\""
+      },
+      {
+        "id": "fde30-cs-cs4",
+        "title": "CS4. 客户强压上线时间 — \"Can you ship this in production in one week?\"",
+        "summary": "Customer Sim / Objection Handling: CS4. 客户强压上线时间 — \"Can you ship this in production in one week?\"",
+        "md": "## CS4. 客户强压上线时间 — \"Can you ship this in production in one week?\"\n\n- **中文要点**：不生硬说“不可能”→ 拆出 1 周可交付的 MVP 范围 vs 4 周完整版 → 明示风险与客户配合义务 → 给出清晰时间/范围选项。\n- **🎙️ Native Spoken English**:\n> \"We can definitely put a working **V1 MVP** in your hands in one week—as long as we're aligned on what 'one week' safely buys us.\n>\n> In seven days, we can wire up a read-only copilot for one core ticket category with human-in-the-loop review, because that doesn't touch risky write APIs. Full multi-system automation and automated regression gates realistically take closer to three to four weeks.\n>\n> To hit Friday, I'll need one dedicated owner on your side for daily 15-minute UAT checks. So here are your two clean options: ship the scoped read-only MVP next Friday to start collecting real feedback, or take two weeks to include automated guardrails and full integration. Which fits your launch goal better?\""
+      },
+      {
+        "id": "fde30-cs-cs5",
+        "title": "CS5. 内部客户需求冲突 — \"Stakeholder A insists on Feature X, Stakeholder B says kill Feature X.\"",
+        "summary": "Customer Sim / Objection Handling: CS5. 内部客户需求冲突 — \"Stakeholder A insists on Feature X, Stakeholder B says kill Feature X.\"",
+        "md": "## CS5. 内部客户需求冲突 — \"Stakeholder A insists on Feature X, Stakeholder B says kill Feature X.\"\n\n- **中文要点**：不站队 → 各自挖深层动机与担忧 → 锚定共同目标 → 给可配置开关 / 灰度方案。\n- **🎙️ Native Spoken English**:\n> \"I totally get why you're both looking at this differently—and my job isn't to pick a winner, it's to figure out what's driving both perspectives.\n>\n> [Name A], when you push for Feature X, is the main goal speed for your power users? And [Name B], what's the core risk you're worried about—compliance, or cluttering the workflow for new reps?\n>\n> At the end of the day, we both want frontline teams adopting the tool safely. Instead of a binary yes or no, what if we ship Feature X behind a **role-based toggle**—enabled for Team A's pilot cohort with guardrails, and off by default for Team B until we see two weeks of clean data?\""
+      }
+    ]
+  },
+  {
+    "id": "fde30-cs-sub-2",
+    "title": "Part 2: Non-Technical Explainers (OBJ1–OBJ4)",
+    "lessons": [
+      {
+        "id": "fde30-cs-obj1",
+        "title": "OBJ1. Explain REST API to a non-technical executive",
+        "summary": "Customer Sim / Objection Handling: OBJ1. Explain REST API to a non-technical executive",
+        "md": "## OBJ1. Explain REST API to a non-technical executive\n\n- **避坑**：别背 *\"REST is an architectural style over HTTP...\"*\n- **🎙️ Native Spoken English**:\n> \"Think of an API like a waiter at a restaurant. You—the app—tell the waiter what you want from the menu, that's the request. The waiter walks back to the kitchen—your database or server—grabs the exact dish you ordered, and brings it to your table as the response. You don't need to know how the kitchen is wired; you just need a reliable waiter.\""
+      },
+      {
+        "id": "fde30-cs-obj2",
+        "title": "OBJ2. Explain SQL vs. NoSQL to a non-technical stakeholder",
+        "summary": "Customer Sim / Objection Handling: OBJ2. Explain SQL vs. NoSQL to a non-technical stakeholder",
+        "md": "## OBJ2. Explain SQL vs. NoSQL to a non-technical stakeholder\n\n- **🎙️ Native Spoken English**:\n> \"SQL is like a strict Excel spreadsheet—every row follows the exact same columns, which is why we use it for orders, payments, and anything where financial accuracy can't drift. NoSQL is more like a digital folder—you can drop messy logs, chat transcripts, or varying product attributes inside without forcing everything into rigid columns first.\""
+      },
+      {
+        "id": "fde30-cs-obj3",
+        "title": "OBJ3. Explain RAG to a client",
+        "summary": "Customer Sim / Objection Handling: OBJ3. Explain RAG to a client",
+        "md": "## OBJ3. Explain RAG to a client\n\n- **🎙️ Native Spoken English**:\n> \"Instead of letting an AI answer from its blurry internet memory, RAG forces the model to open *your* company's verified binder first, pull the exact policy paragraphs it needs, and write an answer strictly grounded in those pages—with citations you can click and verify.\""
+      },
+      {
+        "id": "fde30-cs-obj4",
+        "title": "OBJ4. Explain AI Agents vs. a normal Chatbot",
+        "summary": "Customer Sim / Objection Handling: OBJ4. Explain AI Agents vs. a normal Chatbot",
+        "md": "## OBJ4. Explain AI Agents vs. a normal Chatbot\n\n- **🎙️ Native Spoken English**:\n> \"A normal chatbot only talks—it gives you advice, and you still have to do the work. An AI Agent actually has hands: inside strict permissions, it can look up an order status, check shipping logs, draft a refund, or update a ticket across your systems.\""
+      }
+    ]
+  },
+  {
+    "id": "fde30-cs-sub-3",
+    "title": "Part 3: Commercial & Trust Objections (OBJ5–OBJ10)",
+    "lessons": [
+      {
+        "id": "fde30-cs-obj5",
+        "title": "OBJ5. \"Why pay you when we can just write prompts ourselves?\"",
+        "summary": "Customer Sim / Objection Handling: OBJ5. \"Why pay you when we can just write prompts ourselves?\"",
+        "md": "## OBJ5. \"Why pay you when we can just write prompts ourselves?\"\n\n- **🎙️ Native Spoken English**:\n> \"Honestly, writing a prompt that works once on a Tuesday afternoon is easy—it's like writing a quick email. The hard part is making it work 99% of the time across 10,000 messy real customer inputs, connecting it safely to your permissions and APIs, and catching silent regressions when models update. You're not paying us for clever sentences—you're paying us to skip six months of production trial-and-error.\""
+      },
+      {
+        "id": "fde30-cs-obj6",
+        "title": "OBJ6. \"AI is way too expensive for us.\"",
+        "summary": "Customer Sim / Objection Handling: OBJ6. \"AI is way too expensive for us.\"",
+        "md": "## OBJ6. \"AI is way too expensive for us.\"\n\n- **🎙️ Native Spoken English**:\n> \"Fair point—inference isn't free, so it only makes sense if the unit economics are crystal clear. Let's do quick math on your floor: if you have 50 agents and our workflow trims 25–30% of repetitive lookup time, that's roughly 12 to 15 full-time equivalents freed up for complex escalations. Plus, we route simple queries to cheaper, faster models so you're not paying frontier-model prices for basic FAQ lookups.\""
+      },
+      {
+        "id": "fde30-cs-obj7",
+        "title": "OBJ7. \"We don't trust AI—it's not secure.\"",
+        "summary": "Customer Sim / Objection Handling: OBJ7. \"We don't trust AI—it's not secure.\"",
+        "md": "## OBJ7. \"We don't trust AI—it's not secure.\"\n\n- **🎙️ Native Spoken English**:\n> \"Security shouldn't be an afterthought—it's our first gate. Four concrete things we put in place before touching live data: first, PII redaction before logs or prompts leave your boundary; second, VPC or zero-data-retention model endpoints; third, permission checks enforced at retrieval time so users never see docs they don't own; and fourth, human approval plus audit logs on every high-risk write action.\""
+      },
+      {
+        "id": "fde30-cs-obj8",
+        "title": "OBJ8. \"We tried AI before and it didn't work.\"",
+        "summary": "Customer Sim / Objection Handling: OBJ8. \"We tried AI before and it didn't work.\"",
+        "md": "## OBJ8. \"We tried AI before and it didn't work.\"\n\n- **🎙️ Native Spoken English**:\n> \"I hear that a lot—and honestly, a lot of early AI pilots failed for good reasons. Walk me through what happened: what workflow did you test, and where did it break? Nine times out of ten, teams either handed an open prompt box to busy users, skipped evaluation on real messy data, or tried to automate the hardest edge case first instead of starting with a bounded, high-frequency win.\""
+      },
+      {
+        "id": "fde30-cs-obj9",
+        "title": "OBJ9. \"How are you different from just buying ChatGPT?\"",
+        "summary": "Customer Sim / Objection Handling: OBJ9. \"How are you different from just buying ChatGPT?\"",
+        "md": "## OBJ9. \"How are you different from just buying ChatGPT?\"\n\n- **🎙️ Native Spoken English**:\n> \"ChatGPT is a brilliant general-purpose tool—like buying a blank spreadsheet. What we build is wired directly into your live systems, permissions, compliance rules, and evaluation guardrails so your team gets reliable, auditable business outcomes out of the box rather than copying and pasting between browser tabs.\""
+      },
+      {
+        "id": "fde30-cs-obj10",
+        "title": "OBJ10. \"Can we get a free pilot / trial first?\"",
+        "summary": "Customer Sim / Objection Handling: OBJ10. \"Can we get a free pilot / trial first?\"",
+        "md": "## OBJ10. \"Can we get a free pilot / trial first?\"\n\n- **🎙️ Native Spoken English**:\n> \"We're big believers in proving value on your real data before asking for a full rollout. Instead of an open-ended free trial where nobody commits resources, let's scope a tight **2-week, fixed-goal pilot** on one workflow—with clear baseline metrics and a mutual go/no-go gate at the end. If it clears the bar we agreed on, we move to production; if not, we part as friends.\""
+      }
+    ]
+  },
+  {
+    "id": "fde30-cs-sub-4",
+    "title": "Part 4: 5 Smart Questions to Ask the Interviewer (Reverse Questions)",
+    "lessons": [
+      {
+        "id": "fde30-cs-reverse-qs",
+        "title": "5 Smart Reverse Questions (反问面试官)",
+        "summary": "5 个高情商 FDE/FDPM 反问问题 + 3 个避坑红线",
+        "md": "## Part 4: 5 Smart Questions to Ask the Interviewer (Reverse Questions)\n\n1. *\"What does the typical handoff look like between your FDE/FDPM team and core Product/Engineering once a custom client primitive proves reusable?\"*\n2. *\"On your recent customer deployments, what's been the biggest surprise—model quality, dirty enterprise data, or frontline user adoption?\"*\n3. *\"How do you measure success for an FDPM in the first 6 months?\"*\n4. *\"How much of the team's time goes into greenfield discovery vs. hardening and scaling existing deployments?\"*\n5. *\"Where do you feel your current eval or guardrail tooling still has the biggest gap?\"*\n*(Avoid: \"How many hours do you work?\", \"What's the comp?\", or \"Did I pass?\")*"
+      }
+    ]
+  }
+];
+
 export const FDE_30_COURSE: CourseSyllabus = {
   role: 'fde-30-guide',
   editionBadge: 'FDE 30',
@@ -397,7 +520,19 @@ export const FDE_30_COURSE: CourseSyllabus = {
         lessons: sub.lessons.map((l) => makeLesson(l.id, l.title, l.summary, l.md)),
       })),
     },
+    {
+      id: 'fde30-mod-cs',
+      title: '模块二：Customer Sim 与客户异议实战（15 题中英双语）',
+      description: '精选自《50+ 真实 FDE 面试题》最高增量部分：客户模拟 5 连击 + 非技术通俗解释 + 商业异议处理 + 5 个反问问题。',
+      titleStyle: DEFAULT_MODULE_STYLE,
+      subSections: MOD2_CS_SECTIONS.map((sub) => ({
+        id: sub.id,
+        title: sub.title,
+        titleStyle: DEFAULT_SUBSECTION_STYLE,
+        lessons: sub.lessons.map((l) => makeLesson(l.id, l.title, l.summary, l.md)),
+      })),
+    },
   ],
   published: true,
-  updatedAt: '2026-12-05T22:06:00Z',
+  updatedAt: '2026-12-05T22:20:00Z',
 };
