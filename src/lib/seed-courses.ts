@@ -12,6 +12,7 @@ import {
 } from './seed-success-stories';
 import { MASTER_CONTROL_COURSE } from './seed-master-control';
 import { FDE_30_COURSE } from './seed-fde-30';
+import { RAG_AGENT_20_COURSE } from './seed-rag-agent-20';
 import {
   DEFAULT_HERO_STYLE,
   DEFAULT_MODULE_STYLE,
@@ -628,4 +629,5 @@ export const SEED_COURSES: Record<CourseTrackId, CourseSyllabus> = {
   deployment: DEPLOYMENT_COURSE,
   'master-control': MASTER_CONTROL_COURSE,
   'fde-30-guide': FDE_30_COURSE,
+  'rag-agent-20': RAG_AGENT_20_COURSE,
 };
