@@ -11,6 +11,7 @@ import {
   XFN_CONFLICT_FAILURES_COURSE,
 } from './seed-success-stories';
 import { MASTER_CONTROL_COURSE } from './seed-master-control';
+import { FDE_30_COURSE } from './seed-fde-30';
 import {
   DEFAULT_HERO_STYLE,
   DEFAULT_MODULE_STYLE,
@@ -626,4 +627,5 @@ export const SEED_COURSES: Record<CourseTrackId, CourseSyllabus> = {
   'fail-stories': FAIL_STORIES_COURSE,
   deployment: DEPLOYMENT_COURSE,
   'master-control': MASTER_CONTROL_COURSE,
+  'fde-30-guide': FDE_30_COURSE,
 };
