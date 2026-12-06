@@ -954,13 +954,112 @@ export function pruneSplitModulesFromSuccessStories(course: CourseSyllabus): Cou
 
 const SELF_INTRO_MIGRATION_CUTOFF_MS = Date.parse("2026-12-03T00:00:00.000Z");
 
-export function mergePersonalFitIntoSelfIntro(selfIntro: CourseSyllabus): CourseSyllabus {
-  const existingMs = selfIntro.updatedAt ? Date.parse(selfIntro.updatedAt) : NaN;
-  if (Number.isFinite(existingMs) && existingMs >= SELF_INTRO_MIGRATION_CUTOFF_MS) {
+export const WHY_FDE_LESSON = {
+  id: 'self-intro-why-fde',
+  title: 'Why FDE?',
+  kind: 'lesson' as const,
+  summary:
+    '把“PM 转型”讲成“能力合体”而非“逃离”——融合 8 年产品/客户洞察与 Bomie 亲手写代码、建 Eval Harness 的端到端交付力。',
+  completed: false,
+  published: true,
+  content: `## 核心心法：把“转型”讲成“能力合体（Capability Convergence）”
+
+> **中文黄金原话（核心逻辑）**：
+> “我做了 N 年 PM，最大的挫败是——我能看清客户要什么，却要隔着一个工程团队才能交付，中间信息一路衰减。FDE 让我把发现问题和亲手解决问题合成一个人。我补上了工程和 AI 深度，就是为了不再只是提需求，而是端到端对结果负责。”
+
+---
+
+### 🎙️ Full Spoken English Answer (~55–60s, Vivid & Conversational)
+
+"Honestly, after eight-plus years as a Product Lead—most recently at TikTok Shop and then founding my own AI startup, Bomie—I realized my biggest frustration wasn't figuring out *what* to build. It was the **telephone game**!
+
+I could sit with a merchant or an ops team, see the exact bottleneck crystal clear, write a crisp spec... and then hand it across a wall to an engineering queue, watching half that context evaporate in translation.
+
+That's why I built Bomie hands-on—shipping the RAG pipelines, MCP integrations, and eval harnesses myself—and that's literally why **FDE** is the exact seat I want. It collapses problem discovery and production execution into **one accountable owner**. I'm not here to 'coordinate' from the sidelines anymore—I want to sit in the room with the customer, write the production fix, wire the evals, and own the outcome end-to-end."
+
+---
+
+### ⚡ Punchy 30-Second Version (Recruiter Screen / Fast Probe)
+
+"Look, after eight years leading product at TikTok and building my own AI startup Bomie, I got tired of the 'telephone game'—seeing the customer's exact problem clearly, then handing a PRD over the fence and watching intent dilute in transit. FDE puts discovery and hands-on shipping into **one person**. I leveled up my AI engineering and eval chops so I can stop writing tickets and start owning the production outcome end-to-end."
+
+---
+
+### 🎯 Follow-Up Defense: *"Why not just stay a PM or EM?"*
+
+"Great question—and honestly, traditional PMs today are drowning in alignment meetings while frontier AI moves in days, not quarters. With modern coding agents, one high-agency builder who truly understands the customer can ship in 48 hours what used to take two sprint cycles of handoffs. I don't want to manage a roadmap from three layers away—I want to be the person on the ground turning ambiguous enterprise chaos into a live, measured system."`,
+  contentHtml: `<div style="background:#FFFFFF;border:1px solid #E5E7EB;border-radius:14px;padding:20px 22px;">
+<h2 style="margin:0 0 10px;font-size:18px;font-weight:700;color:#111827;">核心心法：把“转型”讲成“能力合体（Capability Convergence）”</h2>
+<blockquote style="margin:10px 0 16px;padding:10px 14px;border-left:3.5px solid #6E32F5;background:#F8F6FF;border-radius:0 8px 8px 0;color:#1F2430;line-height:1.65;">
+<strong>中文黄金原话（核心逻辑）：</strong><br/>
+“我做了 N 年 PM，最大的挫败是——我能看清客户要什么，却要隔着一个工程团队才能交付，中间信息一路衰减。FDE 让我把发现问题和亲手解决问题合成一个人。我补上了工程和 AI 深度，就是为了不再只是提需求，而是端到端对结果负责。”
+</blockquote>
+<div style="margin:14px 0;padding:16px 20px;border-left:4px solid #6E32F5;background:#F8F6FF;border-radius:0 12px 12px 0;">
+<div style="font-size:16px;font-weight:700;color:#4C1D95;margin-bottom:8px;">🎙️ Full Spoken English Answer (~55–60s, Vivid &amp; Conversational)</div>
+<p style="margin:6px 0;line-height:1.75;color:#1F2430;">"Honestly, after eight-plus years as a Product Lead—most recently at TikTok Shop and then founding my own AI startup, Bomie—I realized my biggest frustration wasn't figuring out <em>what</em> to build. It was the <strong>telephone game</strong>!</p>
+<p style="margin:6px 0;line-height:1.75;color:#1F2430;">I could sit with a merchant or an ops team, see the exact bottleneck crystal clear, write a crisp spec... and then hand it across a wall to an engineering queue, watching half that context evaporate in translation.</p>
+<p style="margin:6px 0;line-height:1.75;color:#1F2430;">That's why I built Bomie hands-on—shipping the RAG pipelines, MCP integrations, and eval harnesses myself—and that's literally why <strong>FDE</strong> is the exact seat I want. It collapses problem discovery and production execution into <strong>one accountable owner</strong>. I'm not here to 'coordinate' from the sidelines anymore—I want to sit in the room with the customer, write the production fix, wire the evals, and own the outcome end-to-end."</p>
+</div>
+<div style="margin:14px 0;padding:14px 18px;border:1px solid #E5E7EB;background:#FAFAFA;border-radius:10px;">
+<div style="font-size:14.5px;font-weight:700;color:#111827;margin-bottom:6px;">⚡ Punchy 30-Second Version (Recruiter Screen / Fast Probe)</div>
+<p style="margin:6px 0;line-height:1.7;color:#1F2430;">"Look, after eight years leading product at TikTok and building my own AI startup Bomie, I got tired of the 'telephone game'—seeing the customer's exact problem clearly, then handing a PRD over the fence and watching intent dilute in transit. FDE puts discovery and hands-on shipping into <strong>one person</strong>. I leveled up my AI engineering and eval chops so I can stop writing tickets and start owning the production outcome end-to-end."</p>
+</div>
+<div style="margin:14px 0;padding:14px 18px;border:1px solid #E5E7EB;background:#F9FAFB;border-radius:10px;">
+<div style="font-size:14.5px;font-weight:700;color:#374151;margin-bottom:6px;">🎯 Follow-Up Defense: <em>"Why not just stay a PM or EM?"</em></div>
+<p style="margin:6px 0;line-height:1.7;color:#1F2430;">"Great question—and honestly, traditional PMs today are drowning in alignment meetings while frontier AI moves in days, not quarters. With modern coding agents, one high-agency builder who truly understands the customer can ship in 48 hours what used to take two sprint cycles of handoffs. I don't want to manage a roadmap from three layers away—I want to be the person on the ground turning ambiguous enterprise chaos into a live, measured system."</p>
+</div>
+</div>`,
+};
+
+function injectWhyFdeLesson(selfIntro: CourseSyllabus): CourseSyllabus {
+  const alreadyHasWhyFde = selfIntro.modules.some((m) =>
+    m.subSections.some((sub) =>
+      sub.lessons.some(
+        (l) => l.id === WHY_FDE_LESSON.id || l.title.trim().toLowerCase() === 'why fde?'
+      )
+    )
+  );
+  if (alreadyHasWhyFde) {
     return selfIntro;
   }
 
-  let nextModules = [...selfIntro.modules];
+  let injected = false;
+  const nextModules = selfIntro.modules.map((m) => {
+    if (
+      !injected &&
+      (m.id === 'self-intro-mod-2' || m.title.includes('Company Culture Fit'))
+    ) {
+      injected = true;
+      if (m.subSections.length > 0) {
+        const nextSubs = m.subSections.map((sub, idx) =>
+          idx === 0
+            ? { ...sub, lessons: [...sub.lessons, WHY_FDE_LESSON] }
+            : sub
+        );
+        return { ...m, subSections: nextSubs };
+      }
+    }
+    return m;
+  });
+
+  if (!injected) {
+    return selfIntro;
+  }
+
+  return {
+    ...selfIntro,
+    modules: nextModules,
+  };
+}
+
+export function mergePersonalFitIntoSelfIntro(selfIntro: CourseSyllabus): CourseSyllabus {
+  const withWhyFde = injectWhyFdeLesson(selfIntro);
+  const existingMs = withWhyFde.updatedAt ? Date.parse(withWhyFde.updatedAt) : NaN;
+  if (Number.isFinite(existingMs) && existingMs >= SELF_INTRO_MIGRATION_CUTOFF_MS) {
+    return withWhyFde;
+  }
+
+  let nextModules = [...withWhyFde.modules];
   nextModules = nextModules.filter((m) => m.id !== ELEVEN_SCENARIOS_MODULE.id);
 
   const existingIds = new Set(nextModules.map((m) => m.id));
@@ -970,7 +1069,7 @@ export function mergePersonalFitIntoSelfIntro(selfIntro: CourseSyllabus): Course
   }
 
   return {
-    ...selfIntro,
+    ...withWhyFde,
     modules: nextModules,
   };
 }
