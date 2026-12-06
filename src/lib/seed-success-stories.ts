@@ -1011,15 +1011,77 @@ That's why I built Bomie hands-on—shipping the RAG pipelines, MCP integrations
 </div>`,
 };
 
+export const WHY_FDPM_LESSON = {
+  id: 'self-intro-why-fdpm',
+  title: 'Why FDPM?',
+  kind: 'lesson' as const,
+  summary:
+    '把“PM 转型”讲成“一线交付与产品化的杠杆引擎”——既能带 FDE 现场拆解业务、定 Eval 验收线，又能把一次性客户方案沉淀回核心产品路线图。',
+  completed: false,
+  published: true,
+  content: `## 核心心法：从“总部画路线图的人”变成“一线交付 × 产品化杠杆引擎”
+
+> **中文黄金原话（核心逻辑）**：
+> “做了 8 年多产品，我发现传统 PM 离真实企业现场太远，而纯交付团队又容易陷进一次性定制的泥潭。**FDPM** 恰好站在两者交汇的刀刃上：一方面我能直接扎进客户现场，跟 FDE 一起用业务语言和 Eval 指标把模糊需求拆成可上线的方案；另一方面，我能把现场踩出来的共性痛点，真正沉淀（codify）回核心产品的标准能力。不是做一锤子买卖的顾问，而是把每一次前线交付变成产品复利。”
+
+---
+
+### 🎙️ Full Spoken English Answer (~55–60s, Vivid & Conversational)
+
+"Honestly, after eight-plus years leading product at TikTok Shop and then founding my own AI startup, Bomie, I realized traditional PMs are often way too insulated from the messy reality of enterprise adoption—sitting behind dashboards while quarters fly by!
+
+On the flip side, pure delivery teams often get trapped building one-off custom hacks that never scale back into the core product.
+
+**FDPM** sits right on that sharpest edge—and it's the exact intersection of everything I've built. Because I've shipped RAG pipelines and eval harnesses hands-on at Bomie, there's zero 'telephone game' when I partner with FDEs on-site: we scope the real workflow bottleneck, align execs on hard go/no-go evals, and get a live system into production fast. And then—the part I love most—I **codify** what worked in the field right back into repeatable core product primitives, turning every customer deployment into compounding leverage."
+
+---
+
+### ⚡ Punchy 30-Second Version (Recruiter Screen / Fast Probe)
+
+"Look, after eight years as a Product Lead at TikTok and founding my own AI startup Bomie, I don't want to write specs from three layers away from the customer—and I don't want to build one-off consulting hacks either. **FDPM** is the sweet spot: I embed directly with enterprise teams alongside FDEs, turn ambiguous business chaos into clear eval-backed deployments, and feed those field-proven patterns straight back into the core product roadmap."
+
+---
+
+### 🎯 Follow-Up Defense: *"How is FDPM different from a traditional PM or a Solutions Consultant?"*
+
+"Great question! A traditional PM optimizes for a broad roadmap two quarters out; a Solutions Consultant optimizes to close or unblock one specific deal. An **FDPM owns both sides of the flywheel**: in the field, I'm accountable for real production adoption and ROI—not just a slick demo—and back at HQ, I have the product authority and technical depth to decide *what stays custom* versus *what graduates into the core platform*."`,
+  contentHtml: `<div style="background:#FFFFFF;border:1px solid #E5E7EB;border-radius:14px;padding:20px 22px;">
+<h2 style="margin:0 0 10px;font-size:18px;font-weight:700;color:#111827;">核心心法：从“总部画路线图的人”变成“一线交付 × 产品化杠杆引擎”</h2>
+<blockquote style="margin:10px 0 16px;padding:10px 14px;border-left:3.5px solid #6E32F5;background:#F8F6FF;border-radius:0 8px 8px 0;color:#1F2430;line-height:1.65;">
+<strong>中文黄金原话（核心逻辑）：</strong><br/>
+“做了 8 年多产品，我发现传统 PM 离真实企业现场太远，而纯交付团队又容易陷进一次性定制的泥潭。<strong>FDPM</strong> 恰好站在两者交汇的刀刃上：一方面我能直接扎进客户现场，跟 FDE 一起用业务语言和 Eval 指标把模糊需求拆成可上线的方案；另一方面，我能把现场踩出来的共性痛点，真正沉淀（codify）回核心产品的标准能力。不是做一锤子买卖的顾问，而是把每一次前线交付变成产品复利。”
+</blockquote>
+<div style="margin:14px 0;padding:16px 20px;border-left:4px solid #6E32F5;background:#F8F6FF;border-radius:0 12px 12px 0;">
+<div style="font-size:16px;font-weight:700;color:#4C1D95;margin-bottom:8px;">🎙️ Full Spoken English Answer (~55–60s, Vivid &amp; Conversational)</div>
+<p style="margin:6px 0;line-height:1.75;color:#1F2430;">"Honestly, after eight-plus years leading product at TikTok Shop and then founding my own AI startup, Bomie, I realized traditional PMs are often way too insulated from the messy reality of enterprise adoption—sitting behind dashboards while quarters fly by!</p>
+<p style="margin:6px 0;line-height:1.75;color:#1F2430;">On the flip side, pure delivery teams often get trapped building one-off custom hacks that never scale back into the core product.</p>
+<p style="margin:6px 0;line-height:1.75;color:#1F2430;"><strong>FDPM</strong> sits right on that sharpest edge—and it's the exact intersection of everything I've built. Because I've shipped RAG pipelines and eval harnesses hands-on at Bomie, there's zero 'telephone game' when I partner with FDEs on-site: we scope the real workflow bottleneck, align execs on hard go/no-go evals, and get a live system into production fast. And then—the part I love most—I <strong>codify</strong> what worked in the field right back into repeatable core product primitives, turning every customer deployment into compounding leverage."</p>
+</div>
+<div style="margin:14px 0;padding:14px 18px;border:1px solid #E5E7EB;background:#FAFAFA;border-radius:10px;">
+<div style="font-size:14.5px;font-weight:700;color:#111827;margin-bottom:6px;">⚡ Punchy 30-Second Version (Recruiter Screen / Fast Probe)</div>
+<p style="margin:6px 0;line-height:1.7;color:#1F2430;">"Look, after eight years as a Product Lead at TikTok and founding my own AI startup Bomie, I don't want to write specs from three layers away from the customer—and I don't want to build one-off consulting hacks either. <strong>FDPM</strong> is the sweet spot: I embed directly with enterprise teams alongside FDEs, turn ambiguous business chaos into clear eval-backed deployments, and feed those field-proven patterns straight back into the core product roadmap."</p>
+</div>
+<div style="margin:14px 0;padding:14px 18px;border:1px solid #E5E7EB;background:#F9FAFB;border-radius:10px;">
+<div style="font-size:14.5px;font-weight:700;color:#374151;margin-bottom:6px;">🎯 Follow-Up Defense: <em>"How is FDPM different from a traditional PM or a Solutions Consultant?"</em></div>
+<p style="margin:6px 0;line-height:1.7;color:#1F2430;">"Great question! A traditional PM optimizes for a broad roadmap two quarters out; a Solutions Consultant optimizes to close or unblock one specific deal. An <strong>FDPM owns both sides of the flywheel</strong>: in the field, I'm accountable for real production adoption and ROI—not just a slick demo—and back at HQ, I have the product authority and technical depth to decide <em>what stays custom</em> versus <em>what graduates into the core platform</em>."</p>
+</div>
+</div>`,
+};
+
 function injectWhyFdeLesson(selfIntro: CourseSyllabus): CourseSyllabus {
-  const alreadyHasWhyFde = selfIntro.modules.some((m) =>
-    m.subSections.some((sub) =>
-      sub.lessons.some(
-        (l) => l.id === WHY_FDE_LESSON.id || l.title.trim().toLowerCase() === 'why fde?'
+  const lessonsToInject = [WHY_FDE_LESSON, WHY_FDPM_LESSON].filter(
+    (target) =>
+      !selfIntro.modules.some((m) =>
+        m.subSections.some((sub) =>
+          sub.lessons.some(
+            (l) =>
+              l.id === target.id ||
+              l.title.trim().toLowerCase() === target.title.toLowerCase()
+          )
+        )
       )
-    )
   );
-  if (alreadyHasWhyFde) {
+  if (lessonsToInject.length === 0) {
     return selfIntro;
   }
 
@@ -1033,7 +1095,7 @@ function injectWhyFdeLesson(selfIntro: CourseSyllabus): CourseSyllabus {
       if (m.subSections.length > 0) {
         const nextSubs = m.subSections.map((sub, idx) =>
           idx === 0
-            ? { ...sub, lessons: [...sub.lessons, WHY_FDE_LESSON] }
+            ? { ...sub, lessons: [...sub.lessons, ...lessonsToInject] }
             : sub
         );
         return { ...m, subSections: nextSubs };
