@@ -235,6 +235,7 @@ python3 day01/drill_01_python.py
 python3 day07/mock_sql_runner.py
 \`\`\`
 3. 按需安装 \`requests\`（第 6 天调外部 API 用）：\`pip3 install requests\`
+> ⚠️ **脚手架说明**：本训练复用本地沙盒 \`drill_*.py\` 与 \`fde_practice.db\`；即使沙盒文件丢失，也可以直接用本教程每天的代码片段手动重建脚本，完全不影响训练。
 
 ### 必背面试定位金句（开场先定调，不卑不亢）
 > *"I'm not a full-time backend engineer—I can't write a red-black tree from scratch, but I write defensive Python and SQL scripts for debugging, data reconciliation, and eval harnesses to validate agent behavior and collaborate tightly with engineering teams on customer deployments."*`
@@ -485,14 +486,14 @@ payload = {
         {"role": "system", "content": "You are a compliance checker. Return JSON: {\\"is_safe\\": bool, \\"reason\\": str}."},
         {"role": "user", "content": creator_script_text}
     ],
-    "temperature": 0.0  # Eval 与分类场景设为 0，确保结果可复现
+    "temperature": 0.0  # 最大程度降低随机性；NOTE: 仍不保证 100% 绝对确定性
 }
 \`\`\`
    - **必背 HTTP 错误码重试边界表**：
      - ✅ **可重试（瞬时故障）**：\`429 Too Many Requests\`（限流）、\`502 / 503 / 504\`（网关/上游抖动）、\`Timeout\`
      - ❌ **绝不重试（越试越错）**：\`400 Bad Request\`（参数格式错）、\`401 / 403\`（API Key 错/无权限）、\`404\`
 2. **SQL（40m）**：用 \`WITH valid_tickets AS (...)\` 先过滤脏行，再 \`JOIN customers\` 算各 \`tier\` 失败率（注意 \`100.0 * ... / NULLIF(COUNT(*), 0)\`）。
-3. **英文复盘（20m）**：*"For classification and evals, I set \`temperature: 0.0\` for determinism, and I only retry transient 429s and 5xx timeouts—never 400s or 401s."*
+3. **英文复盘（20m）**：*"Setting temperature to zero minimizes randomness, though it doesn't guarantee absolute determinism—so we still rely on regression evals, and only retry transient 429s and 5xx timeouts, never 400s or 401s."*
 
 - **🧩 Bomie 映射**：调用 LLM 预检 API 检测违规词；分层统计不同等级商户 Campaign 失败率。
 - **⚠️ 坑点**：对 \`400/401\` 无脑重试会浪费额度甚至触发封号；大表场景下多个 CTE 可能带来物化开销。
@@ -660,7 +661,7 @@ def parse_llm_json(raw_text: str, required_keys: set[str]) -> dict:
 2. **SQL（20m）**：写一条完整 \`CTE + ROW_NUMBER() + LEFT JOIN\` 业务统计查询。
 3. **英文复盘（20m）**：练习串讲这 5 步流水线的设计动机。
 
-- **🕒 降级预案**：实在卡住可复用自己写的 \`parse_positive_int\` 函数，但主流程必须自己手敲串通。`
+- **🕒 降级预案**：优先把可复用的 \`parse_positive_int\` / \`parse_llm_json\` 拆成独立模块并 \`import\` 进来（体现代码模块化思维），再亲手串通 5 步主流程。`
             ),
             makeSprintLesson(
               'pysql-d13',
@@ -675,11 +676,16 @@ def parse_llm_json(raw_text: str, required_keys: set[str]) -> dict:
    - SQL（20m）：闭卷写出 \`CTE + ROW_NUMBER 去重 + LEFT JOIN\` 统计各层级平均耗时。
 2. **GitHub 作品集打包（40m，突出 FDPM 业务视角而非纯 SDE）**：
    - **README 第一部分：Business & Product Motivation（放最前面）**：写清模拟 Bomie 异构商户 Agent 部署校验的业务动机——*如何在不产生回归的前提下验证 Prompt 变更、隔离脏输入、并在上线前审计客户数据质量*；
-   - **附一张 Mermaid 架构图**（面试投屏杀器）：
-\`\`\`
-[Dirty JSON] -> [Dead-Letter Quarantine] -> [LLM API + Backoff/Jitter + Fence Strip] -> [SQL Dedup (ROW_NUMBER)] -> [20-Case Eval Harness]
+   - **附一张 GitHub 原生可渲染的 Mermaid 架构图**（面试投屏杀器）：
+\`\`\`mermaid
+flowchart LR
+    A[Dirty JSON] --> B[Dead-Letter Quarantine]
+    B --> C[LLM API + Backoff/Jitter + Fence Strip]
+    C --> D[SQL Dedup ROW_NUMBER]
+    D --> E[20-Case Eval Harness]
 \`\`\`
    - **README 第二部分：Technical Implementation**：再简述各模块作用与选型权衡。
+   - **💡 诚实包装与口头区分**：明确写出 *"This is a defensive pipeline prototype built to validate Bomie-style agent workflows"*，强调它是**训练模拟作品集**而非 Bomie 线上生产代码，切勿夸大成千万级高并发系统。
    - 👉 **面试官追问模拟**：*"What product problem were you trying to solve when building this eval harness project?"*
 3. **英文复盘（20m）**：练习用 60 秒向面试官介绍这个 GitHub 小项目。
 
@@ -697,6 +703,9 @@ def parse_llm_json(raw_text: str, required_keys: set[str]) -> dict:
 1. **全真模拟面试（50m）**：回答两道核心串联题：
    - **Q1**：*"Walk me through how you would build an eval harness for merchant agent campaign submissions—and what happens when the API rate-limits or incoming data is dirty?"*
    - **Q2（Bomie 双闭环联动）**：*"Imagine you are deploying an agent workflow for heterogeneous enterprise customers (like Bomie's coffee-shop / beauty-salon merchants). How do you combine this eval-harness approach with your two-loop deployment-path-as-a-product delivery pipeline?"*
+   - **Q3（FDPM 危机沟通双线应答）**：*"Your Python script crashed in a client's environment. How do you communicate this to the non-technical client vs. the engineering team?"*
+     - **对非技术客户**：*"We hit a temporary sync issue, but our safety check stopped bad data from corrupting your records. We are fixing it now."*
+     - **对工程团队**：直接交出精确的 \`Traceback\` 日志、触发崩溃的原始 \`input payload\`、以及你定位到的具体行号假设。
 2. **2 分钟英文 Code Walkthrough 终极模板（含业务 Impact）**：
 > *"I'm not a full-time backend engineer, but I build defensive Python and SQL pipelines to validate agent deployments.*
 >
@@ -724,5 +733,5 @@ def parse_llm_json(raw_text: str, required_keys: set[str]) -> dict:
     },
   ],
   published: true,
-  updatedAt: '2026-12-06T21:00:00Z',
+  updatedAt: '2026-12-06T21:15:00Z',
 };
