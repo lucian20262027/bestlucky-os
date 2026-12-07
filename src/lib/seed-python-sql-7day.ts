@@ -238,7 +238,23 @@ python3 day07/mock_sql_runner.py
 > ⚠️ **脚手架说明**：本训练复用本地沙盒 \`drill_*.py\` 与 \`fde_practice.db\`；即使沙盒文件丢失，也可以直接用本教程每天的代码片段手动重建脚本，完全不影响训练。
 
 ### 必背面试定位金句（开场先定调，不卑不亢）
-> *"I'm not a full-time backend engineer—I can't write a red-black tree from scratch, but I write defensive Python and SQL scripts for debugging, data reconciliation, and eval harnesses to validate agent behavior and collaborate tightly with engineering teams on customer deployments."*`
+> *"I'm not a full-time backend engineer—I can't write a red-black tree from scratch, but I write defensive Python and SQL scripts for debugging, data reconciliation, and eval harnesses to validate agent behavior and collaborate tightly with engineering teams on customer deployments."*
+
+---
+
+## 📖 保姆级新手总前置（标准版 2h / 完整版 3.5h 双模式）
+
+| 执行模式 | 每日耗时 | 适用场景 | 执行策略 |
+|---|---|---|---|
+| **标准版** | **2 小时** | 工作日时间紧张 | 最小生存集：核心代码 + 核心 SQL + 英文复盘，跳过 🧪 刻意踩坑练习 |
+| **完整版** | **3–3.5 小时** | 周末整块时间 / **0 基础优先** | 完整分步实操 + 🧪 刻意踩坑练习（亲手制造并读懂报错）+ 验收 Checkpoint |
+
+### 新手必守 5 条保姆级铁律
+1. **优先手敲代码**：可以对照抄，但不要全盘 Ctrl+C/V。手敲才能记住缩进和冒号。
+2. **遇到报错只看最后一行**：前面整屏红色只是调用栈，**最后一行才是根因**（如 \`KeyError: 'status'\`）。
+3. **固定沙盒目录**：终端务必先 \`cd /Users/chenxingwang/.gemini/antigravity/scratch/fde-7day-sprint\`，否则会报 \`FileNotFoundError\`。
+4. **不做完 ✅ Checkpoint 不进入下一天**。
+5. **定位边界**：GitHub 作品集是 **Bomie-style 模拟原型**，面试口头必须说明它不是 Bomie 线上生产代码。`
             ),
             makeSprintLesson(
               'pysql-d0-cheatsheet',
@@ -333,7 +349,30 @@ ORDER BY created_at DESC;
 
 - **🧩 Bomie 映射**：读取创作者 Campaign 配置；筛选缺失商户 ID 的异常记录。
 - **⚠️ 坑点**：SQL 判断空值**必须写 \`IS NULL\`，绝不能写 \`= NULL\`**。
-- **🕒 降级预案**：时间不够时 SQLBolt 只做 Lesson 1–2，死保 Python 全部练习。`
+- **🕒 降级预案**：时间不够时 SQLBolt 只做 Lesson 1–2，死保 Python 全部练习。
+
+---
+
+## 📖 保姆级精细实操手册（Day 1）
+
+- **大白话理解**：列表 \`[]\` 就像一排抽屉，字典 \`{}\` 就像贴了标签的档案袋；FDE 每天的工作就是从一堆档案袋里安全地抽出数据。
+- **⏱ 双模式时长**：标准版 2h（Python 70m / SQL 40m / 英文 10m）｜完整版 3h20m（Python 120m / SQL 70m / 英文 10m / 复盘 20m）
+
+### 🧪【完整版专属｜刻意踩坑练习】
+1. 在 \`day01/drill_01_python.py\` 末尾故意加上一行坏代码：\`print(tickets[0]["missing_field"])\`
+2. 运行 \`python3 day01/drill_01_python.py\`，观察终端最后一行报错：\`KeyError: 'missing_field'\`。
+3. **理解根因后务必删除这一行坏代码并保存**。
+
+### ⚠️ 今日高频报错排查清单
+1. \`FileNotFoundError\`：终端未进入 \`fde-7day-sprint\` 根目录。
+2. \`IndentationError / SyntaxError\`：\`for\` 或 \`if\` 下一行必须缩进 4 个空格，且行尾别漏冒号 \`:\`。
+3. SQL 返回空结果：把 \`IS NULL\` 误写成了 \`= NULL\`。
+
+### ✅ 今日验收 Checkpoint
+- [ ] \`day01/drill_01_python.py\` 运行成功，输出与预期一致
+- [ ] 【完整版】亲手制造 \`KeyError\` 并读懂最后一行报错
+- [ ] 能口述 \`.get()\` 与 \`[]\` 在处理商户脏 JSON 时的业务风险差异
+- [ ] SQL \`IS NULL\` 查询跑通 + 英文复盘大声朗读 3 遍`
             ),
             makeSprintLesson(
               'pysql-d2',
@@ -358,7 +397,33 @@ ORDER BY latency_ms DESC;
 
 - **🧩 Bomie 映射**：识别创作者提交脚本中的空文本、缺失 \`merchant_id\` 的脏记录。
 - **⚠️ 坑点**：\`0\` 在 \`if latency:\` 会被误判成缺失，业务数值一定要用 \`is None\`。
-- **🕒 降级预案**：SQLBolt 可减半，保留本地 \`tickets\` 多条件查询。`
+- **🕒 降级预案**：SQLBolt 可减半，保留本地 \`tickets\` 多条件查询。
+
+---
+
+## 📖 保姆级精细实操手册（Day 2）
+
+- **⏱ 双模式时长**：标准版 2h｜完整版 3h20m
+
+### 🧪【完整版专属｜刻意踩坑练习】
+在 \`day01/drill_01_python.py\` 末尾临时运行下面 5 行，亲眼看清 \`0\` 的陷阱：
+\`\`\`python
+latency = 0
+if not latency:
+    print("错误写法：把合法 0ms 当成了缺失！")
+if latency is None:
+    print("正确写法：只有真正的 None 才算缺失")
+\`\`\`
+观察输出后删除测试片段。
+
+### ⚠️ 今日高频报错排查清单
+1. **数值误判**：业务数值字段（耗时、金额、数量）误用 \`if not val\`，导致合法 \`0\` 被当成脏数据丢弃。
+2. **SQL 引号不配对**：\`IN ('failed', 'open')\` 必须用英文单引号。
+
+### ✅ 今日验收 Checkpoint
+- [ ] 分清 \`val is None\`（数值判空）与 \`not str(text).strip()\`（文本判空）
+- [ ] SQL \`IN\` + \`AND\` 查询在 \`mock_sql_runner.py\` 跑通
+- [ ] 英文复盘句子流利口述`
             ),
             makeSprintLesson(
               'pysql-d3',
@@ -389,7 +454,35 @@ GROUP BY status;
 
 - **🧩 Bomie 映射**：清洗创作者上传的脏数值；统计不同商户类目 Campaign 平均耗时。
 - **⚠️ 坑点**：禁止写裸 \`except:\` 吞掉所有报错（包括拼写错误 \`NameError\`）。
-- **🕒 降级预案**：减少 SQLBolt 习题，保证跑通本地 \`GROUP BY\`。`
+- **🕒 降级预案**：减少 SQLBolt 习题，保证跑通本地 \`GROUP BY\`。
+
+---
+
+## 📖 保姆级精细实操手册（Day 3）
+
+- **大白话理解**：\`try / except\` 就像汽车的安全气囊——先试着开（\`try\`），真撞车了（报错）气囊弹出（\`except\`），单条数据坏了但整车不翻（批量脚本不崩）。
+- **⏱ 双模式时长**：标准版 2h｜完整版 3h20m
+
+### 🧪【完整版专属｜刻意踩坑练习（裸 except 的危害）】
+临时写一个反面函数并故意拼错变量名 \`abc\`：
+\`\`\`python
+def bad_parse(val):
+    try:
+        return int(val)
+    except:  # 危险！会吞掉 NameError
+        return None
+print(bad_parse(abc))
+\`\`\`
+运行后你会发现本该报 \`NameError: name 'abc' is not defined\`，却被裸 \`except:\` 静默吞掉了！**确认理解后删除此坏代码**。
+
+### ⚠️ 今日高频报错排查清单
+1. 用裸 \`except: pass\` 隐藏了变量拼写错误或真实 Bug。
+2. 忘记处理负数或 \`None\` 传入 \`int()\` 时抛出的 \`TypeError\`。
+
+### ✅ 今日验收 Checkpoint
+- [ ] \`parse_positive_int\` 运行通过（\`"100"->100\`, \`"abc"->None\`, \`"-50"->None\`）
+- [ ] 能口述裸 \`except\` 在生产环境排查时的危害
+- [ ] \`GROUP BY\` 统计 SQL 跑通 + 英文复盘口述`
             ),
             makeSprintLesson(
               'pysql-d4',
@@ -428,7 +521,25 @@ HAVING COUNT(*) >= 2;
 - **🧩 Bomie 映射**：把不合格 Campaign 归入死信列表；对执行耗时做 fast/normal/slow 分桶。
 - **⚠️ 坑点**：JSONL 文件每行是一个独立 JSON，不能直接整体 \`json.loads(text)\`。
 - **🕒 降级预案**：跳过部分 SQLBolt，保住本地 \`CASE WHEN\` 与 \`bad_rows\` 清洗。
-- **📆 周末小复盘**：重跑 Day 1–Day 4 全部脚本，主动制造 2 个 Bug 练习看 Traceback。`
+- **📆 周末小复盘**：重跑 Day 1–Day 4 全部脚本，主动制造 2 个 Bug 练习看 Traceback。
+
+---
+
+## 📖 保姆级精细实操手册（Day 4）
+
+- **⏱ 双模式时长**：标准版 2h｜完整版 3h20m
+
+### 🧪【完整版专属｜刻意踩坑练习（JSONDecodeError 定位）】
+复制一份 \`data/eval_set.jsonl\` 为 \`data/eval_broken.jsonl\`，手动删掉第 3 行的一个双引号，用 \`for idx, line in enumerate(lines, 1):\` 逐行 \`json.loads()\`，练习通过行号精准定位坏 JSON！测完删掉副本。
+
+### ⚠️ 今日高频报错排查清单
+1. 把 \`.jsonl\` 文件直接整体丢进 \`json.loads()\`，导致 \`Extra data\` 报错（必须 \`.splitlines()\` 逐行解析）。
+2. SQL 算失败率忘记写 \`NULLIF(COUNT(*), 0)\`，遇到空数据集触发除零崩溃。
+
+### ✅ 今日验收 Checkpoint
+- [ ] \`day02/drill_02_dirty_json.py\` 成功输出 7 条干净记录与 3 条死信隔离记录
+- [ ] \`CASE WHEN\` + \`HAVING\` + \`NULLIF\` SQL 跑通
+- [ ] 【周末小复盘】重跑 Day 1–4 全部脚本，主动造 2 个错看 Traceback`
             ),
             makeSprintLesson(
               'pysql-d5',
@@ -466,7 +577,22 @@ WHERE c.customer_id IS NULL;
 
 - **🧩 Bomie 映射**：对账“已签约商户” vs “实际提交 Campaign 商户”，揪出静默客户与孤儿数据。
 - **⚠️ 坑点**：\`LEFT JOIN\` 判断右表无匹配只能写 \`WHERE right.id IS NULL\`，不能放 \`ON\` 条件里。
-- **🕒 降级预案**：**今日内容全为核心必考，尽量不删减！**`
+- **🕒 降级预案**：**今日内容全为核心必考，尽量不删减！**
+
+---
+
+## 📖 保姆级精细实操手册（Day 5）
+
+- **⏱ 双模式时长**：标准版 2h｜完整版 3h20m（今日为 FDPM 核心必考，标准版也不建议删减）
+
+### ⚠️ 今日高频报错排查清单
+1. **\`LEFT JOIN\` 条件放错位置**：把 \`t.ticket_id IS NULL\` 写进了 \`ON ... AND\` 里而不是 \`WHERE\` 里，导致右表没匹配上的行没被过滤出来。
+2. **混淆 \`set\` 差集方向**：\`signed - active\` 是静默客户，\`active - signed\` 才是孤儿账号。
+
+### ✅ 今日验收 Checkpoint
+- [ ] \`day03/drill_03_sets_counter.py\` 输出 \`'C-06'\`、\`'C-99'\` 与 Top 2 报错
+- [ ] 两条 \`LEFT JOIN ... WHERE IS NULL\` SQL 在 \`fde_practice.db\` 跑通
+- [ ] 能流利回答：大数据集为什么下推给 SQL 而不是拉进 Python`
             ),
             makeSprintLesson(
               'pysql-d6',
@@ -497,7 +623,22 @@ payload = {
 
 - **🧩 Bomie 映射**：调用 LLM 预检 API 检测违规词；分层统计不同等级商户 Campaign 失败率。
 - **⚠️ 坑点**：对 \`400/401\` 无脑重试会浪费额度甚至触发封号；大表场景下多个 CTE 可能带来物化开销。
-- **🕒 降级预案**：\`FastAPI\` 示例只看懂路由概念，**不做编码练习**。`
+- **🕒 降级预案**：\`FastAPI\` 示例只看懂路由概念，**不做编码练习**。
+
+---
+
+## 📖 保姆级精细实操手册（Day 6）
+
+- **⏱ 双模式时长**：标准版 2h｜完整版 3h20m
+
+### ⚠️ 今日高频报错排查清单
+1. **对 \`400 / 401\` 错误无脑重试**：入参错或 API Key 错，重试 100 次还是错，只会白烧额度甚至触发封号。
+2. **迷信 \`temperature=0.0\`**：记住模型版本升级或底层浮点调度仍可能带来极小概率波动，必须靠 Day 10 的回归 Eval 兜底。
+
+### ✅ 今日验收 Checkpoint
+- [ ] 看懂 LLM Payload 结构并能默写 \`temperature=0.0\` 的局限性
+- [ ] 默写可重试（\`429/502/503/Timeout\`）与禁止重试（\`400/401/403/404\`）状态码
+- [ ] \`CTE + NULLIF\` 失败率 SQL 跑通 + 英文复盘口述`
             ),
             makeSprintLesson(
               'pysql-d7',
@@ -533,7 +674,22 @@ SELECT ticket_id, customer_id, status, created_at FROM ranked WHERE rn = 1;
 - **🧩 Bomie 映射**：预检服务限流自动退避；达人多次提交视频版本时只取最新版。
 - **⚠️ 坑点**：去重必须用窗口函数 \`ROW_NUMBER\`，不能用 \`GROUP BY\`（拿不到完整最新行字段）。
 - **🕒 降级预案**：今日 \`ROW_NUMBER\` 必须掌握，其他窗口函数留到 Day 8。
-- **📆 半程周末复盘**：重跑 Day 1–Day 7 所有 \`drill_*.py\`，整理自己的 Bug 错题本。`
+- **📆 半程周末复盘**：重跑 Day 1–Day 7 所有 \`drill_*.py\`，整理自己的 Bug 错题本。
+
+---
+
+## 📖 保姆级精细实操手册（Day 7）
+
+- **⏱ 双模式时长**：标准版 2h｜完整版 3h20m
+
+### ⚠️ 今日高频报错排查清单
+1. **事件流去重误用 \`GROUP BY\`**：\`GROUP BY\` 拿不到整行最新的 \`status\` 和其他上下文字段，去重必须用 \`ROW_NUMBER() OVER (PARTITION BY ... ORDER BY ... DESC)\`。
+2. **忘记 Jitter 风险**：知道单纯 \`delay *= 2\` 在高并发下会引发 **Thundering Herd（惊群效应）**。
+
+### ✅ 今日验收 Checkpoint
+- [ ] \`day05/drill_05_retry_timeout.py\` 跑通退避并输出 \`FALLBACK: queued_for_human\`
+- [ ] \`ROW_NUMBER()\` 去重 SQL 在 \`fde_practice.db\` 跑通（\`T-1001\` 只保留 \`resolved\`）
+- [ ] 【半程周末复盘】重跑 Day 1–7 全部脚本，整理好自己的 Bug 错题本`
             ),
           ],
         },
@@ -570,7 +726,22 @@ logging.warning("Dead-letter row %s: missing customer_id", row.get("ticket_id"))
 3. **英文复盘（20m）**：口述为什么生产脚本用 \`logging\` 而不是 \`print\`，以及 *"When a query drags, my first instinct is to check for a Full Table Scan and add a composite index on high-frequency filter columns."*
 
 - **🧩 Bomie 映射**：对比商户相邻两次 Campaign 耗时/预算变化；把清洗日志接入告警看板。
-- **🕒 降级预案**：\`LAG\` 可选学，\`logging\` 概念看懂并跑通示例即可。`
+- **🕒 降级预案**：\`LAG\` 可选学，\`logging\` 概念看懂并跑通示例即可。
+
+---
+
+## 📖 保姆级精细实操手册（Day 8）
+
+- **⏱ 双模式时长**：标准版 2h｜完整版 3h20m
+
+### ⚠️ 今日高频报错排查清单
+1. 生产/排查脚本满屏 \`print()\`，没有时间戳和级别过滤，出事无法回溯。
+2. 混淆 \`RANK\`（并列跳号 \`1,1,3\`）与 \`DENSE_RANK\`（并列不跳号 \`1,1,2\`）。
+
+### ✅ 今日验收 Checkpoint
+- [ ] 运行带 \`INFO / WARNING / ERROR\` 的 \`logging\` 脚本
+- [ ] 在 \`orders\` 表跑通 \`LAG()\` 环比变化 SQL
+- [ ] 能用英文说出慢查询第一反应：\`EXPLAIN QUERY PLAN\` + 复合索引`
             ),
             makeSprintLesson(
               'pysql-d9',
@@ -602,7 +773,22 @@ def parse_llm_json(raw_text: str, required_keys: set[str]) -> dict:
 
 - **🧩 Bomie 映射**：LLM 预检返回合规 JSON；Webhook 多次推送 Campaign 状态变更时防止重复创建记录。
 - **⚠️ 坑点**：大模型经常自作聪明在 JSON 外包一层 \`\`\`json ... \`\`\`，直接 \`json.loads\` 必挂。
-- **🕒 降级预案**：Schema 只用手写 \`required_keys\` 校验，不学复杂第三方校验库。`
+- **🕒 降级预案**：Schema 只用手写 \`required_keys\` 校验，不学复杂第三方校验库。
+
+---
+
+## 📖 保姆级精细实操手册（Day 9）
+
+- **⏱ 双模式时长**：标准版 2h｜完整版 3h20m
+
+### ⚠️ 今日高频报错排查清单
+1. 直接对带 \`\`\`\` \`\`\`json \`\`\`\` 包裹的模型输出调 \`json.loads()\`，触发 \`JSONDecodeError\`。
+2. Webhook 重试未携带 \`idempotency_key\`，导致同一工单被重复创建或重复扣费。
+
+### ✅ 今日验收 Checkpoint
+- [ ] \`parse_llm_json\` 成功剥离 Markdown 围栏并校验必填字段
+- [ ] 口述 \`idempotency_key = f"{ticket_id}:{prompt_version}"\` 的业务防重价值
+- [ ] 综合 \`CTE + ROW_NUMBER()\` SQL 跑通`
             ),
             makeSprintLesson(
               'pysql-d10',
@@ -626,7 +812,21 @@ def parse_llm_json(raw_text: str, required_keys: set[str]) -> dict:
 
 - **🧩 Bomie 映射**：Campaign 预检回归测试套件，直接联动你的 Bomie 双闭环 FDPM 故事！
 - **⚠️ 坑点**：离线 Eval 集只能防回归，不能 100% 代表线上真实分布漂移。
-- **🕒 降级预案**：测试用例可先跑 10 条，但 Harness 主循环、Pass Rate 统计与 Badcase 输出必须完整。`
+- **🕒 降级预案**：测试用例可先跑 10 条，但 Harness 主循环、Pass Rate 统计与 Badcase 输出必须完整。
+
+---
+
+## 📖 保姆级精细实操手册（Day 10）
+
+- **⏱ 双模式时长**：标准版 2h｜完整版 3h20m
+
+### ⚠️ 今日高频报错排查清单
+1. **致命认知误区**：把离线 Eval \`100%\` 通过率等同于线上生产质量（正确认知：离线 Eval = 回归防护栏；线上 SME 抽样 QA = 发现新分布漂移并每周回流进 Eval 集）。
+
+### ✅ 今日验收 Checkpoint
+- [ ] \`day06/drill_06_eval_harness.py\` 成功读取 \`eval_set.jsonl\`，计算 Pass Rate 并导出 \`badcases_v1.json\`
+- [ ] 迭代 \`predict_v2\` 拉高通过率，拿稳 \`A -> B\` 对比数字
+- [ ] 能用英文解释 Offline Eval vs Online Human QA 的互补关系`
             ),
             makeSprintLesson(
               'pysql-d11',
@@ -642,7 +842,18 @@ def parse_llm_json(raw_text: str, required_keys: set[str]) -> dict:
 2. **代码与 SQL 巩固（50m）**：重跑 Day 8–10 脚本，把任何模糊的行用注释用中文写透。
 3. **英文复盘（20m）**：用英文写下 5 句上述异步扩容思路。
 
-- **🕒 降级预案**：今天就是缓冲日，如果前几天有欠账，优先用来补齐 Day 9–10。`
+- **🕒 降级预案**：今天就是缓冲日，如果前几天有欠账，优先用来补齐 Day 9–10。
+
+---
+
+## 📖 保姆级精细实操手册（Day 11）
+
+- **⏱ 双模式时长**：标准版 2h｜完整版 3h20m
+
+### ✅ 今日验收 Checkpoint
+- [ ] 完整口述 1,000 个 Campaign 并发涌入时的异步架构（\`202 Accepted\` → Queue → Worker + 退避 + 幂等键 → 夜间 Eval）
+- [ ] 重跑 Day 8–10 全部脚本，为模糊行补全中文注释
+- [ ] 用英文写下 5 句异步扩容思路（有前几天欠账的优先今日补齐）`
             ),
             makeSprintLesson(
               'pysql-d12',
@@ -661,7 +872,20 @@ def parse_llm_json(raw_text: str, required_keys: set[str]) -> dict:
 2. **SQL（20m）**：写一条完整 \`CTE + ROW_NUMBER() + LEFT JOIN\` 业务统计查询。
 3. **英文复盘（20m）**：练习串讲这 5 步流水线的设计动机。
 
-- **🕒 降级预案**：优先把可复用的 \`parse_positive_int\` / \`parse_llm_json\` 拆成独立模块并 \`import\` 进来（体现代码模块化思维），再亲手串通 5 步主流程。`
+- **🕒 降级预案**：优先把可复用的 \`parse_positive_int\` / \`parse_llm_json\` 拆成独立模块并 \`import\` 进来（体现代码模块化思维），再亲手串通 5 步主流程。
+
+---
+
+## 📖 保姆级精细实操手册（Day 12）
+
+- **⏱ 双模式时长**：标准版 2h｜完整版 3h20m
+
+### ⚠️ 今日高频报错排查清单
+1. 把所有代码全塞进一个大文件不拆分：记住把 \`parse_positive_int\` / \`parse_llm_json\` 放进工具模块并 \`import\` 复用，体现工程模块化。
+
+### ✅ 今日验收 Checkpoint
+- [ ] \`day07/e2e_pipeline.py\` 端到端跑通全部 5 个阶段（读脏数据 → 清洗死信 → Set 对账 → 剥壳分类 → Eval 报告）
+- [ ] 手写 \`CTE + ROW_NUMBER() + LEFT JOIN\` 综合 SQL 跑通`
             ),
             makeSprintLesson(
               'pysql-d13',
@@ -690,7 +914,23 @@ flowchart LR
 3. **英文复盘（20m）**：练习用 60 秒向面试官介绍这个 GitHub 小项目。
 
 - **⚠️ 坑点**：GitHub 仓库里只能放沙盒脱敏数据，绝不上传真实客户数据或 API Key！
-- **🕒 降级预案**：至少完成闭卷 Mock 并保存本地规范版 \`README.md\`。`
+- **🕒 降级预案**：至少完成闭卷 Mock 并保存本地规范版 \`README.md\`。
+
+---
+
+## 📖 保姆级精细实操手册（Day 13）
+
+- **⏱ 双模式时长**：标准版 2h｜完整版 3h20m
+
+### ⚠️ 今日高频报错排查清单
+1. GitHub README 一上来堆砌技术栈像初级 SDE（必须 **Business & Product Motivation** 放最前面）。
+2. 忘记声明它是 **Bomie-style 模拟原型**，导致面试官误以为是线上生产代码。
+3. 误把真实 API Key 或客户数据传到 GitHub。
+
+### ✅ 今日验收 Checkpoint
+- [ ] 闭卷完成 \`day07/final_mock.py\` 与综合 SQL 查询，报错时能靠 Traceback 独立修通
+- [ ] README 包含：Business Motivation + Mermaid \`flowchart LR\` + Technical Trade-offs
+- [ ] 完成 60 秒英文项目介绍口述`
             ),
             makeSprintLesson(
               'pysql-d14',
@@ -725,7 +965,19 @@ flowchart LR
    8. How do you diagnose a slow SQL query and handle unexpected \`NULL\`s after a \`LEFT JOIN\`?
 4. **14 天后延伸路线定调（30m）**：
    - **主攻 FDPM（已达标！）**：每周刷 2 道 DataLemur Medium SQL + 复习 GitHub 小项目与小抄即可保持最佳手感；
-   - **进阶冲刺 FDE**：下一步在 90 天计划中补充真实 Webhook 签名验签、异步任务队列（Celery/BullMQ）与 MCP Server 实战。`
+   - **进阶冲刺 FDE**：下一步在 90 天计划中补充真实 Webhook 签名验签、异步任务队列（Celery/BullMQ）与 MCP Server 实战。
+
+---
+
+## 📖 保姆级精细实操手册（Day 14）
+
+- **⏱ 双模式时长**：标准版 2h｜完整版 3h20m
+
+### ✅ 结营总验收 Checkpoint
+- [ ] 3 道全真模拟面试题（Eval Harness / Bomie 双闭环联动 / 生产崩溃双线沟通）全部英文流畅口述
+- [ ] 完整 2 分钟英文 Code Walkthrough 脱稿说出（含 \`TTV -30%\` 业务影响）
+- [ ] 附录 8 道英文追问自测题全部口述过关
+- [ ] 明确后续路线：主攻 FDPM 已达标，保持每周 2 题 DataLemur；冲刺 FDE 再补 Webhook 验签 / 异步队列 / MCP Server`
             ),
           ],
         },
@@ -733,5 +985,5 @@ flowchart LR
     },
   ],
   published: true,
-  updatedAt: '2026-12-06T21:15:00Z',
+  updatedAt: '2026-12-06T21:40:00Z',
 };
