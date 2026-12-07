@@ -13,6 +13,7 @@ import {
 import { MASTER_CONTROL_COURSE } from './seed-master-control';
 import { FDE_30_COURSE } from './seed-fde-30';
 import { RAG_AGENT_20_COURSE } from './seed-rag-agent-20';
+import { PYTHON_SQL_7DAY_COURSE } from './seed-python-sql-7day';
 import {
   DEFAULT_HERO_STYLE,
   DEFAULT_MODULE_STYLE,
@@ -630,4 +631,5 @@ export const SEED_COURSES: Record<CourseTrackId, CourseSyllabus> = {
   'master-control': MASTER_CONTROL_COURSE,
   'fde-30-guide': FDE_30_COURSE,
   'rag-agent-20': RAG_AGENT_20_COURSE,
+  'python-sql-7day': PYTHON_SQL_7DAY_COURSE,
 };
