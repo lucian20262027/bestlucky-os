@@ -177,180 +177,100 @@ function makeSprintLesson(id: string, title: string, summary: string, md: string
 
 export const PYTHON_SQL_7DAY_COURSE: CourseSyllabus = {
   role: 'python-sql-7day',
-  editionBadge: '7-DAY SPRINT',
-  heroTitle: '7天 Python & SQL 零基础 FDE 速成营',
+  editionBadge: '14-DAY SPRINT',
+  heroTitle: '14天 Python & SQL 零基础 FDPM / FDE 实战营',
   heroTitleStyle: DEFAULT_HERO_STYLE,
   heroSubtitle:
-    '专为 0 基础 PM 转 FDE / FDPM 定制的手把手实战教材：每一课都带完整可运行代码、逐行白话拆解、SQL 示例与结果对照表、面试高频英文术语卡与标准答案。配套本地可运行沙盒 fde-7day-sprint。',
+    '每天仅需 2 小时（Python 60m + SQL 40m + 英文复盘 20m），在职可持续！复用本地 fde-7day-sprint 沙盒，融合 Bomie 业务映射、Debug 缓冲日、logging/HTTP 状态码/幂等性/JSON Schema/Eval Harness 与 GitHub 作品集产出。',
   highlights: [
-    '每天 3.5h 拆到分钟：Block 1 Python (105m) + Block 2 SQL (60m) + Block 3 英文复盘 (30m)',
-    '手把手代码级教学：每课均附可复制代码块、逐行白话解释、常见报错避坑与完整参考解',
-    '融合飞书《Python 代码示例大全》&《Python 术语对照表》FDE 最高频 20% 精华',
-    '配套本地工作区 fde-7day-sprint（含 tickets_dirty.json、eval_set.jsonl 与 SQLite 真库）',
+    '每天 2 小时黄金节奏：60m Python + 40m SQL + 20m 英文复盘，每课配“时间不够降级预案”',
+    '精准定位：优先打穿 FDPM 编码/排查/Eval 面试；FDE 工程化作为高阶延伸',
+    '每天深度绑定 Bomie 真实场景（商户 JSON 清洗、Ghost 客户对账、预检 API 重试、Eval 回归）',
+    '补全生产盲区：Traceback 调试、logging、429 vs 400/401 重试边界、幂等性、JSON Schema 与 GitHub 作品集',
   ],
   modules: [
     {
       id: 'pysql-mod-0',
-      title: '模块一：Day 0 环境准备 + FDE 必背语法与英文术语精华',
-      description: '15 分钟配好零阻力环境，并把《Python 代码示例大全》与《术语对照表》中 FDE 真正会考的 20% 浓缩成随身卡片。',
+      title: '模块一：Day 0 前置准备 + FDE 高频代码与术语速查',
+      description: '开营前 1 小时配好零阻力环境，掌握定位话术与高频 20% 核心代码/术语。',
       titleStyle: DEFAULT_MODULE_STYLE,
       subSections: [
         {
           id: 'pysql-sub-0',
-          title: '环境准备与 FDE 高频速查资产',
+          title: '前置启动与随身速查卡',
           titleStyle: DEFAULT_SUBSECTION_STYLE,
           lessons: [
             makeSprintLesson(
               'pysql-d0-setup',
-              '00 · 为什么只学 20% 语法 + 15 分钟零阻力本地沙盒启动',
-              '明确边界（不刷二叉树/Django），直接用 Cursor + Python3 + SQLite 真库开干。',
-              `## 核心战略：用 20% 核心语法覆盖 80% FDE / FDPM 面试与现场交付
+              '00 · 14天战略定位、前置准备与核心面试定调话术',
+              '明确 FDPM 优先定位、每天 2 小时节奏、复用 fde-7day-sprint 本地沙盒，记住必背定位金句。',
+              `## 为什么从 7 天升级为 14 天（每天 2 小时）？
 
-> **先吃一颗定心丸**：FDE / FDPM 的 Coding 与数据排查轮，**不考红黑树、不考动态规划、也不考 Django 建站**。面试官真正在桌面上丢给你的，往往是一份脏 JSON / CSV 日志、一个不稳定的 API、以及几张字段混乱的业务表。
+> **核心定位**：本训练营面向 **0 基础 PM 背景**，**优先确保 FDPM（Forward Deployed PM）面试编码与数据排查稳过**，同时为冲刺 **FDE** 打下扎实工程底座。我们不培养后端开发，也不刷红黑树/动态规划；我们的目标是：**写防御性脚本、做数据对账排查、搭 Eval Harness、读懂 Traceback 与工程权衡，并用英文流畅做 2 分钟 Code Walkthrough。**
 
-### 一、15 分钟极简启动清单（今天就能跑通）
-1. **打开本地实战沙盒**：在 Cursor / VS Code 中打开目录：
-   \`/Users/chenxingwang/.gemini/antigravity/scratch/fde-7day-sprint\`
-2. **确认 Python 环境**：在终端输入下面两行，看到版本号和路径即成功：
+### 每日固定节奏（120 分钟，在职也能坚持）
+- **60 min Python 实战**：只写防御性脚本与 Eval 逻辑，复用现有 \`fde-7day-sprint\` 脚手架；
+- **40 min SQL 实战**：SQLBolt 基础巩固 + 本地 \`data/fde_practice.db\` 真库查询；
+- **20 min 英文复盘**：每天背熟 1 句核心英文表达 + 记录当日踩坑点。
+
+### 开营前 1 小时前置准备
+1. 打开本地沙盒目录：\`/Users/chenxingwang/.gemini/antigravity/scratch/fde-7day-sprint\`
+2. 终端验证 Python 与内置 SQLite 真库可运行：
 \`\`\`bash
 cd /Users/chenxingwang/.gemini/antigravity/scratch/fde-7day-sprint
 python3 --version
 python3 day01/drill_01_python.py
-\`\`\`
-3. **确认 SQLite 业务真库**：我们已经帮你预建好了 \`data/fde_practice.db\`（含 \`customers\`、\`tickets\`、\`orders\` 三张表，里面故意埋了重复工单、NULL 客户和负数耗时），运行下面命令即可验证：
-\`\`\`bash
 python3 day07/mock_sql_runner.py
 \`\`\`
-4. **配套外部练习平台（零安装）**：
-   - **Day 1–3**：浏览器打开 **SQLBolt**（互动闯关巩固肌肉记忆）
-   - **Day 6**：注册免费 **DataLemur**（专刷 TikTok / Amazon / Stripe 标签的 Easy/Medium 商业 SQL）
+3. 按需安装 \`requests\`（第 6 天调外部 API 用）：\`pip3 install requests\`
 
----
-
-### 二、0 基础防卡壳 3 条铁律
-1. **5 分钟卡壳原则**：报错超过 5 分钟看不懂，把报错最后一行复制给 AI，要求“只解释原因并给思路提示，不直接贴完整答案”。
-2. **必须亲手敲一遍**：看懂别人代码 ≠ 会写。哪怕只有 15 行，也要自己新建文件敲一遍、故意改错一次看看报错长什么样。
-3. **用 PM 思维降维打击**：写 SQL 前先用中文写清**“分子是什么、分母是什么、按什么粒度去重”**；写 Python Eval 前先定好 **Pass/Fail 口径**——这正是你的主场优势。`
+### 必背面试定位金句（开场先定调，不卑不亢）
+> *"I'm not a full-time backend engineer—I can't write a red-black tree from scratch, but I write defensive Python and SQL scripts for debugging, data reconciliation, and eval harnesses to validate agent behavior and collaborate tightly with engineering teams on customer deployments."*`
             ),
             makeSprintLesson(
               'pysql-d0-cheatsheet',
-              '01 · FDE 高频 Python 代码速查手册（精选自代码示例大全）',
-              '从 20 章《Python 代码示例大全》中提炼出 FDE 每天必用的 8 段核心代码模板（含 sqlite3 防注入与 FastAPI）。',
-              `## FDE 高频 Python 8 大代码模板（直接收藏复用）
+              '01 · FDE 高频 Python 8 大代码模板（随身速查）',
+              '精选自《Python 代码示例大全》20 章中最核心的 8 段防御性代码。',
+              `## FDE / FDPM 随身 8 大代码模板
 
-> 《Python 常用代码示例大全》有 20 章（含 NumPy / Matplotlib / scikit-learn 等），速成期**不需要全看**。下面这 8 段代码，覆盖了 FDE 一线交付与面试 90% 的高频动作：
-
-### 1. 基础数据类型与真假判断（第 1 章）
-| 类型 | 示例 | 可变性 | FDE 常见用途 |
-|---|---|---|---|
-| \`int / float\` | \`42, 0.95\` | 不可变 | 计数、耗时毫秒、Eval 通过率 |
-| \`str\` | \`"T-1001"\` | 不可变 | 工单文本、Prompt 模板 |
-| \`bool\` | \`True / False\` | 不可变 | 校验开关、二元 Eval Pass/Fail |
-| \`list\` | \`[1, 2, 3]\` | 可变 | 有序工单列表、Chunk 列表 |
-| \`dict\` | \`{"id": "T-1"}\` | 可变 | JSON 对象、配置、分组计数 |
-| \`set\` | \`{"C-01", "C-02"}\` | 可变 | 去重、集合差集对账 |
-
-**Python 空值判断铁律**：空字符串 \`""\`、空列表 \`[]\`、空字典 \`{}\`、\`None\` 在 \`if x:\` 里全部为 \`False\`！
-
-### 2. \`pathlib\` + \`json\` 读写文件（第 8 章）
+1. **安全读字典**：\`row.get("customer_id", "unknown")\`（绝不直接 \`row["customer_id"]\`）
+2. **读写 JSON / JSONL**：
 \`\`\`python
 import json
 from pathlib import Path
-
-# 读取 JSON 文件（推荐永远带 encoding="utf-8"）
 data = json.loads(Path("data/tickets_dirty.json").read_text(encoding="utf-8"))
-
-# 读取 JSONL（每行一个 JSON，Eval 集和微调数据集标配）
-lines = Path("data/eval_set.jsonl").read_text(encoding="utf-8").splitlines()
-cases = [json.loads(line) for line in lines if line.strip()]
-
-# 写入格式化 JSON（ensure_ascii=False 保留中文不乱码）
-Path("out.json").write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+cases = [json.loads(l) for l in Path("data/eval_set.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
 \`\`\`
-
-### 3. \`try / except\` 优雅兜底（第 7 章）
+3. **\`try/except\` 类型转换兜底**：
 \`\`\`python
-def safe_int(val, default=0):
-    try:
-        return int(val)
-    except (ValueError, TypeError):
-        return default
+try:
+    latency = int(row.get("latency_ms"))
+except (ValueError, TypeError):
+    latency = -1
 \`\`\`
-
-### 4. \`collections.Counter\` 与 \`defaultdict\`（第 3 章）
-\`\`\`python
-from collections import Counter, defaultdict
-
-# 一行统计 Top-K 报错
-top_errors = Counter(["429", "502", "429", "timeout"]).most_common(2)
-
-# 按客户分组收集工单（不用先判断 key 是否存在）
-grouped = defaultdict(list)
-for t in [{"cid": "C1", "id": "T1"}, {"cid": "C1", "id": "T2"}]:
-    grouped[t["cid"]].append(t["id"])
-\`\`\`
-
-### 5. \`time.perf_counter()\` 精准测延迟（第 9 / 20 章）
-\`\`\`python
-import time
-t0 = time.perf_counter()
-# ... 执行模型或检索调用 ...
-latency_ms = (time.perf_counter() - t0) * 1000
-print(f"耗时: {latency_ms:.1f} ms")
-\`\`\`
-
-### 6. \`requests.Session\` + 超时与重试（第 12 章）
-\`\`\`python
-import requests
-session = requests.Session()
-resp = session.post("https://api.example.com/v1/chat", json={"q": "hi"}, timeout=10)
-resp.raise_for_status()  # 4xx/5xx 直接抛异常，避免静默吞错
-data = resp.json()
-\`\`\`
-
-### 7. \`sqlite3\` 参数化查询防 SQL 注入（第 13 章）
-\`\`\`python
-import sqlite3
-with sqlite3.connect("data/fde_practice.db") as conn:
-    conn.row_factory = sqlite3.Row  # 让每行支持按列名取值 row["company_name"]
-    rows = conn.execute("SELECT * FROM customers WHERE tier = ?", ("enterprise",)).fetchall()
-\`\`\`
-> ⚠️ **面试必考点**：永远用 \`?\` 占位符传参，绝对不要用 f-string 拼接用户输入进 SQL！
-
-### 8. \`FastAPI\` 最小 API 服务（第 18 章）
-\`\`\`python
-from fastapi import FastAPI
-app = FastAPI()
-
-@app.get("/health")
-def health():
-    return {"status": "ok"}
-\`\`\``
+4. **\`Counter\` & \`set\` 对账**：\`Counter(errors).most_common(3)\`；\`set_a - set_b\` 找缺失项。
+5. **\`perf_counter()\` 测延迟**：\`t0 = time.perf_counter(); ...; ms = (time.perf_counter() - t0) * 1000\`
+6. **\`requests.Session\` + 超时**：\`resp = session.post(url, json=payload, timeout=10); resp.raise_for_status()\`
+7. **\`sqlite3\` 参数化防注入**：\`conn.execute("SELECT * FROM customers WHERE tier = ?", ("enterprise",))\`
+8. **\`logging\` 替代 \`print\`**：\`logging.warning("Quarantined bad row: %s", ticket_id)\``
             ),
             makeSprintLesson(
               'pysql-d0-glossary',
-              '02 · 面试开口必用：Python 高频中英术语卡（精选自术语表）',
-              '从《Python 术语对照表》精选 18 个面试官最常问、开口最显专业的英文术语。',
-              `## FDE / FDPM 面试高频 Python 英文术语卡（告别中式直译）
+              '02 · 面试开口必用：14 个高频 Python 英文术语卡',
+              '精选自《Python 术语对照表》，每个词配一句面试官爱听的英文口语。',
+              `## 面试高频 Python 英文术语卡
 
-> 《Python 术语对照表》包含 489 条 CPython 底层词条；面试时你只需要熟练说出下面这 **18 个高频词**，就能和资深工程师同频对话：
-
-| 英文术语 | 中文 | 面试口语怎么用（一句话加分） |
+| 英文术语 | 中文 | 英文面试直接套用 |
 |---|---|---|
-| **dict / mapping** | 字典 / 映射 | *"I store ticket metadata in a Python dict for O(1) lookup."* |
-| **list comprehension** | 列表推导式 | *"I filter out malformed records with a clean list comprehension."* |
-| **mutable vs immutable** | 可变 vs 不可变 | *"Dict keys must be immutable/hashable—strings or tuples, never lists."* |
-| **hashable** | 可哈希 | 同上，\`set\` 元素和 \`dict\` 的 key 必须是 hashable。 |
-| **EAFP** | 请求原谅比请求许可容易 | *"Python prefers EAFP—try parsing JSON first and catch JSONDecodeError, rather than checking every edge case upfront."* |
-| **LBYL** | 三思而后行 | 与 EAFP 相对（先 \`if\` 检查再执行）。 |
-| **traceback** | 栈回溯（报错栈） | *"Let's read the bottom line of the traceback first to pinpoint the KeyError."* |
-| **type hint / annotation** | 类型提示 | *"Adding type hints like \`dict[str, Any]\` keeps our API schemas predictable."* |
-| **context manager (\`with\`)** | 上下文管理器 | *"I open files and DB connections inside a \`with\` block so resources close safely even if an exception fires."* |
-| **virtual environment (\`venv\`)** | 虚拟环境 | *"We isolate dependencies in a venv and pin them in \`requirements.txt\`."* |
-| **iterable vs iterator** | 可迭代对象 vs 迭代器 | 文件句柄和生成器是懒加载迭代器，适合流式读几百万行日志不爆内存。 |
-| **coroutine / \`awaitable\`** | 协程 / 可等待对象 | *"For I/O-bound LLM API calls, \`asyncio\` coroutines let us run batches concurrently."* |
-| **rate limit / backoff** | 限流 / 退避重试 | *"We handle 429s with exponential backoff and jitter."* |
-| **docstring** | 文档字符串 | 函数开头三引号说明，MCP Tool 定义尤其依赖清晰的 docstring 给模型看！ |`
+| **dict / mapping** | 字典 | *"I store ticket metadata in a Python dict for O(1) lookup."* |
+| **list comprehension** | 列表推导式 | *"I parse JSONL lines cleanly with a list comprehension."* |
+| **hashable / immutable** | 可哈希 / 不可变 | *"Set items and dict keys must be immutable/hashable."* |
+| **EAFP** | 请求原谅比许可容易 | *"Python favors EAFP—try \`json.loads()\` and catch \`JSONDecodeError\`."* |
+| **traceback** | 报错栈 | *"I read the bottom line of the traceback first to pinpoint the root cause."* |
+| **context manager (\`with\`)** | 上下文管理器 | *"I wrap DB connections in a \`with\` block so they close safely."* |
+| **dead-letter list** | 死信隔离列表 | *"I quarantine malformed rows into a dead-letter list instead of crashing."* |
+| **exponential backoff** | 指数退避 | *"I retry transient 429s with exponential backoff, never 400s or 401s."* |
+| **idempotency** | 幂等性 | *"Retries and webhooks must be idempotent so we don't double-charge or duplicate tickets."* |`
             ),
           ],
         },
@@ -358,258 +278,224 @@ def health():
     },
     {
       id: 'pysql-mod-1',
-      title: '模块二：Day 1–Day 3 基础破冰与脏数据清洗（逐行手把手）',
-      description: '从零写出第一行 Python 统计脚本，吃透 try/except 清洗脏 JSON，掌握 SQL 聚合与 LEFT JOIN 查孤儿数据。',
+      title: '模块二｜阶段一（Day 1–Day 7）：基础夯实与数据对账',
+      description: '把基础拆半消化，每天 2 小时：list/dict → 脏数据隔离 → try/except → JSONL → LEFT JOIN 对账 → API 状态码 → ROW_NUMBER 去重，含 Day 4 缓冲调试与周末复盘。',
       titleStyle: DEFAULT_MODULE_STYLE,
       subSections: [
         {
           id: 'pysql-sub-1',
-          title: 'Day 1 – Day 3 详细执行手册与标准答案',
+          title: 'Day 1 – Day 7 每日详细教材',
           titleStyle: DEFAULT_SUBSECTION_STYLE,
           lessons: [
             makeSprintLesson(
               'pysql-d1',
-              'Day 1 · Python 字典/循环 + SQL 基础过滤（3.5h 逐分钟教材）',
-              '0 基础起步：学会变量、list、dict、.get()、for 循环，以及 SQL SELECT/WHERE/ORDER BY。',
-              `## Day 1 学习目标
-今天结束时，你能不看提示写出一个**统计客服工单分布的 Python 脚本**，并能在 SQLite 里写出带条件过滤和排序的 SQL。
+              'Day 1 · Python list/dict + SQL SELECT/WHERE/IS NULL（2h）',
+              '安全读取 JSON，故意制造 KeyError 读懂 Traceback；SQL 过滤与 IS NULL 铁律。',
+              `### 🎯 今日目标
+能用 \`.get()\` 安全读取字典不崩溃；看懂 \`KeyError\` Traceback；写出基础 SQL 过滤排序（含 \`IS NULL\`）。
 
----
-
-### Block 1 · Python 核心（105 分钟）
-
-#### 1. 必须吃透的 4 个核心语法（45 分钟）
-1. **列表 \`list\`**：有序集合，用方括号 \`[]\`，下标从 \`0\` 开始。
-\`\`\`python
-channels = ["email", "chat", "slack"]
-print(channels[0])       # 输出: email
-print(channels[-1])      # 输出: slack（-1 表示最后一个）
-channels.append("web")   # 末尾追加元素
-\`\`\`
-2. **字典 \`dict\`**：键值对 \`{key: value}\`，FDE 处理 JSON 全靠它！
-\`\`\`python
-ticket = {"id": "T-1001", "intent": "refund", "latency_ms": 420}
-print(ticket["intent"])            # 直接取值，但如果 key 不存在会报 KeyError 崩溃！
-print(ticket.get("owner", "none")) # ✅ 生产推荐：key 不存在时安全返回默认值 "none"
-\`\`\`
-3. **\`for\` 循环 + \`if/else\` 判断**：
-\`\`\`python
-for t in tickets:
-    if t.get("status") == "open":
-        print(f"待处理工单: {t['id']}")
-    else:
-        print(f"已关闭: {t['id']}")
-\`\`\`
-
-#### 2. 今日动手实战：\`day01/drill_01_python.py\`（60 分钟）
-打开本地工作区的 \`day01/drill_01_python.py\`，先自己补全两个 TODO，实在卡住再对照下面**逐行参考解**：
+### 📝 学习内容（120 分钟）
+1. **Python（60m）**：
+   - \`list\` 索引、\`append()\`；\`dict\` 的 \`d["key"]\` 与 \`d.get("key", default)\` 对比；
+   - **刻意造错练习**：故意写 \`ticket["missing_field"]\` 运行，读懂 Traceback 最底行 \`KeyError: 'missing_field'\`；
+   - 完成 \`day01/drill_01_python.py\` 基础统计：
 \`\`\`python
 intent_counts = {}
 open_ids = []
-
 for t in tickets:
-    # 1. 统计每种 intent 出现次数
     intent = t.get("intent", "unknown")
     intent_counts[intent] = intent_counts.get(intent, 0) + 1
-
-    # 2. 收集所有未关闭工单 id
     if t.get("status") == "open":
         open_ids.append(t["id"])
-
-print("Intent 统计:", intent_counts)  # {'refund': 2, 'bug': 2, 'invoice': 1}
-print("未关闭工单:", open_ids)      # ['T-1', 'T-3', 'T-5']
 \`\`\`
-> 💡 **逐行白话**：\`intent_counts.get(intent, 0) + 1\` 是 Python 面试最高频的一行代码！第一次遇到 \`"refund"\` 时字典里还没有它，\`.get()\` 返回 \`0\`，加 \`1\` 后存进去；第二次遇到返回 \`1\`，加 \`1\` 变成 \`2\`。
-
----
-
-### Block 2 · SQL 基础过滤（60 分钟）
-
-#### 1. 浏览器闯关（35 分钟）
-打开 **SQLBolt** 完成 **Lesson 1–5**，掌握 \`SELECT\`、\`WHERE\`、\`AND / OR / IN\`、\`ORDER BY ... DESC\`、\`LIMIT\`、\`DISTINCT\`。
-
-#### 2. 本地真库实战（25 分钟）
-修改 \`day07/mock_sql_runner.py\` 中的 \`query\` 字符串，运行下面查询并观察输出：
+2. **SQL（40m）**：SQLBolt Lesson 1–3；在 \`day07/mock_sql_runner.py\` 练习：
 \`\`\`sql
--- 找出所有失败(failed)且耗时超过 500ms 的工单，按耗时从高到低排
-SELECT ticket_id, customer_id, intent, latency_ms
+SELECT ticket_id, customer_id, status
 FROM tickets
-WHERE status = 'failed'
-  AND latency_ms > 500
-ORDER BY latency_ms DESC;
+WHERE customer_id IS NULL
+ORDER BY created_at DESC;
 \`\`\`
-**预期输出（3 行）**：\`T-1008 (1240ms)\` → \`T-1005 (890ms)\` → \`T-1011 (620ms)\`。
+3. **英文复盘（20m）**：
+> *"In Python, I always use \`.get(key, default)\` instead of bracket indexing on untrusted payloads, to avoid KeyError crashes from missing fields."*
 
----
-
-### Block 3 · 每日 30 分钟英文复盘
-闭眼对着屏幕说一遍：
-> *"In Python, I always use \`.get(key, default)\` instead of direct bracket indexing when reading untrusted payloads, so missing fields never crash the pipeline with a KeyError."*`
+- **🧩 Bomie 映射**：读取创作者 Campaign 配置；筛选缺失商户 ID 的异常记录。
+- **⚠️ 坑点**：SQL 判断空值**必须写 \`IS NULL\`，绝不能写 \`= NULL\`**。
+- **🕒 降级预案**：时间不够时 SQLBolt 只做 Lesson 1–2，死保 Python 全部练习。`
             ),
             makeSprintLesson(
               'pysql-d2',
-              'Day 2 · try/except 脏 JSON 清洗 + SQL 分组聚合（3.5h 逐分钟教材）',
-              '学会写 def 函数、try/except 异常处理、读写 json 文件，以及 SQL GROUP BY / HAVING / CASE WHEN。',
-              `## Day 2 学习目标
-企业现场拿到的数据永远是脏的（缺字段、类型错、\`null\`、负数）。今天学会用 Python 写**防崩清洗函数**，并用 SQL 做**分组聚合与分桶**。
+              'Day 2 · Python if/空值判定 + SQL AND/OR/IN（2h）',
+              '分清 Python 中 0、""、None 的布尔陷阱；SQL 多条件组合过滤高延迟失败工单。',
+              `### 🎯 今日目标
+准确识别脏字段（空文本、None、合法 0 的区别）；写出多条件组合 SQL。
 
----
-
-### Block 1 · Python 脏数据清洗（105 分钟）
-
-#### 1. 核心语法精讲（40 分钟）
-- **函数 \`def\` 与列表推导式**：
-\`\`\`python
-def is_valid_latency(val) -> bool:
-    try:
-        return int(val) > 0
-    except (ValueError, TypeError):
-        return False
-\`\`\`
-- **为什么需要 \`try / except\`？** 在 \`data/tickets_dirty.json\` 里，\`T-1006\` 的 \`latency_ms\` 是字符串 \`"310"\`（需要 \`int()\` 转数字），而有些脏数据可能是 \`"abc"\` 或 \`None\`，直接 \`int("abc")\` 会让整批任务崩溃！
-
-#### 2. 今日动手实战：\`day02/drill_02_dirty_json.py\`（65 分钟）
-先自己写，跑通后再对照下面的**完整参考答案**：
-\`\`\`python
-import json
-from pathlib import Path
-
-raw_path = Path("data/tickets_dirty.json")
-tickets = json.loads(raw_path.read_text(encoding="utf-8"))
-
-clean_tickets = []
-bad_rows = []
-
-for row in tickets:
-    cid = row.get("customer_id")
-    text = row.get("text")
-
-    # 校验 customer_id 和 text 是否非空
-    if not cid or not text or not str(text).strip():
-        bad_rows.append({"ticket_id": row.get("ticket_id"), "reason": "missing_cid_or_text"})
-        continue
-
-    # 尝试转换 latency_ms 为正整数
-    try:
-        latency = int(row.get("latency_ms"))
-        if latency <= 0:
-            raise ValueError("non-positive latency")
-    except (ValueError, TypeError):
-        bad_rows.append({"ticket_id": row.get("ticket_id"), "reason": "invalid_latency"})
-        continue
-
-    row["latency_ms"] = latency
-    clean_tickets.append(row)
-
-print(f"清洗完成：有效 {len(clean_tickets)} 条，脏数据 {len(bad_rows)} 条")
-print("脏数据明细:", bad_rows)
-\`\`\`
-**预期结果**：有效 **7 条**，隔离脏数据 **3 条**（\`T-1003\` 缺 cid/空文本、\`T-1006\` 缺 cid、\`T-1009\` 空文本）。
-
----
-
-### Block 2 · SQL 分组聚合与分桶（60 分钟）
-
-#### 1. 浏览器闯关（30 分钟）
-完成 **SQLBolt Lesson 6–11**，重点区分：
-- **\`WHERE\`**：在分组**之前**过滤单行记录
-- **\`HAVING\`**：在 \`GROUP BY\` **之后**过滤聚合结果（例如 \`HAVING COUNT(*) >= 2\`）
-
-#### 2. 本地真库实战（30 分钟）
-在 \`mock_sql_runner.py\` 运行下面两条典型 FDE 诊断 SQL：
+### 📝 学习内容（120 分钟）
+1. **Python（60m）**：
+   - 掌握 Python 真假判定：\`""\`、\`[]\`、\`{}\`、\`None\`、\`0\` 在 \`if x:\` 中都为 \`False\`；
+   - **关键区分**：判断字符串是否为空用 \`if not text or not str(text).strip():\`；判断数字字段是否存在要用 \`if latency is None:\`（防止把合法的 \`0\` 当成缺失！）；
+   - 在 \`drill_01_python.py\` 基础上增加脏数据标记列表 \`flagged = []\`。
+2. **SQL（40m）**：SQLBolt Lesson 4–5；本地 \`tickets\` 表查询：
 \`\`\`sql
--- 1) 统计每种状态的工单数和平均耗时（过滤掉 latency_ms <= 0 的脏行）
-SELECT
-    status,
-    COUNT(*) AS ticket_cnt,
-    ROUND(AVG(latency_ms), 1) AS avg_latency_ms
+SELECT ticket_id, customer_id, status, latency_ms
 FROM tickets
-WHERE latency_ms > 0
-GROUP BY status;
-
--- 2) 用 CASE WHEN 把耗时分桶：fast (<300ms), normal (300-800ms), slow (>800ms)
-SELECT
-    CASE
-        WHEN latency_ms < 300 THEN 'fast'
-        WHEN latency_ms <= 800 THEN 'normal'
-        ELSE 'slow'
-    END AS speed_bucket,
-    COUNT(*) AS cnt
-FROM tickets
-WHERE latency_ms > 0
-GROUP BY speed_bucket;
+WHERE status IN ('failed', 'open') AND latency_ms > 500
+ORDER BY latency_ms DESC;
 \`\`\`
+3. **英文复盘（20m）**：口述 *"Why \`val is None\` is safer than \`if not val:\` when \`0\` is a valid numeric metric."*
 
----
-
-### Block 3 · 每日 30 分钟英文复盘
-> *"I quarantine malformed records into a dead-letter list with explicit failure reasons instead of letting one poison row crash the ingestion batch."*`
+- **🧩 Bomie 映射**：识别创作者提交脚本中的空文本、缺失 \`merchant_id\` 的脏记录。
+- **⚠️ 坑点**：\`0\` 在 \`if latency:\` 会被误判成缺失，业务数值一定要用 \`is None\`。
+- **🕒 降级预案**：SQLBolt 可减半，保留本地 \`tickets\` 多条件查询。`
             ),
             makeSprintLesson(
               'pysql-d3',
-              'Day 3 · Counter/Set 对账 + SQL LEFT JOIN 查孤儿记录（3.5h 逐分钟教材）',
-              '用 Set 与 Counter 秒杀 80% 面试数据结构题；用 LEFT JOIN 找出未建档客户与异常孤儿工单。',
-              `## Day 3 学习目标
-FDE 进客户现场第一天，最常干的事就是**对账（Reconciliation）**：CRM 表里有 100 个客户，工单表里为什么冒出了 \`C-99\`？哪几个付费大客户上线一个月零工单？今天用 **Python Set** 和 **SQL LEFT JOIN** 同步解决！
+              'Day 3 · Python try/except 精准捕获 + SQL GROUP BY 聚合（2h）',
+              '拒绝裸 except: pass，只捕获 ValueError/TypeError；SQL 分组统计均值与总数。',
+              `### 🎯 今日目标
+写出精准 \`try/except\` 清洗骨架；用 SQL \`GROUP BY\` 计算分组指标。
 
----
-
-### Block 1 · Python \`set\` 与 \`Counter\`（105 分钟）
-
-#### 1. 核心语法（40 分钟）
-- **集合 \`set\` 运算（O(1) 查找与对账神器）**：
-  - \`A - B\`：在 A 但不在 B 里
-  - \`A & B\`：A 和 B 的交集
-  - \`A | B\`：A 和 B 的并集
-- **\`Counter\` 计数器**：\`Counter(items).most_common(n)\` 直接输出频次 Top N。
-
-#### 2. 今日动手实战：\`day03/drill_03_sets_counter.py\`（65 分钟）
-完整参考解：
+### 📝 学习内容（120 分钟）
+1. **Python（60m）**：
+   - 启动 \`day02/drill_02_dirty_json.py\`，写出类型转换函数：
 \`\`\`python
-from collections import Counter
-
-all_enterprise_customers = {"C-01", "C-02", "C-03", "C-04", "C-06"}
-active_ticket_customers = {"C-01", "C-02", "C-03", "C-04", "C-99"}
-
-# 1a) 签了约但从没提过工单的客户（可能需要 CSM 主动回访防流失）
-silent_customers = all_enterprise_customers - active_ticket_customers
-print("Silent 客户:", silent_customers)  # {'C-06'}
-
-# 1b) 提了工单但不在企业名单里的孤儿账号（脏数据 / 同步延迟）
-orphan_accounts = active_ticket_customers - all_enterprise_customers
-print("Orphan 账号:", orphan_accounts)   # {'C-99'}
-
-# 2) Top 2 报错类型
-error_logs = ["429_rate_limit", "502_bad_gateway", "429_rate_limit", "timeout", "429_rate_limit", "502_bad_gateway"]
-print("Top 2 报错:", Counter(error_logs).most_common(2))
-# [('429_rate_limit', 3), ('502_bad_gateway', 2)]
+def parse_positive_int(val):
+    try:
+        n = int(val)
+        return n if n > 0 else None
+    except (ValueError, TypeError):
+        return None
 \`\`\`
-
----
-
-### Block 2 · SQL 多表 \`LEFT JOIN\` 查孤儿数据（60 分钟）
-
-> **面试必考黄金口诀**：\`A LEFT JOIN B ON ... WHERE B.id IS NULL\` = **“找出 A 表有、但 B 表完全匹配不上的所有记录”**！
-
-在 \`mock_sql_runner.py\` 跑通这两条真库查询：
+2. **SQL（40m）**：SQLBolt Lesson 6–8；本地统计不同状态的工单数与平均耗时：
 \`\`\`sql
--- 1) 找出签约了但零工单的 Ghost 客户（预期输出：C-06 GhostCorp）
-SELECT c.customer_id, c.company_name, c.tier
-FROM customers c
-LEFT JOIN tickets t ON c.customer_id = t.customer_id
+SELECT status, COUNT(*) AS cnt, ROUND(AVG(latency_ms), 1) AS avg_ms
+FROM tickets
+WHERE latency_ms > 0
+GROUP BY status;
+\`\`\`
+3. **英文复盘（20m）**：*"I catch specific exceptions like \`ValueError\` and \`TypeError\`—never a bare \`except: pass\` that silently swallows bugs."*
+
+- **🧩 Bomie 映射**：清洗创作者上传的脏数值；统计不同商户类目 Campaign 平均耗时。
+- **⚠️ 坑点**：禁止写裸 \`except:\` 吞掉所有报错（包括拼写错误 \`NameError\`）。
+- **🕒 降级预案**：减少 SQLBolt 习题，保证跑通本地 \`GROUP BY\`。`
+            ),
+            makeSprintLesson(
+              'pysql-d4',
+              'Day 4 · JSON/JSONL 死信隔离 + SQL HAVING/CASE WHEN（含 Debug 缓冲）',
+              '完成完整脏数据清洗与死信隔离；区分 WHERE vs HAVING 与 CASE WHEN 分桶；主动造错练 Traceback。',
+              `### 🎯 今日目标
+读写 JSON/JSONL 文件；完成 \`drill_02_dirty_json.py\` 死信隔离；掌握 \`CASE WHEN\` 分桶并强化 Traceback 调试肌肉。
+
+### 📝 学习内容（120 分钟）
+1. **Python（60m）**：
+   - 用 \`pathlib.Path\` 读取 \`data/tickets_dirty.json\` 与逐行解析 \`data/eval_set.jsonl\`；
+   - 完成 \`drill_02_dirty_json.py\`，将无效行归入 \`bad_rows\` 死信列表并附带 \`reason\`；
+   - **🛑 Debug 缓冲小练（15m）**：故意把 \`eval_set.jsonl\` 某一行删掉一个引号，运行看 \`json.JSONDecodeError\`，学会逐行定位脏数据。
+2. **SQL（40m）**：SQLBolt Lesson 9–11；本地 \`CASE WHEN\` 分桶 + \`HAVING\`：
+\`\`\`sql
+SELECT
+    CASE WHEN latency_ms < 300 THEN 'fast'
+         WHEN latency_ms <= 800 THEN 'normal'
+         ELSE 'slow' END AS bucket,
+    COUNT(*) AS cnt
+FROM tickets
+WHERE latency_ms > 0
+GROUP BY bucket
+HAVING COUNT(*) >= 2;
+\`\`\`
+3. **英文复盘（20m）**：
+> *"I quarantine malformed records into a dead-letter list with failure reasons instead of letting one bad record crash the whole batch."*
+
+- **🧩 Bomie 映射**：把不合格 Campaign 归入死信列表；对执行耗时做 fast/normal/slow 分桶。
+- **⚠️ 坑点**：JSONL 文件每行是一个独立 JSON，不能直接整体 \`json.loads(text)\`。
+- **🕒 降级预案**：跳过部分 SQLBolt，保住本地 \`CASE WHEN\` 与 \`bad_rows\` 清洗。
+- **📆 周末小复盘**：重跑 Day 1–Day 4 全部脚本，主动制造 2 个 Bug 练习看 Traceback。`
+            ),
+            makeSprintLesson(
+              'pysql-d5',
+              'Day 5 · Python Set/Counter 对账 + SQL LEFT JOIN 查孤儿记录（2h）',
+              'FDE 客户现场第一天最高频排查动作：Python 集合差集 + SQL LEFT JOIN ... WHERE IS NULL。',
+              `### 🎯 今日目标
+用 \`set\` 与 \`Counter\` 完成数据对账与 Top-N 统计；掌握 SQL \`LEFT JOIN\` 查孤儿记录黄金模板。
+
+### 📝 学习内容（120 分钟）
+1. **Python（60m）**：完成 \`day03/drill_03_sets_counter.py\`：
+\`\`\`python
+silent_customers = all_enterprise_customers - active_ticket_customers   # {'C-06'}
+orphan_accounts = active_ticket_customers - all_enterprise_customers    # {'C-99'}
+top2_errors = Counter(error_logs).most_common(2)
+\`\`\`
+2. **SQL（40m）**：跑通两条 FDE 必考对账 SQL：
+\`\`\`sql
+-- 找零工单的签约 Ghost 客户
+SELECT c.customer_id, c.company_name
+FROM customers c LEFT JOIN tickets t ON c.customer_id = t.customer_id
 WHERE t.ticket_id IS NULL;
 
--- 2) 找出 tickets 表里关联不到 customers 的脏工单（预期输出：T-1003 NULL, T-1011 C-99）
-SELECT t.ticket_id, t.customer_id, t.status
-FROM tickets t
-LEFT JOIN customers c ON t.customer_id = c.customer_id
+-- 找关联不到客户的孤儿脏工单
+SELECT t.ticket_id, t.customer_id
+FROM tickets t LEFT JOIN customers c ON t.customer_id = c.customer_id
 WHERE c.customer_id IS NULL;
 \`\`\`
+3. **英文复盘（20m）**：
+> *"I use set operations in Python and \`LEFT JOIN ... WHERE IS NULL\` in SQL to surface silent customers and orphan records during a Day-1 data audit."*
 
----
+- **🧩 Bomie 映射**：对账“已签约商户” vs “实际提交 Campaign 商户”，揪出静默客户与孤儿数据。
+- **⚠️ 坑点**：\`LEFT JOIN\` 判断右表无匹配只能写 \`WHERE right.id IS NULL\`，不能放 \`ON\` 条件里。
+- **🕒 降级预案**：**今日内容全为核心必考，尽量不删减！**`
+            ),
+            makeSprintLesson(
+              'pysql-d6',
+              'Day 6 · LLM API 基础、HTTP 状态码边界 + SQL CTE (WITH)（2h）',
+              '掌握 requests.Session 与 timeout；分清 429/502/503 可重试 vs 400/401 绝不重试；用 CTE 分层写 SQL。',
+              `### 🎯 今日目标
+理解 API 超时与 HTTP 错误码重试边界；用 SQL \`CTE (WITH ...)\` 分层拆解复杂查询。
 
-### Block 3 · 每日 30 分钟英文复盘
-> *"To audit data integrity on Day 1, I run a \`LEFT JOIN ... WHERE right.id IS NULL\` to surface orphan tickets and silent accounts—and mirror that exact set-difference check in Python during ingestion."*`
+### 📝 学习内容（120 分钟）
+1. **Python（60m）**：
+   - 跑通 \`day04/drill_04_llm_classify.py\`，学习 \`requests.Session\` + \`timeout=10\` + \`resp.raise_for_status()\`；
+   - **必背 HTTP 错误码重试边界表**：
+     - ✅ **可重试（瞬时故障）**：\`429 Too Many Requests\`（限流）、\`502 / 503 / 504\`（网关/上游抖动）、\`Timeout\`
+     - ❌ **绝不重试（越试越错）**：\`400 Bad Request\`（参数格式错）、\`401 / 403\`（API Key 错/无权限）、\`404\`
+2. **SQL（40m）**：用 \`WITH valid_tickets AS (...)\` 先过滤脏行，再 \`JOIN customers\` 算各 \`tier\` 失败率（注意 \`100.0 * ...\` 防整除截断）。
+3. **英文复盘（20m）**：*"I only retry transient 429s and 5xx timeouts—never 400s or 401s, which indicate broken payloads or auth."*
+
+- **🧩 Bomie 映射**：调用 LLM 预检 API 检测违规词；分层统计不同等级商户 Campaign 失败率。
+- **⚠️ 坑点**：对 \`400/401\` 无脑重试会浪费额度甚至触发封号；大表场景下多个 CTE 可能带来物化开销。
+- **🕒 降级预案**：\`FastAPI\` 示例只看懂路由概念，**不做编码练习**。`
+            ),
+            makeSprintLesson(
+              'pysql-d7',
+              'Day 7 · 指数退避重试 + SQL 窗口函数 ROW_NUMBER 去重（2h）',
+              '完成带重试边界的指数退避脚本；用 ROW_NUMBER() OVER (PARTITION BY ...) 对重复流水去重。',
+              `### 🎯 今日目标
+手写指数退避重试逻辑；彻底掌握 \`ROW_NUMBER()\` 事件流去重。
+
+### 📝 学习内容（120 分钟）
+1. **Python（60m）**：完成 \`day05/drill_05_retry_timeout.py\`，实现 \`0.2s -> 0.4s -> 0.8s\` 退避与最终 Fallback 兜底：
+\`\`\`python
+for attempt in range(1, max_retries + 1):
+    try:
+        return flaky_api_call(query)
+    except TimeoutError:
+        if attempt == max_retries:
+            return f"FALLBACK: queued_for_human ({query})"
+        time.sleep(delay)
+        delay *= 2
+\`\`\`
+2. **SQL（40m）**：在 \`fde_practice.db\` 跑通 \`ROW_NUMBER()\` 去重（\`T-1001\` 有两条状态，取最新一条）：
+\`\`\`sql
+WITH ranked AS (
+    SELECT *, ROW_NUMBER() OVER (PARTITION BY ticket_id ORDER BY created_at DESC) AS rn
+    FROM tickets
+)
+SELECT ticket_id, customer_id, status, created_at FROM ranked WHERE rn = 1;
+\`\`\`
+3. **英文复盘（20m）**：*"For duplicate webhook events, I deduplicate with \`ROW_NUMBER() OVER (PARTITION BY id ORDER BY created_at DESC)\` and keep \`rn = 1\`."*
+
+- **🧩 Bomie 映射**：预检服务限流自动退避；达人多次提交视频版本时只取最新版。
+- **⚠️ 坑点**：去重必须用窗口函数 \`ROW_NUMBER\`，不能用 \`GROUP BY\`（拿不到完整最新行字段）。
+- **🕒 降级预案**：今日 \`ROW_NUMBER\` 必须掌握，其他窗口函数留到 Day 8。
+- **📆 半程周末复盘**：重跑 Day 1–Day 7 所有 \`drill_*.py\`，整理自己的 Bug 错题本。`
             ),
           ],
         },
@@ -617,244 +503,155 @@ WHERE c.customer_id IS NULL;
     },
     {
       id: 'pysql-mod-2',
-      title: '模块三：Day 4–Day 7 LLM API、窗口函数、Eval 与 Mock（逐行手把手）',
-      description: '打通 AI 工程师核心闭环：调大模型 API、指数退避防限流、手写 20 题 Eval Harness、彻底拿下 SQL 窗口函数与双料限时 Mock。',
+      title: '模块三｜阶段二（Day 8–Day 14）：缺口补齐、Eval 闭环、作品集与 Mock',
+      description: '补齐 logging、JSON Schema、幂等性、20 题 Eval Harness、端到端串烧、Day 11 架构缓冲、GitHub 作品集输出与全真模拟面试。',
       titleStyle: DEFAULT_MODULE_STYLE,
       subSections: [
         {
           id: 'pysql-sub-2',
-          title: 'Day 4 – Day 7 详细执行手册与标准答案',
+          title: 'Day 8 – Day 14 每日详细教材',
           titleStyle: DEFAULT_SUBSECTION_STYLE,
           lessons: [
             makeSprintLesson(
-              'pysql-d4',
-              'Day 4 · 调 LLM API 结构化 JSON + SQL CTE 分层（3.5h 逐分钟教材）',
-              '写出带 JSON 解析兜底的工单分类器；用 SQL CTE (WITH ...) 优雅拆解多层业务逻辑。',
-              `## Day 4 学习目标
-今天正式进入 AI 工程核心：让 Python 调大模型并返回**程序可解析的结构化 JSON**；同时学会 SQL 最优雅的代码组织方式——**CTE (\`WITH ...\`)**。
+              'pysql-d8',
+              'Day 8 · Python logging 日志规范 + SQL 窗口函数进阶 RANK/LAG（2h）',
+              '告别 print()，用 logging 分级记录信息与死信；掌握 RANK/DENSE_RANK 区别与 LAG 环比分析。',
+              `### 🎯 今日目标
+用 \`logging\` 改造清洗脚本；掌握窗口函数全家桶（\`ROW_NUMBER / RANK / DENSE_RANK / LAG\`）。
 
----
-
-### Block 1 · Python 调 API 与 JSON 校验（105 分钟）
-
-#### 1. 真实环境调 OpenAI / Claude API 的标准骨架
+### 📝 学习内容（120 分钟）
+1. **Python（60m）**：
 \`\`\`python
-import json, os, requests
-
-def call_llm_json(ticket_text: str) -> dict:
-    api_key = os.environ.get("OPENAI_API_KEY")
-    resp = requests.post(
-        "https://api.openai.com/v1/chat/completions",
-        headers={"Authorization": f"Bearer {api_key}"},
-        json={
-            "model": "gpt-4o-mini",
-            "response_format": {"type": "json_object"},  # 强制返回合法 JSON
-            "messages": [
-                {"role": "system", "content": "Classify support ticket into JSON: {intent, urgency}."},
-                {"role": "user", "content": ticket_text},
-            ],
-        },
-        timeout=15,
-    )
-    resp.raise_for_status()
-    raw_content = resp.json()["choices"][0]["message"]["content"]
-    return json.loads(raw_content)
+import logging
+logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
+logging.info("Loaded %d raw tickets", len(tickets))
+logging.warning("Dead-letter row %s: missing customer_id", row.get("ticket_id"))
 \`\`\`
+2. **SQL（40m）**：在 \`orders\` 表练习 \`LAG()\` 算每个客户相邻两笔订单金额变化；背熟 \`[100, 100, 90]\` 下 \`ROW_NUMBER(1,2,3)\` vs \`RANK(1,1,3)\` vs \`DENSE_RANK(1,1,2)\`。
+3. **英文复盘（20m）**：口述为什么生产脚本用 \`logging\`（分级过滤、带时间戳、可接入监控）而不是 \`print\`。
 
-#### 2. 本地无 Key 实战：\`day04/drill_04_llm_classify.py\`
-补全 \`classify_ticket\` 函数（参考解）：
-\`\`\`python
-def classify_ticket(text: str) -> dict:
-    try:
-        raw = mock_llm_classify(text)
-        parsed = json.loads(raw)
-        if "intent" not in parsed or "urgency" not in parsed:
-            raise ValueError("Missing required keys")
-        return parsed
-    except (json.JSONDecodeError, ValueError, TypeError):
-        return {"intent": "unknown", "urgency": "medium"}
-\`\`\`
-
----
-
-### Block 2 · SQL CTE (\`WITH ...\`) 分层拆解（60 分钟）
-
-> **为什么要用 CTE？** 嵌套子查询像“洋葱”，读起来要从最里面往外剥；**CTE** 像流水线，第一步清洗、第二步去重、第三步聚合，面试官一眼看懂你的逻辑！
-
-在 \`mock_sql_runner.py\` 运行下面查询，算出每个客户层级 (\`tier\`) 的失败率：
-\`\`\`sql
-WITH valid_tickets AS (
-    SELECT ticket_id, customer_id, status, latency_ms
-    FROM tickets
-    WHERE customer_id IS NOT NULL
-      AND latency_ms > 0
-)
-SELECT
-    c.tier,
-    COUNT(*) AS total_tickets,
-    SUM(CASE WHEN v.status = 'failed' THEN 1 ELSE 0 END) AS failed_cnt,
-    ROUND(
-        100.0 * SUM(CASE WHEN v.status = 'failed' THEN 1 ELSE 0 END) / COUNT(*),
-        1
-    ) AS fail_rate_pct
-FROM valid_tickets v
-JOIN customers c ON v.customer_id = c.customer_id
-GROUP BY c.tier
-ORDER BY fail_rate_pct DESC;
-\`\`\`
-> 💡 **细节注意**：\`100.0 * ... / COUNT(*)\` 里乘以 \`100.0\`（浮点数）非常关键！在 SQLite/Postgres 中，整数除以整数会直接截断成 \`0\`。
-
----
-
-### Block 3 · 每日 30 分钟英文复盘
-> *"I structure complex SQL diagnostics with CTEs—isolating dirty-row filtering in Step 1 before joining and aggregating—so anyone on the team can audit the numerator and denominator in seconds."*`
+- **🧩 Bomie 映射**：对比商户相邻两次 Campaign 耗时/预算变化；把清洗日志接入告警看板。
+- **🕒 降级预案**：\`LAG\` 可选学，\`logging\` 概念看懂并跑通示例即可。`
             ),
             makeSprintLesson(
-              'pysql-d5',
-              'Day 5 · 指数退避重试 + SQL 窗口函数三剑客（3.5h 逐分钟教材）',
-              '给不稳定的 API 加上 backoff 重试；彻底拿下 ROW_NUMBER 去重与 LAG 环比分析。',
-              `## Day 5 学习目标
-生产环境里，API 一定会有 \`429 Rate Limit\` 和超时；业务表里，工单一定会有重复推送的状态流水。今天一次拿下**指数退避重试**与 **SQL 窗口函数**两大高频考点！
+              'pysql-d9',
+              'Day 9 · JSON Schema 校验 + 剥离 Markdown 包裹 + Idempotency 幂等性（2h）',
+              '解决大模型返回 ```json ... ``` 导致解析报错的经典坑；吃透重试与 Webhook 场景的幂等性设计。',
+              `### 🎯 今日目标
+处理 LLM 输出的脏 Markdown 包裹并做轻量 Schema 校验；深刻理解**幂等性（Idempotency）**在 Agent 部署中的作用。
 
----
-
-### Block 1 · Python 指数退避重试：\`day05/drill_05_retry_timeout.py\`（90 分钟）
-
-手写实现 \`call_with_retry\`（参考解）：
+### 📝 学习内容（120 分钟）
+1. **Python（60m）**：手写一个剥离 \`\`\`json\`\`\` 围栏 + 必填字段校验函数：
 \`\`\`python
-import time
-
-def call_with_retry(query: str, max_retries: int = 3) -> str:
-    delay = 0.2
-    for attempt in range(1, max_retries + 1):
-        try:
-            return flaky_api_call(query)
-        except TimeoutError as e:
-            print(f"[Attempt {attempt}] 失败: {e}")
-            if attempt == max_retries:
-                return f"FALLBACK: queued_for_human ({query})"
-            time.sleep(delay)
-            delay *= 2  # 0.2s -> 0.4s -> 0.8s（指数退避）
+def parse_llm_json(raw_text: str, required_keys: set[str]) -> dict:
+    cleaned = raw_text.strip().removeprefix("\`\`\`json").removeprefix("\`\`\`").removesuffix("\`\`\`").strip()
+    obj = json.loads(cleaned)
+    if not required_keys.issubset(obj.keys()):
+        raise ValueError(f"Missing keys: {required_keys - obj.keys()}")
+    return obj
 \`\`\`
+   - **幂等性概念**：给每次请求带 \`idempotency_key\`（如 \`ticket_id + prompt_version\`），确保重试或 Webhook 重复推送时**不会重复扣费或重复建单**。
+2. **SQL（40m）**：综合写一条 \`CTE + ROW_NUMBER()\` 查询（去重后统计每个客户最近一次工单状态）。
+3. **英文复盘（20m）**：*"To make retries and webhooks safe, I enforce idempotency keys and strip markdown fences before validating required JSON schema fields."*
 
----
-
-### Block 2 · SQL 窗口函数三剑客（90 分钟）
-
-> **一句话理解窗口函数**：普通 \`GROUP BY\` 会把多行“压扁”成一行；而 **窗口函数 \`OVER (PARTITION BY ... ORDER BY ...)\`** 保留每一行，只是在旁边多算出一列“组内排名”或“上一行的值”！
-
-#### 实战 1：\`ROW_NUMBER()\` 按工单去重（保留最新状态）
-在 \`fde_practice.db\` 中，\`T-1001\` 有两条记录（09:00 \`open\` 和 14:30 \`resolved\`）。用下面 SQL 精确去重：
-\`\`\`sql
-WITH ranked AS (
-    SELECT
-        ticket_id,
-        customer_id,
-        status,
-        created_at,
-        ROW_NUMBER() OVER (
-            PARTITION BY ticket_id
-            ORDER BY created_at DESC
-        ) AS rn
-    FROM tickets
-)
-SELECT ticket_id, customer_id, status, created_at
-FROM ranked
-WHERE rn = 1;
-\`\`\`
-
-#### 实战 2：\`LAG()\` 计算每个客户相邻两笔订单金额变化
-\`\`\`sql
-SELECT
-    customer_id,
-    order_id,
-    created_at,
-    amount_usd,
-    LAG(amount_usd) OVER (
-        PARTITION BY customer_id
-        ORDER BY created_at ASC
-    ) AS prev_amount_usd
-FROM orders;
-\`\`\`
-
-#### 实战 3：\`ROW_NUMBER\` vs \`RANK\` vs \`DENSE_RANK\` 面试必问对比
-假设分数为 \`[100, 100, 90]\`：
-- \`ROW_NUMBER()\` → \`1, 2, 3\`（强行给唯一序号，**去重必用它**）
-- \`RANK()\` → \`1, 1, 3\`（并列第一后跳过第 2 名）
-- \`DENSE_RANK()\` → \`1, 1, 2\`（并列第一后不跳号）
-
----
-
-### Block 3 · 每日 30 分钟英文复盘
-> *"Whenever a client's event table has duplicate webhook deliveries, I wrap a \`ROW_NUMBER() OVER (PARTITION BY ticket_id ORDER BY created_at DESC)\` inside a CTE and filter \`WHERE rn = 1\` to snapshot the latest state cleanly."*`
+- **🧩 Bomie 映射**：LLM 预检返回合规 JSON；Webhook 多次推送 Campaign 状态变更时防止重复创建记录。
+- **⚠️ 坑点**：大模型经常自作聪明在 JSON 外包一层 \`\`\`json ... \`\`\`，直接 \`json.loads\` 必挂。
+- **🕒 降级预案**：Schema 只用手写 \`required_keys\` 校验，不学复杂第三方校验库。`
             ),
             makeSprintLesson(
-              'pysql-d6',
-              'Day 6 · 手写 20 题 Eval Harness + DataLemur 商业 SQL（3.5h 逐分钟教材）',
-              '用 eval_set.jsonl 跑出准确率与延迟对比表（A→B 数字），并完成 4 道真实商业分析 SQL。',
-              `## Day 6 学习目标
-这是你从“会写脚本”跃迁到 **“能和资深 AI 工程师平等对话”** 的关键一天：亲手写出一个 **20 题 Eval Harness**，把准确率从 v1 的低基线拉升到 v2 的 **85%–100%**，拿到简历上最硬核的 \`A → B\` 数字！
+              'pysql-d10',
+              'Day 10 · 手写完整 20 题 Eval Harness 回归评测套件（2h）',
+              '打通 Sierra / Anthropic 最看重的回归防线：读取 eval_set.jsonl、算 Pass Rate、延迟与导出 Badcases。',
+              `### 🎯 今日目标
+完成 \`day06/drill_06_eval_harness.py\`，跑出 v1 → v2 通过率对比与失败用例明细文件。
 
----
+### 📝 学习内容（120 分钟）
+1. **Python（80m）**：
+   - 读取 \`data/eval_set.jsonl\` 20 条评测集；
+   - 运行 \`predict_v1\`，统计通过率、总耗时，把所有 \`[FAIL]\` 用例写入 \`badcases_v1.json\`；
+   - 迭代出 \`predict_v2\`（参考 \`solutions/day06_eval_solution.py\`），验证通过率提升到 **85%–100%**（无回归）。
+2. **SQL（20m）**：复习窗口函数去重 + \`CASE WHEN\` 聚合。
+3. **英文复盘（20m）**：
+> *"I built an eval harness running over JSONL test cases to catch behavioral regressions after prompt changes, instead of relying on cherry-picked manual examples."*
 
-### Block 1 · 手写 Eval Harness：\`day06/drill_06_eval_harness.py\`（120 分钟）
-
-1. 先运行 \`drill_06_eval_harness.py\` 里的 \`predict_v1\`，观察它错在了哪些 Badcase 上；
-2. 编写主循环：逐条比对 \`(intent == expected_intent) and (urgency == expected_urgency)\`，记录 \`time.perf_counter()\` 总耗时，打印每条 \`[FAIL]\` 明细；
-3. 根据 Badcase 迭代出 \`predict_v2\`（完整参考解见 \`solutions/day06_eval_solution.py\`）：
-\`\`\`bash
-python3 solutions/day06_eval_solution.py
-# 输出示例: Eval Pass Rate: 20/20 (100.0%), total=0.04ms
-\`\`\`
-> **FDE 思维迁移**：真实项目里，把 \`predict_v2\` 换成你的 RAG + Prompt 版本，每天跑一遍 \`eval_set.jsonl\`，就能第一时间发现 Prompt 改动有没有造成回归（Regression）。
-
----
-
-### Block 2 · DataLemur 真实商业 SQL 冲刺（60 分钟）
-打开 **DataLemur**，按标签筛选 **TikTok / Amazon / Stripe** 的 Easy/Medium 题，限时做 4 道，强制自己严格按这 3 步写：
-1. 先用注释写清粒度（每行代表一个用户还是一个订单？）；
-2. 第一层 CTE 做过滤与去重；
-3. 主查询做聚合或窗口排名。
-
----
-
-### Block 3 · 每日 30 分钟英文复盘
-> *"Instead of eyeballing 3 cherry-picked examples, I wired a 20-case binary JSONL eval harness with latency tracking—catching slice regressions before they hit production and lifting pass rate from 35% to 100%."*`
+- **🧩 Bomie 映射**：Campaign 预检回归测试套件，直接联动你的 Bomie 双闭环 FDPM 故事！
+- **⚠️ 坑点**：离线 Eval 集只能防回归，不能 100% 代表线上真实分布漂移。
+- **🕒 降级预案**：测试用例可先跑 10 条，但 Harness 主循环、Pass Rate 统计与 Badcase 输出必须完整。`
             ),
             makeSprintLesson(
-              'pysql-d7',
-              'Day 7 · 限时双料 Mock + 2 分钟英文 Code Walkthrough 模板（3.5h）',
-              '闭卷完成 45 分钟 Python + 30 分钟 SQL 限时模拟，并用英文流畅讲解防御性设计与工程权衡。',
-              `## Day 7 学习目标
-把前 6 天的全部肌肉记忆压缩进一次**真正的面试模拟**，并背熟 2 分钟英文 **Code Walkthrough** 收尾话术。
+              'pysql-d11',
+              'Day 11 · 🛑 架构思考与缓冲日：异步队列、并发与 SQL 综合巩固（2h）',
+              '结合 System Design 思考：Eval 系统并发翻 10 倍怎么用队列扛住？巩固 Day 8–10 代码，不堆新语法。',
+              `### 🎯 今日目标
+消化前三天硬核知识（logging / Schema / 幂等 / Eval）；用架构思维串联工程脚本与 System Design。
 
----
+### 📝 学习内容（120 分钟）
+1. **架构思考与英文表达（50m）**：
+   - 思考题：*如果 Bomie 商户同时提交 1,000 个 Campaign 跑 Eval，同步脚本卡死怎么办？*
+   - 梳理答案：**API 先收请求入队列（Queue）返回 202 Accepted → Worker 异步消费 + 指数退避调 LLM + 幂等键写库 + Eval Harness 夜间批量回归**。
+2. **代码与 SQL 巩固（50m）**：重跑 Day 8–10 脚本，把任何模糊的行用注释用中文写透。
+3. **英文复盘（20m）**：用英文写下 5 句上述异步扩容思路。
 
-### Block 1 · 45 分钟 Python 闭卷 Mock
-新建 \`day07/final_mock.py\`，不看答案独立完成下面 3 个需求：
-1. 读取 \`data/tickets_dirty.json\`，过滤缺失 \`customer_id\`、空 \`text\` 或 \`latency_ms <= 0\` 的脏行，打印被隔离的脏工单 ID；
-2. 对有效工单调用分类函数（带 \`try/except\` JSON 兜底）；
-3. 用 \`collections.Counter\` 输出有效工单 \`channel\` 分布 Top 3。
+- **🕒 降级预案**：今天就是缓冲日，如果前几天有欠账，优先用来补齐 Day 9–10。`
+            ),
+            makeSprintLesson(
+              'pysql-d12',
+              'Day 12 · 综合端到端实战：读取 → 清洗 → 死信 → 对账 → Eval（2h）',
+              '不复制粘贴，把前 11 天的全部零件组装成一条完整的端到端数据与评测流水线。',
+              `### 🎯 今日目标
+独立写出一条完整的端到端脚本（复用 \`tickets_dirty.json\` + \`eval_set.jsonl\`）。
 
----
+### 📝 学习内容（120 分钟）
+1. **Python（80m）**：新建 \`day07/e2e_pipeline.py\`，串联 5 步：
+   1) \`logging\` 初始化 + 读取 \`tickets_dirty.json\`；
+   2) \`try/except\` 清洗并把坏数据隔离进死信列表；
+   3) \`set\` 对账找出孤儿 \`customer_id\`；
+   4) 调带重试的分类器（含 Markdown 围栏剥离）；
+   5) 对 \`eval_set.jsonl\` 跑回归评测并输出总报告 JSON。
+2. **SQL（20m）**：写一条完整 \`CTE + ROW_NUMBER() + LEFT JOIN\` 业务统计查询。
+3. **英文复盘（20m）**：练习串讲这 5 步流水线的设计动机。
 
-### Block 2 · 30 分钟 SQL 闭卷 Mock
-在 \`day07/mock_sql_runner.py\` 闭卷写出一条完整 SQL：
-- 先用 \`CTE + ROW_NUMBER()\` 对 \`tickets\` 按 \`ticket_id\` 去重（保留最新状态），同时过滤 \`latency_ms > 0\`；
-- 再 \`LEFT JOIN customers\`，统计每个 \`tier\` 的**有效工单总数**、**失败工单数**与**平均耗时**。
+- **🕒 降级预案**：实在卡住可复用自己写的 \`parse_positive_int\` 函数，但主流程必须自己手敲串通。`
+            ),
+            makeSprintLesson(
+              'pysql-d13',
+              'Day 13 · 闭卷双料 Mock + GitHub 作品集打包整理（2h）',
+              '限时闭卷写完清洗/对账/SQL 查询，并整理成带专业 README（含选型权衡）的 GitHub 迷你作品集。',
+              `### 🎯 今日目标
+完成闭卷 Mock，并产出一份可放进简历与面试展示的 GitHub 小型 Eval-Harness 项目。
 
----
+### 📝 学习内容（120 分钟）
+1. **闭卷 Mock（60m）**：
+   - Python（40m）：闭卷完成 \`day07/final_mock.py\`（读脏 JSON → 清洗 → Counter 统计 Top 3），报错时冷静读 Traceback 定位；
+   - SQL（20m）：闭卷写出 \`CTE + ROW_NUMBER 去重 + LEFT JOIN\` 统计各层级平均耗时。
+2. **GitHub 作品集打包（40m）**：
+   - 清理调试打印，写一份简洁专业的 \`README.md\`：说明模拟场景（Bomie Agent Campaign 预检与回归评测）、为什么设计死信队列、为什么只对 429/5xx 做指数退避、以及 \`eval_set.jsonl\` 跑出的 Pass Rate 提升结果。
+3. **英文复盘（20m）**：练习用 60 秒向面试官介绍这个 GitHub 小项目。
 
-### Block 3 · 2 分钟英文 Code Walkthrough 模板（面试杀招）
-写完代码后，面试官一定会说 *"Walk me through your code."*——直接套用这段结构化表达：
+- **⚠️ 坑点**：GitHub 仓库里只能放沙盒脱敏数据，绝不上传真实客户数据或 API Key！
+- **🕒 降级预案**：至少完成闭卷 Mock 并保存本地规范版 \`README.md\`。`
+            ),
+            makeSprintLesson(
+              'pysql-d14',
+              'Day 14 · 全套复盘 + 全真模拟面试 & 2 分钟英文 Walkthrough（2h）',
+              '打通脚本、技术权衡与 Bomie 双闭环故事；完成全真模拟问答并定稿个人速查小抄。',
+              `### 🎯 今日目标
+完成全套复盘，做到能不假思索回答高频技术追问，并用 2 分钟英文流畅完成 Code Walkthrough。
 
-> *"Let me walk you through how I structured this defensively.*
+### 📝 学习内容（120 分钟）
+1. **全真模拟面试（50m）**：回答面试官灵魂考题：
+   *"Walk me through how you would build an eval harness for merchant agent campaign submissions—and what happens when the API rate-limits or incoming data is dirty?"*
+2. **2 分钟英文 Code Walkthrough 终极模板（40m）**：
+> *"I'm not a full-time backend engineer, but I build defensive Python and SQL pipelines to validate agent deployments.*
 >
-> *First, I treat incoming enterprise JSON as untrusted—so I normalize types, use \`.get()\` fallbacks, and quarantine malformed rows into a dead-letter list instead of letting one poison record crash the batch.*
+> *First, I treat incoming enterprise JSON as untrusted—normalizing types, checking \`is None\` instead of falsy zero, and quarantining malformed rows into a dead-letter list with structured \`logging\`.*
 >
-> *Second, on the API boundary, I wrap calls with timeouts, exponential backoff for 429s, and strict \`json.loads\` schema validation so transient failures degrade gracefully.*
+> *Second, at the LLM boundary, I strip markdown fences, validate required JSON schema fields, enforce idempotency keys, and wrap calls in exponential backoff—strictly retrying transient 429s and 5xx timeouts while failing fast on 400s or 401s.*
 >
-> *Finally, on the SQL and verification side, I use CTEs plus \`ROW_NUMBER()\` to deduplicate event streams cleanly, and wire a binary JSONL eval harness so every iteration gives us a measurable pass-rate delta."*`
+> *Finally, I deduplicate event logs in SQL using \`CTE + ROW_NUMBER()\`, audit orphan records with \`LEFT JOIN ... WHERE IS NULL\`, and run a 20-case binary JSONL eval harness so every prompt change gives us a measurable pass-rate delta."*
+3. **14 天后延伸路线定调（30m）**：
+   - **主攻 FDPM（已达标！）**：每周刷 2 道 DataLemur Medium SQL + 复习 GitHub 小项目与小抄即可保持最佳手感；
+   - **进阶冲刺 FDE**：下一步在 90 天计划中补充真实 Webhook 签名验签、异步任务队列（Celery/BullMQ）与 MCP Server 实战。`
             ),
           ],
         },
@@ -862,5 +659,5 @@ python3 solutions/day06_eval_solution.py
     },
   ],
   published: true,
-  updatedAt: '2026-12-06T17:10:00Z',
+  updatedAt: '2026-12-06T20:45:00Z',
 };
