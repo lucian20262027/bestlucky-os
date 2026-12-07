@@ -348,7 +348,62 @@ except (ValueError, TypeError):
 | **context manager (\`with\`)** | 上下文管理器 | *"I wrap DB connections in a \`with\` block so they close safely."* |
 | **dead-letter list** | 死信隔离列表 | *"I quarantine malformed rows into a dead-letter list instead of crashing."* |
 | **exponential backoff** | 指数退避 | *"I retry transient 429s with exponential backoff, never 400s or 401s."* |
-| **idempotency** | 幂等性 | *"Retries and webhooks must be idempotent so we don't double-charge or duplicate tickets."* |`
+| **idempotency** | 幂等性 | *"Retries and webhooks must be idempotent so we don't double-charge or duplicate tickets."* |
+
+---
+
+## 🚀 进阶实战大全：顶级 AI Lab（OpenAI / Anthropic / Sierra / Palantir）FDE / FDPM / AI PM 技术口语表达库
+
+> **为什么这套表达能瞬间拉高面试官印象分？** 在顶级 AI Lab 面试或客户现场，工程师和招聘官最看重你能不能把**概率性 AI 系统的不确定性**，用精准的工程词汇拆解成**可落地的边界与业务权衡（Trade-offs）**。下面按 6 大实战场景整理，每条都可直接开口！
+
+### 一、数据排障与防崩工程（Data Audit & Defensive Pipelines）
+| 高级工程词汇 | 中文含义 | 面试 / 客户现场地道口语 |
+|---|---|---|
+| **schema drift** | 数据结构漂移 | *"Enterprise CRM exports always have schema drift—so I use \`.get()\` fallbacks and quarantine unexpected payloads."* |
+| **poison pill / poison record** | 毒丸记录（单条坏数据） | *"We isolate malformed rows into a dead-letter queue so one poison pill never crashes a 10,000-row batch."* |
+| **blast radius** | 故障爆炸半径 | *"Before rolling out to all 22 stores, we cap the blast radius with a 5% canary pilot and a hard kill switch."* |
+| **reconciliation** | 数据对账 | *"On Day 1, I run a \`LEFT JOIN ... WHERE IS NULL\` reconciliation to surface silent accounts and orphan records."* |
+| **fail-fast vs. graceful degradation** | 快速失败 vs 优雅降级 | *"We fail fast on 400/401 auth errors, but degrade gracefully to a human queue if an LLM call times out."* |
+
+### 二、RAG 与上下文工程（Context Engineering & Retrieval）
+| 高级工程词汇 | 中文含义 | 面试 / 客户现场地道口语 |
+|---|---|---|
+| **context rot / lost in the middle** | 上下文腐烂 / 中间遗忘 | *"Stuffing 50 pages into a prompt invites context rot—attention dilutes, latency spikes, and core rules get ignored."* |
+| **progressive disclosure** | 渐进式披露 | *"I treat the context window like scarce L1 cache and load only step-relevant tool schemas via progressive disclosure."* |
+| **grounding & attribution** | 事实锚定与溯源 | *"Every customer-facing answer must be grounded in retrieved docs with clickable citations—zero unverified claims."* |
+| **hybrid search (BM25 + dense)** | 混合检索（关键词+向量） | *"Pure vector search misses exact SKUs or error codes, so we pair dense embeddings with BM25 lexical matching."* |
+
+### 三、Agent 运行时、Harness 与工具调用（Agent Harness & Tooling）
+| 高级工程词汇 | 中文含义 | 面试 / 客户现场地道口语 |
+|---|---|---|
+| **agent harness** | Agent 运行时安全带 | *"The model is rarely the bottleneck anymore—the agent harness (state, tools, permissions, evals) sets the reliability floor."* |
+| **read-path vs. write-path** | 读路径 vs 写路径隔离 | *"I strictly separate read-only Q&A from state-changing write actions—never give an LLM raw write keys on Day 1."* |
+| **MCP (Model Context Protocol)** | 模型上下文协议 | *"Wrapping legacy ERP APIs as an MCP server gives our agent a standardized, permission-scoped plug instead of bespoke glue code."* |
+| **HITL (Human-in-the-Loop)** | 人工介入审批门 | *"High-stakes writes—like issuing refunds over \$100—always route through a low-friction HITL approval gate."* |
+
+### 四、Eval 评测、回归防护与飞轮（Evals & Quality Flywheel）
+| 高级工程词汇 | 中文含义 | 面试 / 客户现场地道口语 |
+|---|---|---|
+| **evals as AI unit tests** | Eval 是 AI 时代的单元测试 | *"Prompt engineering without evals is flying blind—evals are our CI/CD gate to catch silent regressions before merge."* |
+| **sliced golden set** | 分片黄金测试集 | *"An aggregate 85% score hides failures—we slice our golden set by intent, difficulty, and adversarial edge cases."* |
+| **judge calibration** | 裁判模型校准 | *"We never trust an LLM-as-a-judge blindly; we calibrate it against 50–100 human SME labels until agreement tops 85%."* |
+| **false-refusal rate** | 误拒率 | *"Overly aggressive guardrails spike our false-refusal rate and kill UX—we track safety and helpfulness side by side."* |
+| **offline eval ≠ online QA** | 离线评测 ≠ 线上质量 | *"Offline evals only guard against known regressions; we pair them with weekly SME audits of live traffic to feed the flywheel."* |
+
+### 五、延迟、吞吐与成本治理（Latency & Tokenomics）
+| 高级工程词汇 | 中文含义 | 面试 / 客户现场地道口语 |
+|---|---|---|
+| **TTFT (Time to First Token)** | 首字延迟 | *"For live voice or support chat, TTFT is the UX bottleneck—if TTFT spikes past 1.5s, users think the bot is dead."* |
+| **model routing / cascading** | 模型路由 / 级联降本 | *"Instead of sending every query to a frontier model, we route simple intents to a fast small model and escalate edge cases."* |
+| **prompt caching & Batch API** | 提示词缓存与批处理 | *"For overnight 10M-row backfills, shared prefix caching plus 50%-off Batch APIs cut our token bill by over 60%."* |
+| **thundering herd + jitter** | 惊群效应 + 随机抖动 | *"Naive retries cause a thundering herd that re-crashes the API—adding random jitter spreads the retry load safely."* |
+
+### 六、高情商技术沟通万能句式（跟工程师 vs 跟客户/高管）
+1. **向资深工程师对齐边界**：*"I'm not prescribing the implementation, I want to lock the contract: what's our failure mode if this upstream API times out?"*
+2. **向客户拆解模糊需求**：*"When you say 'we need a secure sandbox,' are we optimizing for tenant data isolation, PII redaction, or blocking outbound network calls?"*
+3. **推进可逆决策（Two-way door）**：*"This looks like a two-way door—let's ship a scoped MVP behind a feature flag to 5% of traffic and let telemetry settle the debate."*
+4. **突发线上事故双线汇报**：*"To the client: our safety check stopped bad data from corrupting records and we're patching it now. To engineering: here's the exact traceback, failing payload, and line hypothesis."*
+5. **万能串联诊断公式（被问 Agent 又慢又乱怎么排查）**：*"I'd triage across five layers in order: **TTFT** for latency, **context rot** for bloated memory, **guardrails** for rogue outputs, **idempotency** for safe tool retries, and **evals** to lock the fix into CI."*`
             ),
           ],
         },
@@ -1476,5 +1531,5 @@ flowchart LR
     },
   ],
   published: true,
-  updatedAt: '2026-12-06T22:25:00Z',
+  updatedAt: '2026-12-06T22:45:00Z',
 };
