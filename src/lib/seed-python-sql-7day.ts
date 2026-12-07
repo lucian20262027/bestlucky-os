@@ -8,6 +8,10 @@ function escapeHtml(s: string): string {
 function formatInline(s: string): string {
   let out = escapeHtml(s);
   out = out.replace(
+    /\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g,
+    '<a href="$2" target="_blank" rel="noopener noreferrer" style="color:#6E32F5;text-decoration:underline;font-weight:600;">$1</a>'
+  );
+  out = out.replace(
     /`([^`]+)`/g,
     '<code style="background:#F3F4F6;padding:1px 5px;border-radius:4px;font-size:12.5px;color:#4C1D95;">$1</code>'
   );
@@ -274,7 +278,32 @@ python3 day07/mock_sql_runner.py
 2. **看见满屏红字报错别慌，只看最后一行**：前面几十行都是调用路径，**最后一行才是真正原因**（例如 \`KeyError: 'status'\`）。
 3. **永远先确认终端在根目录**：如果报 \`No such file or directory\`，先执行 \`cd /Users/chenxingwang/.gemini/antigravity/scratch/fde-7day-sprint\`。
 4. **做完当天 ✅ Checkpoint 再进入下一天**。
-5. **定位边界**：GitHub 作品集是 **Bomie-style 模拟原型**，面试口头必须说明它不是 Bomie 线上生产代码。`
+5. **定位边界**：GitHub 作品集是 **Bomie-style 模拟原型**，面试口头必须说明它不是 Bomie 线上生产代码。
+
+### 四、🗺️ 14 天全景可视化路线图
+\`\`\`text
+Week 1（学会和脏数据打交道）
+  Day 1 list/dict + IS NULL  ──▶  Day 2 合法 0 陷阱  ──▶  Day 3 try/except  ──▶  Day 4 死信隔离 + Debug缓冲
+       │
+       ▼
+  Day 5 Set/LEFT JOIN 对账   ──▶  Day 6 API超时/状态码  ──▶  Day 7 退避+Jitter + ROW_NUMBER去重
+
+Week 2（AI 工程化与 FDPM 闭环交付）
+  Day 8 logging + LAG/索引   ──▶  Day 9 剥Markdown+幂等  ──▶  Day 10 20题 Eval Harness（+线上QA飞轮）
+       │
+       ▼
+  Day 11 异步队列架构缓冲    ──▶  Day 12 端到端5步串联   ──▶  Day 13 闭卷Mock+GitHub ──▶ Day 14 Walkthrough大考
+\`\`\`
+
+### 五、🎬 零基础急救视频与互动沙盒库（卡住直接点开看 10 分钟）
+- **Python 字典 (Day 1)**：[Corey Schafer: Python Dictionaries](https://www.youtube.com/watch?v=daefusXCwYo)
+- **异常处理 try/except (Day 3)**：[Corey Schafer: Using Try/Except Blocks](https://www.youtube.com/watch?v=NIWwJbo-9_8)
+- **JSON 读写与解析 (Day 4)**：[Corey Schafer: Working with JSON Data](https://www.youtube.com/watch?v=9N6a-VLBa2I)
+- **Requests 调 API (Day 6)**：[Corey Schafer: Python Requests Tutorial](https://www.youtube.com/watch?v=tb8gHvYlCF8)
+- **SQL 零安装闯关 (Day 1–5)**：[SQLBolt 交互式教程](https://sqlbolt.com/) ｜ **商业 SQL 刷题 (Day 10–14)**：[DataLemur](https://datalemur.com/)
+
+### 六、🆘 卡住超过 5 分钟？直接复制这段万能 AI 急救 Prompt
+> *"我是 0 基础转 FDPM 的学习者，下面这段代码报了错：[贴入最后 5 行 Traceback]。请不要直接替我重写全部代码，先用大白话告诉我哪一行出了什么问题，再给我一个最小修改提示。"*`
             ),
             makeSprintLesson(
               'pysql-d0-cheatsheet',
@@ -440,7 +469,16 @@ ORDER BY created_at DESC;
 - [ ] \`drill_01_python.py\` 跑出预期两行结果
 - [ ] 【完整版】亲手制造 \`KeyError\` 并看懂最后一行，随后恢复代码
 - [ ] \`mock_sql_runner.py\` 查出 \`customer_id IS NULL\` 的行
-- [ ] 大声朗读今日英文复盘 3 遍`
+- [ ] 大声朗读今日英文复盘 3 遍
+
+### 🔍 真实红字 Traceback 逐行解剖（看懂它就再也不怕报错）
+\`\`\`text
+Traceback (most recent call last):
+  File "day01/drill_01_python.py", line 14, in <module>   ◀── 第1步看这里：出错的文件和第 14 行
+    print(tickets[0]["missing_field"])                    ◀── 第2步看这里：具体是哪一句炸了
+KeyError: 'missing_field'                                 ◀── 第3步看这里（最核心）：字典里没有这个键！
+\`\`\`
+- **🎬 配套急救视频（9 分钟搞懂字典）**：[Corey Schafer: Python Dictionaries](https://www.youtube.com/watch?v=daefusXCwYo)`
             ),
             makeSprintLesson(
               'pysql-d2',
@@ -599,7 +637,18 @@ GROUP BY status;
 ### ✅ 今日验收 Checkpoint
 - [ ] \`parse_positive_int\` 5 个测试输入全部输出正确
 - [ ] 能口述为什么禁止写裸 \`except: pass\`
-- [ ] \`GROUP BY\` 聚合查询跑通 + 英文复盘口述`
+- [ ] \`GROUP BY\` 聚合查询跑通 + 英文复盘口述
+
+### 🖼️ \`try / except\` 安全气囊控制流图解
+\`\`\`text
+输入 val ("abc" / "100" / None)
+   │
+   ▼
+[ try: int(val) ]
+   ├── 成功 ("100") ──▶ 返回整数 100 ──▶ 放入 clean_records
+   └── 报错 (ValueError / TypeError) ──▶ 触发 [ except ] 气囊 ──▶ 返回 None ──▶ 放入 bad_rows 死信列表
+\`\`\`
+- **🎬 配套急救视频（10 分钟吃透异常处理）**：[Corey Schafer: Using Try/Except Blocks](https://www.youtube.com/watch?v=NIWwJbo-9_8)`
             ),
             makeSprintLesson(
               'pysql-d4',
@@ -711,7 +760,15 @@ HAVING COUNT(*) >= 2;
 ### ✅ 今日验收 Checkpoint
 - [ ] \`drill_02_dirty_json.py\` 输出 7 条干净 + 3 条死信
 - [ ] SQL \`CASE WHEN\` + \`HAVING\` + \`NULLIF\` 跑通
-- [ ] 【周末小复盘】重跑 Day 1–4 全部脚本，主动造 2 个错练习读 Traceback`
+- [ ] 【周末小复盘】重跑 Day 1–4 全部脚本，主动造 2 个错练习读 Traceback
+
+### 🖼️ 死信隔离（Dead-Letter Quarantine）分流示意图
+\`\`\`text
+data/tickets_dirty.json (10 条原始工单)
+   ├── 7 条字段齐全且 latency > 0  ──▶ clean_records (进入后续 API / SQL 流程)
+   └── 3 条缺失 cid / 空文本 / 负耗时 ──▶ bad_rows (记录 ticket_id + reason，不崩溃！)
+\`\`\`
+- **🎬 配套急救视频**：[Corey Schafer: Working with JSON Data](https://www.youtube.com/watch?v=9N6a-VLBa2I)`
             ),
             makeSprintLesson(
               'pysql-d5',
@@ -797,7 +854,22 @@ WHERE c.customer_id IS NULL;
 ### ✅ 今日验收 Checkpoint
 - [ ] \`drill_03_sets_counter.py\` 输出完全匹配
 - [ ] 两条 \`LEFT JOIN ... WHERE IS NULL\` SQL 跑通（记住条件不能写进 \`ON\`）
-- [ ] 能流利回答：大数据集下推给 SQL、小数据集/非结构化文本用 Python`
+- [ ] 能流利回答：大数据集下推给 SQL、小数据集/非结构化文本用 Python
+
+### 🖼️ The Big 4 SQL Joins 可视化速记图（再也不混淆 INNER vs LEFT JOIN）
+\`\`\`text
+   Table A (左表: customers)     Table B (右表: tickets)
+┌─────────────────────────┐   ┌─────────────────────────┐
+│ C-01 | Acme Retail      │   │ T-1001 | C-01 | open    │
+│ C-06 | GhostCorp (无单)  │   │ T-1011 | C-99 | failed  │
+└─────────────────────────┘   └─────────────────────────┘
+\`\`\`
+| Join 类型 | 左表 (A) 保留谁？ | 右表 (B) 保留谁？ | 匹配不上时怎么办？ |
+|---|---|---|---|
+| **INNER JOIN** | 只保留两边都有的 (\`C-01\`) | 只保留两边都有的 | 丢弃 \`C-06\` 和 \`C-99\` |
+| **LEFT JOIN** | **全部保留** (\`C-01, C-06\`) | 只保留匹配上的 | \`C-06\` 的工单列全部填 **\`NULL\`**（用 \`WHERE t.ticket_id IS NULL\` 精准抓出！） |
+
+- **🔗 互动练习直达**：[SQLBolt Lesson 6–7 (JOINs)](https://sqlbolt.com/)`
             ),
             makeSprintLesson(
               'pysql-d6',
@@ -886,7 +958,16 @@ GROUP BY c.tier;
 ### ✅ 今日验收 Checkpoint
 - [ ] 默写 LLM Payload 3 个核心字段（\`model\` / \`messages\` / \`temperature\`）及 \`temperature=0.0\` 局限
 - [ ] 默写 \`429/502/503\` vs \`400/401\` 重试边界
-- [ ] CTE + \`NULLIF\` SQL 跑通 + 英文复盘口述`
+- [ ] CTE + \`NULLIF\` SQL 跑通 + 英文复盘口述
+
+### 🖼️ HTTP 状态码分流决策树（面试必画）
+\`\`\`text
+requests.post(..., timeout=10)
+   ├── 200 OK           ──▶ json.loads() 解析结构化结果
+   ├── 429 / 502 / 503  ──▶ 瞬时限流/抖动 ──▶ ✅ 走指数退避 + Jitter 重试
+   └── 400 / 401 / 403  ──▶ 入参错/Key错  ──▶ ❌ 立即 Fail-Fast（绝不重试！）
+\`\`\`
+- **🎬 配套急救视频**：[Corey Schafer: Python Requests Tutorial](https://www.youtube.com/watch?v=tb8gHvYlCF8)`
             ),
             makeSprintLesson(
               'pysql-d7',
@@ -976,7 +1057,16 @@ WHERE rn = 1;
 ### ✅ 今日验收 Checkpoint & 半程复盘
 - [ ] \`drill_05_retry_timeout.py\` 多次运行都能看到退避日志或优雅 Fallback
 - [ ] \`ROW_NUMBER()\` SQL 跑通，\`T-1001\` 精确保留 \`14:30:00 resolved\`
-- [ ] 重跑 Day 1–7 全部脚本，把踩过的错写进错题本`
+- [ ] 重跑 Day 1–7 全部脚本，把踩过的错写进错题本
+
+### 🖼️ \`ROW_NUMBER()\` 窗口函数逐行变化过程（看得见的去重原理）
+\`\`\`text
+原表 tickets (T-1001 重复两条):              加了 ROW_NUMBER() OVER (PARTITION BY ticket_id ORDER BY created_at DESC):
+┌─────────┬──────────┬──────────────────┐    ┌─────────┬──────────┬──────────────────┬────┐
+│ T-1001  │ open     │ 2026-11-01 09:00 │ ─▶ │ T-1001  │ resolved │ 2026-11-01 14:30 │ 1  │ ◀── WHERE rn = 1 保留！
+│ T-1001  │ resolved │ 2026-11-01 14:30 │ ─▶ │ T-1001  │ open     │ 2026-11-01 09:00 │ 2  │ ◀── 丢弃
+└─────────┴──────────┴──────────────────┘    └─────────┴──────────┴──────────────────┴────┘
+\`\`\``
             ),
           ],
         },
@@ -1197,7 +1287,16 @@ print(f"v1 通过率: {passed}/{len(cases)} ({passed/len(cases)*100:.1f}%), 耗�
 
 ### ✅ 今日验收 Checkpoint
 - [ ] 生成 \`badcases_v1.json\` 并跑通 \`solutions/day06_eval_solution.py\`
-- [ ] 英文口述 Offline Eval vs Online Human QA 的互补关系`
+- [ ] 英文口述 Offline Eval vs Online Human QA 的互补关系
+
+### 🖼️ 离线 Eval + 线上 QA 双飞轮闭环（Sierra 核心思想）
+\`\`\`text
+改 Prompt / 换模型 ──▶ [离线 20题 Eval Harness] ──▶ Pass Rate 没跌？ ──▶ 灰度上线
+                             ▲                                               │
+                             │ 每周回流新 Badcase                             ▼
+                     [SME 人工标注] ◀── 抽样真实对话 ◀────────────── [线上生产流量]
+\`\`\`
+- **🔗 商业 SQL 实战刷题入口**：[DataLemur (选 Easy/Medium 商业题)](https://datalemur.com/)`
             ),
             makeSprintLesson(
               'pysql-d11',
@@ -1377,5 +1476,5 @@ flowchart LR
     },
   ],
   published: true,
-  updatedAt: '2026-12-06T22:00:00Z',
+  updatedAt: '2026-12-06T22:25:00Z',
 };
