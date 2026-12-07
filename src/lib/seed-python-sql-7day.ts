@@ -211,7 +211,19 @@ export const PYTHON_SQL_7DAY_COURSE: CourseSyllabus = {
 ### 每日固定节奏（120 分钟，在职也能坚持）
 - **60 min Python 实战**：只写防御性脚本与 Eval 逻辑，复用现有 \`fde-7day-sprint\` 脚手架；
 - **40 min SQL 实战**：SQLBolt 基础巩固 + 本地 \`data/fde_practice.db\` 真库查询；
-- **20 min 英文复盘**：每天背熟 1 句核心英文表达 + 记录当日踩坑点。
+- **20 min 英文复盘（含 PM 业务价值翻译）**：每天花 5 分钟把一个技术点翻译成业务影响（如死信隔离 = 保障系统可用性 Availability；指数退避 = 保护下游供应商限流配额）。
+
+### 🧠 关键联动：本训练与你的 Bomie 双闭环 FDPM 面试故事打通
+本 14 天产出的代码能力，**不是孤立刷题**，而是直接对应你打磨好的双闭环 Agent 交付故事：
+1. \`eval-harness\` 回归评测套件 → 对应 Sierra Agent 生命周期中的 \`conversation-driven regression-test suite\`；
+2. 脏数据清洗、死信隔离、对账脚本 → 对应 \`deployment-path-as-a-product\` 部署流水线内部校验；
+3. 幂等键、指数退避+Jitter、HTTP 错误码边界 → 对应 Agent 生产环境可靠性保障。
+> **面试串联金句**：*"In my Bomie dual-loop deployment story, the regression-eval suite I built works just like the JSONL eval harness in this project."*
+
+### ⚠️ 简历描述禁令（避免把自己写成后端 SDE）
+- ❌ **绝对不要写**：\`Proficient Python backend engineer / Full-stack developer\`
+- ✅ **标准简历 / GitHub 英文措辞**：
+  *"Built defensive Python & SQL pipelines for LLM-agent workflow validation: including data reconciliation, dead-letter isolation, exponential-backoff API calling, and a JSONL-based eval harness for regression testing of agent prompt changes."*
 
 ### 开营前 1 小时前置准备
 1. 打开本地沙盒目录：\`/Users/chenxingwang/.gemini/antigravity/scratch/fde-7day-sprint\`
@@ -405,6 +417,13 @@ HAVING COUNT(*) >= 2;
 3. **英文复盘（20m）**：
 > *"I quarantine malformed records into a dead-letter list with failure reasons instead of letting one bad record crash the whole batch."*
 
+> 💡 **细节注意 & 防除零铁律**：
+- **防整除截断**：分子乘以 \`100.0\`（浮点数），否则整数相除会被截断为 \`0\`；
+- **防除零崩溃（\`NULLIF\`）**：用 \`NULLIF(COUNT(*), 0)\` 包住分母，避免空数据集时直接报错：
+  \`COUNT(CASE WHEN status='failed' THEN 1 END) * 100.0 / NULLIF(COUNT(*), 0) AS failure_pct\`
+- **NULL 运算铁律**：任何涉及 \`NULL\` 的算术运算结果都是 \`NULL\`；判断空值必须用 \`IS NULL\`。
+> 👉 **面试官追问模拟**：*"How do you compute failure percentage safely in SQL without a division-by-zero crash?"*
+
 - **🧩 Bomie 映射**：把不合格 Campaign 归入死信列表；对执行耗时做 fast/normal/slow 分桶。
 - **⚠️ 坑点**：JSONL 文件每行是一个独立 JSON，不能直接整体 \`json.loads(text)\`。
 - **🕒 降级预案**：跳过部分 SQLBolt，保住本地 \`CASE WHEN\` 与 \`bad_rows\` 清洗。
@@ -439,6 +458,11 @@ WHERE c.customer_id IS NULL;
 3. **英文复盘（20m）**：
 > *"I use set operations in Python and \`LEFT JOIN ... WHERE IS NULL\` in SQL to surface silent customers and orphan records during a Day-1 data audit."*
 
+🤔 **FDPM 高频权衡思考题**：*什么时候把逻辑放进 Python 脚本，什么时候下推给 SQL？*
+- **下推给 SQL**：大数据集过滤、聚合、多表 Join（避免把几十万行原始数据拉进本地内存）；
+- **放在 Python**：非结构化文本处理、复杂多步业务逻辑、JSON 解析与 LLM API 调用。
+> 👉 **面试官追问模拟**：*"Why not pull all rows into Python and compute everything in-script? When do you push computation down to SQL?"*
+
 - **🧩 Bomie 映射**：对账“已签约商户” vs “实际提交 Campaign 商户”，揪出静默客户与孤儿数据。
 - **⚠️ 坑点**：\`LEFT JOIN\` 判断右表无匹配只能写 \`WHERE right.id IS NULL\`，不能放 \`ON\` 条件里。
 - **🕒 降级预案**：**今日内容全为核心必考，尽量不删减！**`
@@ -453,11 +477,22 @@ WHERE c.customer_id IS NULL;
 ### 📝 学习内容（120 分钟）
 1. **Python（60m）**：
    - 跑通 \`day04/drill_04_llm_classify.py\`，学习 \`requests.Session\` + \`timeout=10\` + \`resp.raise_for_status()\`；
+   - **看懂大模型 API 请求的标准 Payload 长相（Eval 场景务必设 \`temperature: 0.0\`）**：
+\`\`\`python
+payload = {
+    "model": "gpt-4o-mini",
+    "messages": [
+        {"role": "system", "content": "You are a compliance checker. Return JSON: {\\"is_safe\\": bool, \\"reason\\": str}."},
+        {"role": "user", "content": creator_script_text}
+    ],
+    "temperature": 0.0  # Eval 与分类场景设为 0，确保结果可复现
+}
+\`\`\`
    - **必背 HTTP 错误码重试边界表**：
      - ✅ **可重试（瞬时故障）**：\`429 Too Many Requests\`（限流）、\`502 / 503 / 504\`（网关/上游抖动）、\`Timeout\`
      - ❌ **绝不重试（越试越错）**：\`400 Bad Request\`（参数格式错）、\`401 / 403\`（API Key 错/无权限）、\`404\`
-2. **SQL（40m）**：用 \`WITH valid_tickets AS (...)\` 先过滤脏行，再 \`JOIN customers\` 算各 \`tier\` 失败率（注意 \`100.0 * ...\` 防整除截断）。
-3. **英文复盘（20m）**：*"I only retry transient 429s and 5xx timeouts—never 400s or 401s, which indicate broken payloads or auth."*
+2. **SQL（40m）**：用 \`WITH valid_tickets AS (...)\` 先过滤脏行，再 \`JOIN customers\` 算各 \`tier\` 失败率（注意 \`100.0 * ... / NULLIF(COUNT(*), 0)\`）。
+3. **英文复盘（20m）**：*"For classification and evals, I set \`temperature: 0.0\` for determinism, and I only retry transient 429s and 5xx timeouts—never 400s or 401s."*
 
 - **🧩 Bomie 映射**：调用 LLM 预检 API 检测违规词；分层统计不同等级商户 Campaign 失败率。
 - **⚠️ 坑点**：对 \`400/401\` 无脑重试会浪费额度甚至触发封号；大表场景下多个 CTE 可能带来物化开销。
@@ -482,6 +517,8 @@ for attempt in range(1, max_retries + 1):
         time.sleep(delay)
         delay *= 2
 \`\`\`
+   - **💡 面试高频补充：Exponential Backoff with Jitter（防惊群效应）**：单纯 \`delay *= 2\` 在高并发下会让所有失败客户端在**同一时刻**一起重试，瞬间把上游 API 再次打挂（**Thundering Herd 惊群效应**）。生产环境会加随机抖动（\`random.uniform(0, 0.2)\`）打散重试时间。
+   - 👉 **面试官追问模拟**：*"What is one major risk of naive exponential backoff without jitter?"*
 2. **SQL（40m）**：在 \`fde_practice.db\` 跑通 \`ROW_NUMBER()\` 去重（\`T-1001\` 有两条状态，取最新一条）：
 \`\`\`sql
 WITH ranked AS (
@@ -528,7 +565,8 @@ logging.info("Loaded %d raw tickets", len(tickets))
 logging.warning("Dead-letter row %s: missing customer_id", row.get("ticket_id"))
 \`\`\`
 2. **SQL（40m）**：在 \`orders\` 表练习 \`LAG()\` 算每个客户相邻两笔订单金额变化；背熟 \`[100, 100, 90]\` 下 \`ROW_NUMBER(1,2,3)\` vs \`RANK(1,1,3)\` vs \`DENSE_RANK(1,1,2)\`。
-3. **英文复盘（20m）**：口述为什么生产脚本用 \`logging\`（分级过滤、带时间戳、可接入监控）而不是 \`print\`。
+   - **🚀 SQL 慢查询防身术（10m 性能意识）**：如果客户表有 100 万行查得很慢，第一反应是用 \`EXPLAIN QUERY PLAN\` 看是不是走了全表扫描（Full Table Scan），并推动工程团队在高频过滤列（如 \`customer_id, status\`）加**复合索引（Composite Index）**。
+3. **英文复盘（20m）**：口述为什么生产脚本用 \`logging\` 而不是 \`print\`，以及 *"When a query drags, my first instinct is to check for a Full Table Scan and add a composite index on high-frequency filter columns."*
 
 - **🧩 Bomie 映射**：对比商户相邻两次 Campaign 耗时/预算变化；把清洗日志接入告警看板。
 - **🕒 降级预案**：\`LAG\` 可选学，\`logging\` 概念看懂并跑通示例即可。`
@@ -541,16 +579,23 @@ logging.warning("Dead-letter row %s: missing customer_id", row.get("ticket_id"))
 处理 LLM 输出的脏 Markdown 包裹并做轻量 Schema 校验；深刻理解**幂等性（Idempotency）**在 Agent 部署中的作用。
 
 ### 📝 学习内容（120 分钟）
-1. **Python（60m）**：手写一个剥离 \`\`\`json\`\`\` 围栏 + 必填字段校验函数：
+1. **Python（60m）**：手写一个剥离 \`\`\`json\`\`\` 围栏 + 必填字段校验函数（**兼容 Python 3.8 及以下写法**，避免 \`removeprefix\` 报错）：
 \`\`\`python
 def parse_llm_json(raw_text: str, required_keys: set[str]) -> dict:
-    cleaned = raw_text.strip().removeprefix("\`\`\`json").removeprefix("\`\`\`").removesuffix("\`\`\`").strip()
-    obj = json.loads(cleaned)
+    cleaned = raw_text.strip()
+    if cleaned.startswith("\`\`\`json"):
+        cleaned = cleaned[7:]
+    elif cleaned.startswith("\`\`\`"):
+        cleaned = cleaned[3:]
+    if cleaned.endswith("\`\`\`"):
+        cleaned = cleaned[:-3]
+    obj = json.loads(cleaned.strip())
     if not required_keys.issubset(obj.keys()):
         raise ValueError(f"Missing keys: {required_keys - obj.keys()}")
     return obj
 \`\`\`
-   - **幂等性概念**：给每次请求带 \`idempotency_key\`（如 \`ticket_id + prompt_version\`），确保重试或 Webhook 重复推送时**不会重复扣费或重复建单**。
+   - **幂等性实操模式（Idempotency Key）**：每次外发 API 或处理 Webhook 时附带 \`idempotency_key = f"{ticket_id}:{prompt_version}"\`，确保重复推送或重试时**不会重复扣费或重复建单**。
+   - 👉 **面试官追问模拟**：*"What happens if you don't enforce idempotency keys on webhook retries?"*
 2. **SQL（40m）**：综合写一条 \`CTE + ROW_NUMBER()\` 查询（去重后统计每个客户最近一次工单状态）。
 3. **英文复盘（20m）**：*"To make retries and webhooks safe, I enforce idempotency keys and strip markdown fences before validating required JSON schema fields."*
 
@@ -573,6 +618,10 @@ def parse_llm_json(raw_text: str, required_keys: set[str]) -> dict:
 2. **SQL（20m）**：复习窗口函数去重 + \`CASE WHEN\` 聚合。
 3. **英文复盘（20m）**：
 > *"I built an eval harness running over JSONL test cases to catch behavioral regressions after prompt changes, instead of relying on cherry-picked manual examples."*
+
+🧠 **Agent 生产级核心边界（面试必考，防踩坑）**：
+- **离线 Eval Harness ≠ 线上生产质量**：离线 JSONL 评测只是**回归防线（Regression Guardrail）**，用来保证改 Prompt / 换模型时不退化；它无法替代**线上真实流量抽样 + 人工 SME QA 标注**。两者必须配合：线上 QA 发现的新 Badcase 每周回流进离线 \`eval_set.jsonl\`，形成 Sierra 式的持续飞轮。
+- 👉 **面试官追问模拟**：*"If your offline eval harness gets 100% pass-rate, does that guarantee great production agent performance? Why or why not?"*
 
 - **🧩 Bomie 映射**：Campaign 预检回归测试套件，直接联动你的 Bomie 双闭环 FDPM 故事！
 - **⚠️ 坑点**：离线 Eval 集只能防回归，不能 100% 代表线上真实分布漂移。
@@ -624,8 +673,14 @@ def parse_llm_json(raw_text: str, required_keys: set[str]) -> dict:
 1. **闭卷 Mock（60m）**：
    - Python（40m）：闭卷完成 \`day07/final_mock.py\`（读脏 JSON → 清洗 → Counter 统计 Top 3），报错时冷静读 Traceback 定位；
    - SQL（20m）：闭卷写出 \`CTE + ROW_NUMBER 去重 + LEFT JOIN\` 统计各层级平均耗时。
-2. **GitHub 作品集打包（40m）**：
-   - 清理调试打印，写一份简洁专业的 \`README.md\`：说明模拟场景（Bomie Agent Campaign 预检与回归评测）、为什么设计死信队列、为什么只对 429/5xx 做指数退避、以及 \`eval_set.jsonl\` 跑出的 Pass Rate 提升结果。
+2. **GitHub 作品集打包（40m，突出 FDPM 业务视角而非纯 SDE）**：
+   - **README 第一部分：Business & Product Motivation（放最前面）**：写清模拟 Bomie 异构商户 Agent 部署校验的业务动机——*如何在不产生回归的前提下验证 Prompt 变更、隔离脏输入、并在上线前审计客户数据质量*；
+   - **附一张 Mermaid 架构图**（面试投屏杀器）：
+\`\`\`
+[Dirty JSON] -> [Dead-Letter Quarantine] -> [LLM API + Backoff/Jitter + Fence Strip] -> [SQL Dedup (ROW_NUMBER)] -> [20-Case Eval Harness]
+\`\`\`
+   - **README 第二部分：Technical Implementation**：再简述各模块作用与选型权衡。
+   - 👉 **面试官追问模拟**：*"What product problem were you trying to solve when building this eval harness project?"*
 3. **英文复盘（20m）**：练习用 60 秒向面试官介绍这个 GitHub 小项目。
 
 - **⚠️ 坑点**：GitHub 仓库里只能放沙盒脱敏数据，绝不上传真实客户数据或 API Key！
@@ -639,17 +694,27 @@ def parse_llm_json(raw_text: str, required_keys: set[str]) -> dict:
 完成全套复盘，做到能不假思索回答高频技术追问，并用 2 分钟英文流畅完成 Code Walkthrough。
 
 ### 📝 学习内容（120 分钟）
-1. **全真模拟面试（50m）**：回答面试官灵魂考题：
-   *"Walk me through how you would build an eval harness for merchant agent campaign submissions—and what happens when the API rate-limits or incoming data is dirty?"*
-2. **2 分钟英文 Code Walkthrough 终极模板（40m）**：
+1. **全真模拟面试（50m）**：回答两道核心串联题：
+   - **Q1**：*"Walk me through how you would build an eval harness for merchant agent campaign submissions—and what happens when the API rate-limits or incoming data is dirty?"*
+   - **Q2（Bomie 双闭环联动）**：*"Imagine you are deploying an agent workflow for heterogeneous enterprise customers (like Bomie's coffee-shop / beauty-salon merchants). How do you combine this eval-harness approach with your two-loop deployment-path-as-a-product delivery pipeline?"*
+2. **2 分钟英文 Code Walkthrough 终极模板（含业务 Impact）**：
 > *"I'm not a full-time backend engineer, but I build defensive Python and SQL pipelines to validate agent deployments.*
 >
 > *First, I treat incoming enterprise JSON as untrusted—normalizing types, checking \`is None\` instead of falsy zero, and quarantining malformed rows into a dead-letter list with structured \`logging\`.*
 >
-> *Second, at the LLM boundary, I strip markdown fences, validate required JSON schema fields, enforce idempotency keys, and wrap calls in exponential backoff—strictly retrying transient 429s and 5xx timeouts while failing fast on 400s or 401s.*
+> *Second, at the LLM boundary, I strip markdown fences, validate required JSON schema fields, enforce idempotency keys, and wrap calls in exponential backoff with jitter—strictly retrying transient 429s and 5xx timeouts while failing fast on 400s or 401s.*
 >
-> *Finally, I deduplicate event logs in SQL using \`CTE + ROW_NUMBER()\`, audit orphan records with \`LEFT JOIN ... WHERE IS NULL\`, and run a 20-case binary JSONL eval harness so every prompt change gives us a measurable pass-rate delta."*
-3. **14 天后延伸路线定调（30m）**：
+> *Finally, I deduplicate event logs in SQL using \`CTE + ROW_NUMBER()\`, audit orphan records with \`LEFT JOIN ... WHERE IS NULL\`, and run a 20-case binary JSONL eval harness. In business terms, this defensive pipeline directly accelerates deployment velocity—cutting creator Time-to-Value by ~30% while keeping production rollouts safe."*
+3. **附录：FDPM Python/SQL 高频面试追问 8 题自测（训练后必用英文口述）**：
+   1. Why not use bare \`except: pass\`? What bad things could happen?
+   2. What risk comes with naive exponential backoff without jitter?
+   3. When should you retry an API call, and what errors should you never retry?
+   4. 100% pass-rate on offline eval harness: can you trust it for full-production roll-out? Why?
+   5. When processing a dataset: would you compute metrics in Python or push work down to SQL?
+   6. What is an idempotency key, and why is it critical for webhook / retry scenarios?
+   7. How do you avoid a division-by-zero crash when calculating failure-rate percentage in SQL?
+   8. How do you diagnose a slow SQL query and handle unexpected \`NULL\`s after a \`LEFT JOIN\`?
+4. **14 天后延伸路线定调（30m）**：
    - **主攻 FDPM（已达标！）**：每周刷 2 道 DataLemur Medium SQL + 复习 GitHub 小项目与小抄即可保持最佳手感；
    - **进阶冲刺 FDE**：下一步在 90 天计划中补充真实 Webhook 签名验签、异步任务队列（Celery/BullMQ）与 MCP Server 实战。`
             ),
@@ -659,5 +724,5 @@ def parse_llm_json(raw_text: str, required_keys: set[str]) -> dict:
     },
   ],
   published: true,
-  updatedAt: '2026-12-06T20:45:00Z',
+  updatedAt: '2026-12-06T21:00:00Z',
 };
