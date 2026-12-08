@@ -1070,10 +1070,10 @@ On the flip side, pure delivery teams often get trapped building one-off custom 
 
 export const BOMIE_MASTER_FOLLOWUPS_LESSON = {
   id: 'self-intro-bomie-master-followups',
-  title: 'Bomie Master Pitch & 9 High-Priority Follow-Ups',
+  title: 'Bomie Master Pitch & 15 High-Priority Follow-Ups',
   kind: 'lesson' as const,
   summary:
-    'SF Mission District + 北美首个 + 双侧价值 + Deployment-Path-as-a-Product 实操示例 + 退出全职原因 + 6 大高频深挖追问英文口语全集。',
+    'SF Mission + 北美首个 + Deployment-Path-as-a-Product + Vegas 咖啡店 vs 美容院差异 + 双边冷启动/达人挖掘 + 规模化 GTM + Unit Economics & 防刷单英文口语全集。',
   completed: false,
   published: true,
   content: `## 1. Main Pitch (~65s): Tell Me About Bomie (SF Mission + North America's First + Two-Sided Impact)
@@ -1138,7 +1138,30 @@ export const BOMIE_MASTER_FOLLOWUPS_LESSON = {
   > "Zero fine-tuning! Local promos and FTC rules change weekly. Frontier models with structured context, deterministic JSON schema validation, and a regression eval harness let us adapt to a new store's voice in hours instead of weeks—at a fraction of the cost."
 
 - **Q9 (Customizing vs Productizing) — *"How did you decide what to customize vs build into core?"***
-  > "I use a **Rule of Three**. On Store 1, I configure a lightweight vertical template—like beauty-salon keywords vs. café promos—to unblock value fast. I only promote a capability into core once it appears across **three or more deployments**, which is how FTC pre-checks and tracked QR attribution graduated into core primitives."`,
+  > "I use a **Rule of Three**. On Store 1, I configure a lightweight vertical template—like beauty-salon keywords vs. café promos—to unblock value fast. I only promote a capability into core once it appears across **three or more deployments**, which is how FTC pre-checks and tracked QR attribution graduated into core primitives."
+
+---
+
+## 6. Deep-Dive Marketplace, GTM & Economics Follow-Ups (Q10–Q15)
+
+- **Q10 (Vegas Café vs. Beauty Salon) — *"Biggest challenge in Vegas café, what did you learn, and what changed for beauty salons?"*** (~75s)
+  > "The biggest challenge wasn't AI—it was the **'blank-page' problem plus dashboard allergy**. Café owners couldn't write briefs and creators missed FTC disclosures. So we shifted to structured brief templates, automated FTC pre-checks, and **tracked QR vouchers** at the register—cutting creator TTV by **~30%**. Expanding to **beauty salons in Berkeley & San Jose** changed three things: (1) higher medical/FTC compliance stakes (added stricter **HITL** review), (2) longer booking attribution (register QR → **appointment booking codes**), while (3) the **core harness stayed identical**—we just swapped the vertical config!"
+
+- **Q11 (Two-Sided Cold Start) — *"How did you get both merchants and creators?"*** (~65s)
+  > "Rule #1: **hyper-local density over broad reach** (5 cafés + 15 creators within 2 miles). Merchants: pure founder walk-ins with a zero-risk wedge (*'Stop paying \$5k to agencies—put one QR voucher at the register'*), scaling via word-of-mouth to **22 stores**. Creators: leaned on my TikTok background to source local micro-creators who stayed for **clarity** (ready-to-film 30s scripts) and **speed** (**Stripe milestone payouts**), scaling to **48 creators**—with every completed campaign's videos acting as social proof for the store next door."
+
+- **Q12 (Tactical Creator Acquisition) — *"How specifically did you get the creators?"*** (~55s)
+  > "(1) **Geo-tag & hashtag mining** for 1k–25k nano/micro-creators already posting \`#lasvegascafe\`, \`#berkeleyfoodie\`, \`#sanjosebeauty\`; (2) **Zero-BS outreach**: free hero drink/service + 30s AI script + guaranteed Stripe payout upon verification; (3) **Campus density (UC Berkeley) & creator group-chat referrals** once the first 5 creators got paid cleanly."
+
+- **Q13 (Scalable GTM) — *"Scalable GTM plan when manual work isn't enough?"*** (~65s)
+  > "Merchants: (1) **self-serve vertical onboarding** configs (launch in 10 min without an FDE on-site); (2) **POS & SMB partnerships** (Square, Toast, Mindbody); (3) **proof-driven local outbound** (*'The café 2 blocks away drove 40 QR redemptions Friday'*). Creators: **automated geo-tag/engagement scoring pipeline** + **two-sided referral bounty** where creators earn bonuses for bringing their favorite local café/salon onto Bomie."
+
+- **Q14 (Creator Mining Pipeline) — *"How does your creator mining pipeline work?"*** (~60s)
+  > "Three stages: (1) Ingest public local hashtags/geo-pins within 5 miles into normalized JSON; (2) **Deterministic Python/SQL filtering** *before spending a single LLM token*—strip bots, inactive 30d accounts, deduplicate across tags, and rank by **comment-to-view ratio** (looking for *'Where is this?!'* local intent); (3) Fast **LLM fit-scoring (\`temperature=0.0\`)** on last 5 captions to score vertical vibe and generate a personalized outreach hook."
+
+- **Q15 (Unit Economics & Anti-Fraud) — *"How do you count unit economics, and prevent fake traffic?"***
+  > **Unit Economics (~50s):** Against a \$3k–\$5k/mo agency, a Bomie micro-campaign runs ~\$150–\$300 with a **15–20% take rate**. Because deterministic pre-filtering + prompt caching keeps LLM/infra COGS **well under \$1/campaign**, gross margin stays **80%+**, paying back CAC in **1–2 repeat campaigns**.
+  > **Anti-Fraud (~55s):** Three-layer defense: (1) **Pre-match anomaly detection** (20k views with 2 comments / emoji pods / off-city audience); (2) **Escrow + milestone-gated Stripe payouts** with a cooling window (prevents post-cashout-delete); (3) **Closed-loop offline QR redemptions** at the register—bots can fake views, not physical customers buying a latte!"`,
   contentHtml: `<div style="background:#FFFFFF;border:1px solid #E5E7EB;border-radius:14px;padding:20px 22px;">
 <h2 style="margin:0 0 10px;font-size:18px;font-weight:700;color:#111827;">1. Main Pitch (~65s): Tell Me About Bomie (SF Mission + North America's First)</h2>
 <div style="margin:12px 0;padding:16px 20px;border-left:4px solid #6E32F5;background:#F8F6FF;border-radius:0 12px 12px 0;">
@@ -1167,6 +1190,15 @@ export const BOMIE_MASTER_FOLLOWUPS_LESSON = {
 <li style="margin:6px 0;"><strong>Q7 (Capability Atrophy):</strong> Zero-dashboard friction—<strong>tracked QR vouchers</strong> at the register proved direct walk-in foot traffic, making adoption self-sustaining.</li>
 <li style="margin:6px 0;"><strong>Q8 (Prompt/RAG vs Fine-tune):</strong> Zero fine-tuning—weekly promo/FTC changes make structured context + schema validation + evals faster and cheaper than baking weights.</li>
 <li style="margin:6px 0;"><strong>Q9 (Customizing vs Productizing):</strong> <strong>Rule of Three</strong>—vertical configs on Store 1, promote to core primitives once seen across 3+ deployments.</li>
+</ul>
+<h2 style="margin:18px 0 8px;font-size:17px;font-weight:700;color:#111827;">6. Deep-Dive Marketplace, GTM &amp; Economics Follow-Ups (Q10–Q15)</h2>
+<ul style="margin:8px 0;padding-left:20px;list-style:disc;line-height:1.7;color:#1F2430;">
+<li style="margin:6px 0;"><strong>Q10 (Vegas Café vs. Beauty Salon):</strong> Vegas challenge = blank-page problem + dashboard allergy → solved with structured briefs, FTC pre-checks &amp; register QR vouchers (TTV <strong>-30%</strong>). Salons changed 3 things: stricter medical/FTC <strong>HITL</strong> guardrails, register QR → <strong>appointment booking codes</strong>, while the <strong>core harness stayed identical</strong>.</li>
+<li style="margin:6px 0;"><strong>Q11 (Two-Sided Cold Start):</strong> Hyper-local density (5 cafés + 15 creators within 2 miles). Merchants via founder walk-ins + zero-risk QR wedge (<strong>22 stores</strong>); creators via TikTok micro-creator sourcing + ready-to-film 30s scripts &amp; fast Stripe payouts (<strong>48 creators</strong>).</li>
+<li style="margin:6px 0;"><strong>Q12 (Tactical Creator Acquisition):</strong> (1) Geo-tag &amp; hashtag mining (<code>#lasvegascafe</code>, <code>#berkeleyfoodie</code>, <code>#sanjosebeauty</code>, 1k–25k followers); (2) Zero-BS pitch (free hero item + 30s AI script + guaranteed Stripe payout); (3) UC Berkeley campus density &amp; group-chat referrals.</li>
+<li style="margin:6px 0;"><strong>Q13 (Scalable GTM):</strong> Merchants: self-serve vertical configs (10-min launch) + POS partnerships (<strong>Square, Toast, Mindbody</strong>) + QR proof-driven local outbound. Creators: automated geo-tag scoring pipeline + two-sided referral bounty (creators pitch favorite local stores).</li>
+<li style="margin:6px 0;"><strong>Q14 (Creator Mining Pipeline):</strong> (1) Ingest 5-mile geo/hashtag metadata → (2) Deterministic Python/SQL filter <em>before LLM tokens</em> (rank by comment-to-view &amp; <em>"Where is this?!"</em> intent) → (3) Fast LLM fit-score (<code>temp=0.0</code>) + personalized outreach hook.</li>
+<li style="margin:6px 0;"><strong>Q15 (Unit Economics &amp; Anti-Fraud):</strong> <strong>Economics:</strong> ~\$150–\$300 micro-campaign vs \$5k agency; 15–20% take rate; &lt;\$1 AI COGS → <strong>80%+ gross margin</strong>, 1–2 campaign CAC payback. <strong>Anti-Fraud:</strong> Pre-match bot anomaly checks + milestone-gated Stripe escrow with cooling window + physical register <strong>QR redemptions</strong>.</li>
 </ul>
 </div>`,
 };
@@ -1207,13 +1239,25 @@ function injectWhyFdeLesson(selfIntro: CourseSyllabus): CourseSyllabus {
     });
   }
 
-  // 2. Inject Bomie Master Pitch & Follow-Ups into About Bomie and TikTok (or fallback to Company Culture Fit)
-  const hasBomieMaster = nextModules.some((m) =>
+  // 2. Inject or upgrade Bomie Master Pitch & Follow-Ups in About Bomie and TikTok (or fallback to Company Culture Fit)
+  const existingBomieMaster = nextModules.some((m) =>
     m.subSections.some((sub) =>
       sub.lessons.some((l) => l.id === BOMIE_MASTER_FOLLOWUPS_LESSON.id)
     )
   );
-  if (!hasBomieMaster) {
+  if (existingBomieMaster) {
+    nextModules = nextModules.map((m) => ({
+      ...m,
+      subSections: m.subSections.map((sub) => ({
+        ...sub,
+        lessons: sub.lessons.map((l) =>
+          l.id === BOMIE_MASTER_FOLLOWUPS_LESSON.id && !l.content?.includes('Q15')
+            ? BOMIE_MASTER_FOLLOWUPS_LESSON
+            : l
+        ),
+      })),
+    }));
+  } else {
     let injectedBomie = false;
     nextModules = nextModules.map((m) => {
       if (
