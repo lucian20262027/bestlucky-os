@@ -1068,10 +1068,116 @@ On the flip side, pure delivery teams often get trapped building one-off custom 
 </div>`,
 };
 
+export const BOMIE_MASTER_FOLLOWUPS_LESSON = {
+  id: 'self-intro-bomie-master-followups',
+  title: 'Bomie Master Pitch & 9 High-Priority Follow-Ups',
+  kind: 'lesson' as const,
+  summary:
+    'SF Mission District + 北美首个 + 双侧价值 + Deployment-Path-as-a-Product 实操示例 + 退出全职原因 + 6 大高频深挖追问英文口语全集。',
+  completed: false,
+  published: true,
+  content: `## 1. Main Pitch (~65s): Tell Me About Bomie (SF Mission + North America's First + Two-Sided Impact)
+
+> "Yeah, absolutely! Bomie is **North America's first** AI-powered marketplace connecting local businesses with local creators—think of a café owner right in the **Mission District** just typing, *'I need three local creators this Friday to shoot videos for our new orange latte.'* Bomie turns that messy intent into a structured campaign brief, matches the right creators, and coordinates the whole collaboration end-to-end.
+>
+> Now, here's the key lesson from day one: **SMB owners don't want another dashboard to log into—they want foot traffic and an outcome!** So instead of just throwing software over the fence, we went **forward-deployed**. I embedded directly inside a café in Las Vegas first—mapping their real workflow, working backwards from customer turnout, and wiring the guardrails and evals around their actual constraints.
+>
+> Once we nailed that first live deployment, we **codified the deployment playbook**—standardizing discovery, schema checks, and eval regression gates—and scaled across **22 stores and 48 creators** in Berkeley and San Jose, and beyond across multiple cities.
+>
+> That delivered a **two-sided win**: for creators, it cut Time-to-Value by **~30%**; for merchants, it turned weeks of messy DM back-and-forth into a **turnkey, single-afternoon campaign launch**—and most importantly, it proved our **deployment-path-as-a-product** architecture could generalize across completely different SMB verticals, from cafés to beauty salons, without rebuilding the core stack each time."
+
+---
+
+## 2. Follow-Up 1: *"You mentioned 'deployment-path-as-a-product.' What does that actually look like in practice?"* (~55s)
+
+> "Great question! Most teams treat field deployment like ad-hoc consulting—every new customer gets a messy one-off hack. **Deployment-path-as-a-product** means treating the *onboarding and validation workflow itself* as versioned, reusable software.
+>
+> Here's a concrete example from Bomie: when I embedded in that first Las Vegas café, I manually noticed creators kept missing FTC disclosures and café owners wrote vague briefs. Instead of fixing that manually for every store, I codified those lessons into **three reusable primitives**: a structured brief schema, an automated FTC compliance pre-check, and a regression eval harness.
+>
+> So when we expanded from cafés to **beauty salons in Berkeley and San Jose**, we didn't rebuild from scratch—we just swapped the vertical config template, ran our eval suite against salon edge cases, and got a brand-new store live in an afternoon."
+
+---
+
+## 3. Follow-Up 2: *"Why aren't you continuing Bomie full-time?"* (~65s)
+
+> "Bomie is an AI Commerce OS I built to connect neighborhood businesses—like local cafés or salons—with local micro-creators. Think of a coffee shop owner who just wants three creators to film their new seasonal latte this Friday, without paying $5,000 to an agency. Bomie handles the matching, 30-second video scripts, FTC compliance checks, Stripe milestone payouts, and tracked QR vouchers for walk-in traffic.
+>
+> As for stepping back from active mobile app development: I'll be completely honest—building a consumer AI wrapper as a solo bootstrapped founder right now is brutal. Every three weeks, OpenAI or Anthropic ships something that eats half your roadmap before breakfast.
+>
+> What Bomie did give me was clarity on where I'm at my best: sitting with real users, figuring out where AI actually breaks in messy workflows, and building evals and guardrails that make it reliable.
+>
+> Now I want to bring that founder ownership to a team operating at massive scale—where the moat isn't a clever prompt, it's distribution, data, and deep workflow integration."
+
+---
+
+## 4. Follow-Up 3: *"What led you to take a deployment-led approach?"*
+
+> "Honestly, two things forced that conviction—**the reality of enterprise adoption** and **the speed of frontier models**.
+>
+> First, we learned fast—even from our early self-serve experiments—that shipping a working app doesn't equal adoption. Busy merchants don't have time to configure AI workflows; you have to meet them inside their real operations, earn trust on a high-signal use case, and prevent **capability atrophy** from day one.
+>
+> Second, frontier models got good enough that one builder could embed on-site, prototype and eval-harden a workflow in **days instead of quarters**, and then push those field-proven patterns straight back into the core platform. Those two forces created a flywheel: field deployments gave us our sharpest GTM wedge, and the core product got smarter with every vertical we onboarded."
+
+---
+
+## 5. High-Priority Technical & Product Follow-Ups (Q4–Q9)
+
+- **Q4 (Evals & Quality) — *"How did you verify briefs and FTC checks didn't regress?"***
+  > "I never trusted 'vibes' on 3 sample outputs! I built a **binary JSONL eval harness** from real merchant and creator edge cases. Every time I tweaked a prompt or swapped a model, I ran the full suite with \`temperature=0.0\` to catch silent regressions before shipping, and paired that with weekly manual spot-checks on live campaigns to feed new badcases back in—cutting creator Time-to-Value by **~30%** without letting compliance slip."
+
+- **Q5 (Write-Path Safety) — *"What if the LLM misfires on Stripe payouts or FTC rules?"***
+  > "Never let an LLM touch a raw write path directly! In Bomie, the AI handled the *read and prep* layer—drafting briefs and flagging FTC risks. **Stripe milestone payouts** were strictly deterministic: gated behind verified deliverable state checks, idempotency keys so a retry never double-pays, and human-in-the-loop approval on any flagged edge case."
+
+- **Q6 (Dirty Data) — *"What was the messiest real-world failure you hit?"***
+  > "Messy, unpredictable inputs! Merchants pasted half-baked notes with missing fields, or creators submitted inconsistent deliverables. So I shifted to defensive ingestion: isolating malformed rows into a **dead-letter queue** with failure reasons instead of crashing the batch, and using \`ROW_NUMBER()\` deduplication so duplicate webhook updates never corrupted campaign state."
+
+- **Q7 (Capability Atrophy) — *"How did you prevent Day-2 drop-off?"***
+  > "Zero-dashboard friction and closed-loop proof! Café owners care about bodies walking through the door. Tying Bomie to **tracked QR vouchers** at the register and automated milestone notifications proved real foot traffic tied directly to Friday's latte videos—making adoption self-sustaining."
+
+- **Q8 (Prompt/RAG vs Fine-tune) — *"Did you fine-tune a custom model?"***
+  > "Zero fine-tuning! Local promos and FTC rules change weekly. Frontier models with structured context, deterministic JSON schema validation, and a regression eval harness let us adapt to a new store's voice in hours instead of weeks—at a fraction of the cost."
+
+- **Q9 (Customizing vs Productizing) — *"How did you decide what to customize vs build into core?"***
+  > "I use a **Rule of Three**. On Store 1, I configure a lightweight vertical template—like beauty-salon keywords vs. café promos—to unblock value fast. I only promote a capability into core once it appears across **three or more deployments**, which is how FTC pre-checks and tracked QR attribution graduated into core primitives."`,
+  contentHtml: `<div style="background:#FFFFFF;border:1px solid #E5E7EB;border-radius:14px;padding:20px 22px;">
+<h2 style="margin:0 0 10px;font-size:18px;font-weight:700;color:#111827;">1. Main Pitch (~65s): Tell Me About Bomie (SF Mission + North America's First)</h2>
+<div style="margin:12px 0;padding:16px 20px;border-left:4px solid #6E32F5;background:#F8F6FF;border-radius:0 12px 12px 0;">
+<p style="margin:6px 0;line-height:1.75;color:#1F2430;">"Yeah, absolutely! Bomie is <strong>North America's first</strong> AI-powered marketplace connecting local businesses with local creators—think of a café owner right in the <strong>Mission District</strong> just typing, <em>'I need three local creators this Friday to shoot videos for our new orange latte.'</em> Bomie turns that messy intent into a structured campaign brief, matches the right creators, and coordinates the whole collaboration end-to-end.</p>
+<p style="margin:6px 0;line-height:1.75;color:#1F2430;">Now, here's the key lesson from day one: <strong>SMB owners don't want another dashboard to log into—they want foot traffic and an outcome!</strong> So instead of just throwing software over the fence, we went <strong>forward-deployed</strong>. I embedded directly inside a café in Las Vegas first—mapping their real workflow, working backwards from customer turnout, and wiring the guardrails and evals around their actual constraints.</p>
+<p style="margin:6px 0;line-height:1.75;color:#1F2430;">Once we nailed that first live deployment, we <strong>codified the deployment playbook</strong>—standardizing discovery, schema checks, and eval regression gates—and scaled across <strong>22 stores and 48 creators</strong> in Berkeley and San Jose, and beyond across multiple cities.</p>
+<p style="margin:6px 0;line-height:1.75;color:#1F2430;">That delivered a <strong>two-sided win</strong>: for creators, it cut Time-to-Value by <strong>~30%</strong>; for merchants, it turned weeks of messy DM back-and-forth into a <strong>turnkey, single-afternoon campaign launch</strong>—and most importantly, it proved our <strong>deployment-path-as-a-product</strong> architecture could generalize across completely different SMB verticals, from cafés to beauty salons, without rebuilding the core stack each time."</p>
+</div>
+<h2 style="margin:18px 0 8px;font-size:17px;font-weight:700;color:#111827;">2. Follow-Up 1: What does "deployment-path-as-a-product" look like in practice? (~55s)</h2>
+<div style="margin:10px 0;padding:14px 18px;border:1px solid #E5E7EB;background:#FAFAFA;border-radius:10px;">
+<p style="margin:6px 0;line-height:1.7;color:#1F2430;">"Great question! Most teams treat field deployment like ad-hoc consulting—every new customer gets a messy one-off hack. <strong>Deployment-path-as-a-product</strong> means treating the <em>onboarding and validation workflow itself</em> as versioned, reusable software. When I embedded in that first Las Vegas café, I noticed creators kept missing FTC disclosures and café owners wrote vague briefs. Instead of fixing that manually for every store, I codified those lessons into <strong>three reusable primitives</strong>: a structured brief schema, an automated FTC compliance pre-check, and a regression eval harness. So when we expanded from cafés to <strong>beauty salons in Berkeley and San Jose</strong>, we just swapped the vertical config template, ran our eval suite against salon edge cases, and got a brand-new store live in an afternoon."</p>
+</div>
+<h2 style="margin:18px 0 8px;font-size:17px;font-weight:700;color:#111827;">3. Follow-Up 2: Why aren't you continuing Bomie full-time? (~65s)</h2>
+<div style="margin:10px 0;padding:14px 18px;border:1px solid #E5E7EB;background:#FAFAFA;border-radius:10px;">
+<p style="margin:6px 0;line-height:1.7;color:#1F2430;">"Bomie is an AI Commerce OS I built to connect neighborhood businesses—like local cafés or salons—with local micro-creators... As for stepping back from active mobile app development: I'll be completely honest—building a consumer AI wrapper as a solo bootstrapped founder right now is brutal. Every three weeks, OpenAI or Anthropic ships something that eats half your roadmap before breakfast. What Bomie did give me was clarity on where I'm at my best: sitting with real users, figuring out where AI actually breaks in messy workflows, and building evals and guardrails that make it reliable. Now I want to bring that founder ownership to a team operating at massive scale—where the moat isn't a clever prompt, it's distribution, data, and deep workflow integration."</p>
+</div>
+<h2 style="margin:18px 0 8px;font-size:17px;font-weight:700;color:#111827;">4. Follow-Up 3: What led you to take a deployment-led approach?</h2>
+<div style="margin:10px 0;padding:14px 18px;border:1px solid #E5E7EB;background:#FAFAFA;border-radius:10px;">
+<p style="margin:6px 0;line-height:1.7;color:#1F2430;">"Honestly, two things forced that conviction—<strong>the reality of enterprise adoption</strong> and <strong>the speed of frontier models</strong>. First, shipping a working app doesn't equal adoption; you have to meet busy merchants inside their real ops and prevent <strong>capability atrophy</strong> from day one. Second, frontier models got good enough that one builder could embed on-site, prototype and eval-harden a workflow in <strong>days instead of quarters</strong>, and push field-proven patterns straight back into core."</p>
+</div>
+<h2 style="margin:18px 0 8px;font-size:17px;font-weight:700;color:#111827;">5. High-Priority Technical &amp; Product Follow-Ups (Q4–Q9)</h2>
+<ul style="margin:8px 0;padding-left:20px;list-style:disc;line-height:1.7;color:#1F2430;">
+<li style="margin:6px 0;"><strong>Q4 (Evals &amp; Quality):</strong> Binary JSONL eval harness with <code>temperature=0.0</code> + weekly SME spot-checks feeding new badcases back in → cut creator TTV by <strong>~30%</strong> without compliance slips.</li>
+<li style="margin:6px 0;"><strong>Q5 (Write-Path Safety):</strong> Strictly separate read/prep AI from deterministic <strong>Stripe milestone payouts</strong> gated behind state checks, idempotency keys, and HITL approval.</li>
+<li style="margin:6px 0;"><strong>Q6 (Dirty Data):</strong> Defensive ingestion with dead-letter queues + <code>ROW_NUMBER()</code> deduplication on webhook updates.</li>
+<li style="margin:6px 0;"><strong>Q7 (Capability Atrophy):</strong> Zero-dashboard friction—<strong>tracked QR vouchers</strong> at the register proved direct walk-in foot traffic, making adoption self-sustaining.</li>
+<li style="margin:6px 0;"><strong>Q8 (Prompt/RAG vs Fine-tune):</strong> Zero fine-tuning—weekly promo/FTC changes make structured context + schema validation + evals faster and cheaper than baking weights.</li>
+<li style="margin:6px 0;"><strong>Q9 (Customizing vs Productizing):</strong> <strong>Rule of Three</strong>—vertical configs on Store 1, promote to core primitives once seen across 3+ deployments.</li>
+</ul>
+</div>`,
+};
+
 function injectWhyFdeLesson(selfIntro: CourseSyllabus): CourseSyllabus {
-  const lessonsToInject = [WHY_FDE_LESSON, WHY_FDPM_LESSON].filter(
+  let nextModules = selfIntro.modules;
+
+  // 1. Inject Why FDE? & Why FDPM? into Company Culture Fit module
+  const cultureLessons = [WHY_FDE_LESSON, WHY_FDPM_LESSON].filter(
     (target) =>
-      !selfIntro.modules.some((m) =>
+      !nextModules.some((m) =>
         m.subSections.some((sub) =>
           sub.lessons.some(
             (l) =>
@@ -1081,31 +1187,72 @@ function injectWhyFdeLesson(selfIntro: CourseSyllabus): CourseSyllabus {
         )
       )
   );
-  if (lessonsToInject.length === 0) {
-    return selfIntro;
+  if (cultureLessons.length > 0) {
+    let injected = false;
+    nextModules = nextModules.map((m) => {
+      if (
+        !injected &&
+        (m.id === 'self-intro-mod-2' || m.title.includes('Company Culture Fit')) &&
+        m.subSections.length > 0
+      ) {
+        injected = true;
+        return {
+          ...m,
+          subSections: m.subSections.map((sub, idx) =>
+            idx === 0 ? { ...sub, lessons: [...sub.lessons, ...cultureLessons] } : sub
+          ),
+        };
+      }
+      return m;
+    });
   }
 
-  let injected = false;
-  const nextModules = selfIntro.modules.map((m) => {
-    if (
-      !injected &&
-      (m.id === 'self-intro-mod-2' || m.title.includes('Company Culture Fit'))
-    ) {
-      injected = true;
-      if (m.subSections.length > 0) {
-        const nextSubs = m.subSections.map((sub, idx) =>
-          idx === 0
-            ? { ...sub, lessons: [...sub.lessons, ...lessonsToInject] }
-            : sub
-        );
-        return { ...m, subSections: nextSubs };
+  // 2. Inject Bomie Master Pitch & Follow-Ups into About Bomie and TikTok (or fallback to Company Culture Fit)
+  const hasBomieMaster = nextModules.some((m) =>
+    m.subSections.some((sub) =>
+      sub.lessons.some((l) => l.id === BOMIE_MASTER_FOLLOWUPS_LESSON.id)
+    )
+  );
+  if (!hasBomieMaster) {
+    let injectedBomie = false;
+    nextModules = nextModules.map((m) => {
+      if (
+        !injectedBomie &&
+        (m.title.includes('About Bomie') || m.title.includes('Bomie')) &&
+        m.subSections.length > 0
+      ) {
+        injectedBomie = true;
+        return {
+          ...m,
+          subSections: m.subSections.map((sub, idx) =>
+            idx === 0
+              ? { ...sub, lessons: [...sub.lessons, BOMIE_MASTER_FOLLOWUPS_LESSON] }
+              : sub
+          ),
+        };
       }
+      return m;
+    });
+    if (!injectedBomie) {
+      nextModules = nextModules.map((m) => {
+        if (
+          !injectedBomie &&
+          (m.id === 'self-intro-mod-2' || m.title.includes('Company Culture Fit')) &&
+          m.subSections.length > 0
+        ) {
+          injectedBomie = true;
+          return {
+            ...m,
+            subSections: m.subSections.map((sub, idx) =>
+              idx === 0
+                ? { ...sub, lessons: [...sub.lessons, BOMIE_MASTER_FOLLOWUPS_LESSON] }
+                : sub
+            ),
+          };
+        }
+        return m;
+      });
     }
-    return m;
-  });
-
-  if (!injected) {
-    return selfIntro;
   }
 
   return {
