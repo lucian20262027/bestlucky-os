@@ -954,6 +954,70 @@ export function pruneSplitModulesFromSuccessStories(course: CourseSyllabus): Cou
 
 const SELF_INTRO_MIGRATION_CUTOFF_MS = Date.parse("2026-12-03T00:00:00.000Z");
 
+export const MASTER_SELF_INTRO_2V_LESSON = {
+  id: 'self-intro-master-2-versions',
+  title: 'Master Self-Intro (2 Final Versions: AI Lab vs. Big Tech PM)',
+  kind: 'lesson' as const,
+  summary:
+    '2-Metric Diet 终极瘦身版自我介绍（~55s）：Version 1 通杀 OpenAI/Anthropic/Sierra/Palantir 的 FDPM·FDE·AI PM；Version 2 通杀 Meta/Google/Stripe 核心 PM。',
+  completed: false,
+  published: true,
+  content: `## 核心设计原则（2-Metric Diet + 零未核实数字）
+- 每版仅保留 **3 个最硬的核实数字**（约 **50–55 秒**），让面试官轻松记住重点。
+- 55 秒开场不报 \`22/48\`，改用 *"across multiple West Coast cities and verticals—from cafés to beauty salons"*；若追问具体体量，再用 ***"22 live store deployments and 48 vetted creators"*** 接住。
+
+---
+
+### Version 1 — AI Lab Master Intro (FDPM · FDE · AI PM 通杀, ~55s)
+
+> "Hi [Name], great to meet you—thanks for making time today!
+>
+> I'm Lucian, an AI product leader and founder with a CS and MBA background—which mostly means I speak both **'model latency and evals'** and **'why does this matter to the P&L.'**
+>
+> Most recently, I built **BOMIE**, **North America's first** AI Commerce OS connecting local businesses with micro-creators. I went forward-deployed from day one—embedding in a Las Vegas café first, then codifying our discovery, FTC compliance guardrails, and regression evals into a **deployment-path-as-a-product** playbook. That let us expand across multiple West Coast cities and verticals—from cafés to beauty salons—cutting creator Time-to-Value by **30%** and turning weeks of merchant back-and-forth into a single-afternoon launch.
+>
+> Before that, at **TikTok Shop** in Seattle, I led merchant analytics driving **\\$240M in incremental GMV**, and shipped production AI tools—like a GenAI Ads Assistant and a support agent that safely automated **28% of Tier-1 tickets**. Earlier, I also founded and scaled my own B2B commerce platform.
+>
+> I'm energized by high-agency teams where you're sitting with a customer on Monday and shipping production fixes with engineering by Friday—hopefully without breaking prod on Thursday! That's why this **[FDPM / FDE / AI PM]** role at **[Company]** feels like such a natural fit."
+
+---
+
+### Version 2 — Big Tech Core PM Intro (Growth · Marketplace · Monetization, ~55s)
+
+> "Hi [Name], great to meet you—thanks for making time today!
+>
+> I'm Lucian, a product leader and former founder with a CS and MBA background, and **8+ years** of scaling marketplaces, growth funnels, and platform trust.
+>
+> Most recently, I built **BOMIE**, **North America's first** AI-powered local creator marketplace—expanding from a Las Vegas pilot across multiple West Coast cities. To solve two-sided trust and attribution without relying on vanity views, I paired **Stripe milestone escrow** and automated FTC compliance checks with **tracked QR vouchers** tying short-form videos directly to walk-in store revenue.
+>
+> Before that, at **TikTok Shop** in Seattle, I worked hands-on with SQL analysis and experiment readouts—leading merchant analytics behind **\\$240M in incremental GMV**, lifting Shopify onboarding from **43% to 67%**, and shipping production AI support tools safely at scale. Earlier, I also founded my own B2B commerce platform.
+>
+> I thrive where experimentation, marketplace economics, and cross-functional trade-offs meet scale—which is why **[Team/Role]** at **[Company]** really stood out to me."`,
+  contentHtml: `<div style="background:#FFFFFF;border:1px solid #E5E7EB;border-radius:14px;padding:20px 22px;">
+<h2 style="margin:0 0 10px;font-size:17px;font-weight:700;color:#111827;">核心设计原则（2-Metric Diet + 零未核实数字）</h2>
+<ul style="margin:6px 0 14px;padding-left:20px;list-style:disc;line-height:1.65;color:#374151;">
+<li>每版仅保留 <strong>3 个最硬的核实数字</strong>（约 <strong>50–55 秒</strong>），避免信息过载。</li>
+<li>55 秒开场不报 <code>22/48</code>，改用 <em>"across multiple West Coast cities and verticals"</em>；若追问体量，再用 <strong>"22 live store deployments and 48 vetted creators"</strong> 接住。</li>
+</ul>
+<h3 style="margin:16px 0 8px;font-size:16.5px;font-weight:700;color:#4C1D95;">Version 1 — AI Lab Master Intro (FDPM · FDE · AI PM 通杀, ~55s)</h3>
+<div style="margin:10px 0 16px;padding:16px 20px;border-left:4px solid #6E32F5;background:#F8F6FF;border-radius:0 12px 12px 0;">
+<p style="margin:6px 0;line-height:1.75;color:#1F2430;">"Hi [Name], great to meet you—thanks for making time today!</p>
+<p style="margin:6px 0;line-height:1.75;color:#1F2430;">I'm Lucian, an AI product leader and founder with a CS and MBA background—which mostly means I speak both <strong>'model latency and evals'</strong> and <strong>'why does this matter to the P&amp;L.'</strong></p>
+<p style="margin:6px 0;line-height:1.75;color:#1F2430;">Most recently, I built <strong>BOMIE</strong>, <strong>North America's first</strong> AI Commerce OS connecting local businesses with micro-creators. I went forward-deployed from day one—embedding in a Las Vegas café first, then codifying our discovery, FTC compliance guardrails, and regression evals into a <strong>deployment-path-as-a-product</strong> playbook. That let us expand across multiple West Coast cities and verticals—from cafés to beauty salons—cutting creator Time-to-Value by <strong>30%</strong> and turning weeks of merchant back-and-forth into a single-afternoon launch.</p>
+<p style="margin:6px 0;line-height:1.75;color:#1F2430;">Before that, at <strong>TikTok Shop</strong> in Seattle, I led merchant analytics driving <strong>$240M in incremental GMV</strong>, and shipped production AI tools—like a GenAI Ads Assistant and a support agent that safely automated <strong>28% of Tier-1 tickets</strong>. Earlier, I also founded and scaled my own B2B commerce platform.</p>
+<p style="margin:6px 0;line-height:1.75;color:#1F2430;">I'm energized by high-agency teams where you're sitting with a customer on Monday and shipping production fixes with engineering by Friday—hopefully without breaking prod on Thursday! That's why this <strong>[FDPM / FDE / AI PM]</strong> role at <strong>[Company]</strong> feels like such a natural fit."</p>
+</div>
+<h3 style="margin:16px 0 8px;font-size:16.5px;font-weight:700;color:#111827;">Version 2 — Big Tech Core PM Intro (Growth · Marketplace · Monetization, ~55s)</h3>
+<div style="margin:10px 0;padding:16px 20px;border-left:4px solid #111827;background:#FAFAFA;border-radius:0 12px 12px 0;">
+<p style="margin:6px 0;line-height:1.75;color:#1F2430;">"Hi [Name], great to meet you—thanks for making time today!</p>
+<p style="margin:6px 0;line-height:1.75;color:#1F2430;">I'm Lucian, a product leader and former founder with a CS and MBA background, and <strong>8+ years</strong> of scaling marketplaces, growth funnels, and platform trust.</p>
+<p style="margin:6px 0;line-height:1.75;color:#1F2430;">Most recently, I built <strong>BOMIE</strong>, <strong>North America's first</strong> AI-powered local creator marketplace—expanding from a Las Vegas pilot across multiple West Coast cities. To solve two-sided trust and attribution without relying on vanity views, I paired <strong>Stripe milestone escrow</strong> and automated FTC compliance checks with <strong>tracked QR vouchers</strong> tying short-form videos directly to walk-in store revenue.</p>
+<p style="margin:6px 0;line-height:1.75;color:#1F2430;">Before that, at <strong>TikTok Shop</strong> in Seattle, I worked hands-on with SQL analysis and experiment readouts—leading merchant analytics behind <strong>$240M in incremental GMV</strong>, lifting Shopify onboarding from <strong>43% to 67%</strong>, and shipping production AI support tools safely at scale. Earlier, I also founded my own B2B commerce platform.</p>
+<p style="margin:6px 0;line-height:1.75;color:#1F2430;">I thrive where experimentation, marketplace economics, and cross-functional trade-offs meet scale—which is why <strong>[Team/Role]</strong> at <strong>[Company]</strong> really stood out to me."</p>
+</div>
+</div>`,
+};
+
 export const WHY_FDE_LESSON = {
   id: 'self-intro-why-fde',
   title: 'Why FDE?',
@@ -1174,6 +1238,34 @@ function injectWhyFdeLesson(selfIntro: CourseSyllabus): CourseSyllabus {
         return m;
       });
     }
+  }
+
+  // 3. Inject Master Self-Intro (2 Final Versions) into Module 1 (self-intro-mod-1)
+  const hasMaster2V = nextModules.some((m) =>
+    m.subSections.some((sub) =>
+      sub.lessons.some((l) => l.id === MASTER_SELF_INTRO_2V_LESSON.id)
+    )
+  );
+  if (!hasMaster2V) {
+    let injectedIntro = false;
+    nextModules = nextModules.map((m) => {
+      if (
+        !injectedIntro &&
+        (m.id === 'self-intro-mod-1' || m.title.includes('Self Intro Narrative')) &&
+        m.subSections.length > 0
+      ) {
+        injectedIntro = true;
+        return {
+          ...m,
+          subSections: m.subSections.map((sub, idx) =>
+            idx === 0
+              ? { ...sub, lessons: [MASTER_SELF_INTRO_2V_LESSON, ...sub.lessons] }
+              : sub
+          ),
+        };
+      }
+      return m;
+    });
   }
 
   return {
