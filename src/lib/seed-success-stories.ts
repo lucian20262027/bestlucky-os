@@ -1042,11 +1042,11 @@ export const WHY_ROLE_MASTER_4V_LESSON = {
 > Building Bomie hands-on—shipping RAG pipelines, MCP tools, and eval harnesses myself—taught me how to collapse both worlds into **one accountable owner**: sitting in the room with the customer to ship an eval-backed fix in days, and **codifying** what worked in the field straight back into repeatable core product primitives."
 
 ### Closer B — Why AI PM?
-> "...And **AI PM** is where I can turn that builder reflex into massive distribution leverage. Traditional software is deterministic, so PMs manage feature checklists; AI products are **probabilistic**, so the real craft is designing **eval harnesses, latency/cost cascades, and human-in-the-loop guardrails** that make frontier models reliable in messy real-world workflows. That's the exact muscle I built shipping Bomie and TikTok's GenAI tools—and I want to scale it across **[Company]**'s platform."
+> "...And **AI PM** is where I can turn that builder reflex into massive distribution leverage. With traditional software, you ship a feature and it either works or it breaks. With AI, you're wrestling with **probabilistic behavior** every day—so the real craft is designing **eval harnesses, latency/cost cascades, and human-in-the-loop guardrails** that actually hold up in the wild. That's the exact muscle I built shipping Bomie and TikTok's GenAI tools—and I want to scale it across **[Company]**'s platform."
 
 ### Closer C — Why Ops / Strategy & Ops?
-> "...And that's exactly why I'm excited about **Ops** here. The generic PM market is oversupplied right now, while the highest-leverage Ops leaders today operate like **systems architects**—replacing manual ticket queues and tribal knowledge with automated agents, clean telemetry, and tight SLAs. Whether clearing a 100K-ticket crisis backlog at TikTok or automating SMB campaigns at Bomie, I don't just manage manual processes—I build **scalable operational engines** that compound every week."`,
-  contentHtml: `<!-- role-3closers-v2 --><div style="background:#FFFFFF;border:1px solid #E5E7EB;border-radius:14px;padding:20px 22px;">
+> "...And that's exactly why I'm excited about **Ops** here. Anyone can manage a manual checklist—what teams actually need right now are Ops leaders who think like **systems architects**: turning tribal knowledge and messy backlogs into automated agents, clean telemetry, and tight SLAs. Whether clearing a 100K-ticket crisis backlog at TikTok or automating SMB campaigns at Bomie, I don't just manage manual processes—I build **scalable operational engines** that compound every week."`,
+  contentHtml: `<!-- role-3closers-v3 --><div style="background:#FFFFFF;border:1px solid #E5E7EB;border-radius:14px;padding:20px 22px;">
 <h2 style="margin:0 0 10px;font-size:17px;font-weight:700;color:#4C1D95;">🧱 Shared Base Conviction (~25s — 三个赛道统一背诵)</h2>
 <div style="margin:10px 0 18px;padding:16px 20px;border-left:4px solid #6E32F5;background:#F8F6FF;border-radius:0 12px 12px 0;">
 <p style="margin:6px 0;line-height:1.75;color:#1F2430;">"Honestly, I believe the next generation of product and operations looks fundamentally different—most outcomes will be delivered through <strong>scalable, agentic systems</strong> rather than manual workflows.</p>
@@ -1060,11 +1060,11 @@ export const WHY_ROLE_MASTER_4V_LESSON = {
 </div>
 <div style="margin:10px 0;padding:14px 18px;border:1px solid #E5E7EB;background:#FAFAFA;border-radius:10px;">
 <div style="font-size:14.5px;font-weight:700;color:#4C1D95;margin-bottom:6px;">Closer B — Why AI PM?</div>
-<p style="margin:0;line-height:1.7;color:#1F2430;">"...And <strong>AI PM</strong> is where I can turn that builder reflex into massive distribution leverage. Traditional software is deterministic, so PMs manage feature checklists; AI products are <strong>probabilistic</strong>, so the real craft is designing <strong>eval harnesses, latency/cost cascades, and human-in-the-loop guardrails</strong> that make frontier models reliable in messy real-world workflows. That's the exact muscle I built shipping Bomie and TikTok's GenAI tools—and I want to scale it across <strong>[Company]</strong>'s platform."</p>
+<p style="margin:0;line-height:1.7;color:#1F2430;">"...And <strong>AI PM</strong> is where I can turn that builder reflex into massive distribution leverage. With traditional software, you ship a feature and it either works or it breaks. With AI, you're wrestling with <strong>probabilistic behavior</strong> every day—so the real craft is designing <strong>eval harnesses, latency/cost cascades, and human-in-the-loop guardrails</strong> that actually hold up in the wild. That's the exact muscle I built shipping Bomie and TikTok's GenAI tools—and I want to scale it across <strong>[Company]</strong>'s platform."</p>
 </div>
 <div style="margin:10px 0;padding:14px 18px;border:1px solid #E5E7EB;background:#FAFAFA;border-radius:10px;">
 <div style="font-size:14.5px;font-weight:700;color:#4C1D95;margin-bottom:6px;">Closer C — Why Ops / Strategy &amp; Ops?</div>
-<p style="margin:0;line-height:1.7;color:#1F2430;">"...And that's exactly why I'm excited about <strong>Ops</strong> here. The generic PM market is oversupplied right now, while the highest-leverage Ops leaders today operate like <strong>systems architects</strong>—replacing manual ticket queues and tribal knowledge with automated agents, clean telemetry, and tight SLAs. Whether clearing a 100K-ticket crisis backlog at TikTok or automating SMB campaigns at Bomie, I don't just manage manual processes—I build <strong>scalable operational engines</strong> that compound every week."</p>
+<p style="margin:0;line-height:1.7;color:#1F2430;">"...And that's exactly why I'm excited about <strong>Ops</strong> here. Anyone can manage a manual checklist—what teams actually need right now are Ops leaders who think like <strong>systems architects</strong>: turning tribal knowledge and messy backlogs into automated agents, clean telemetry, and tight SLAs. Whether clearing a 100K-ticket crisis backlog at TikTok or automating SMB campaigns at Bomie, I don't just manage manual processes—I build <strong>scalable operational engines</strong> that compound every week."</p>
 </div>
 </div>`,
 };
@@ -1242,7 +1242,7 @@ function injectWhyFdeLesson(selfIntro: CourseSyllabus): CourseSyllabus {
             : sub.title,
         lessons: sub.lessons.map((l) =>
           l.id === WHY_ROLE_MASTER_4V_LESSON.id &&
-          !l.contentHtml?.includes('<!-- role-3closers-v2 -->')
+          !l.contentHtml?.includes('<!-- role-3closers-v3 -->')
             ? WHY_ROLE_MASTER_4V_LESSON
             : l
         ),
