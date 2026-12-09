@@ -1248,10 +1248,13 @@ function injectWhyFdeLesson(selfIntro: CourseSyllabus): CourseSyllabus {
   );
   if (!hasMaster2V) {
     let injectedIntro = false;
-    nextModules = nextModules.map((m) => {
+    nextModules = nextModules.map((m, modIdx) => {
       if (
         !injectedIntro &&
-        (m.id === 'self-intro-mod-1' || m.title.includes('Self Intro Narrative')) &&
+        (modIdx === 0 ||
+          m.id === 'self-intro-mod-1' ||
+          m.title.toLowerCase().includes('self-intro') ||
+          m.title.includes('Self Intro')) &&
         m.subSections.length > 0
       ) {
         injectedIntro = true;
