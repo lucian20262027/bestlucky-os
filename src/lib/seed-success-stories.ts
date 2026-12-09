@@ -1020,13 +1020,13 @@ export const MASTER_SELF_INTRO_2V_LESSON = {
 
 export const WHY_ROLE_MASTER_4V_LESSON = {
   id: 'self-intro-why-role-master-4v',
-  title: 'Why [Company] & Role? (1 Shared Base + 4 Closers)',
+  title: 'Why [Company] & Role? (1 Shared Base + 3 Closers)',
   kind: 'lesson' as const,
   summary:
-    '只背 1 段 25s 通用信念基底，按岗位 1 秒切换 FDE / FDPM / AI PM / Ops 专属收尾（总时长 ~50–55s）。',
+    '只背 1 段 25s 通用信念基底，按岗位 1 秒切换 FDE/FDPM（合体最强版）/ AI PM / Ops 专属收尾（总时长 ~55s）。',
   completed: false,
   published: true,
-  content: `## 🧱 Shared Base Conviction (~25s — 四个岗位统一背诵)
+  content: `## 🧱 Shared Base Conviction (~25s — 三个赛道统一背诵)
 
 > "Honestly, I believe the next generation of product and operations looks fundamentally different—most outcomes will be delivered through **scalable, agentic systems** rather than manual workflows.
 >
@@ -1034,40 +1034,36 @@ export const WHY_ROLE_MASTER_4V_LESSON = {
 
 ---
 
-## 🎯 4 大岗位专属收尾（按当天面试 1 秒切换，每段 ~25–30s）
+## 🎯 3 大赛道专属收尾（按当天面试 1 秒切换，每段 ~25–30s）
 
-### Closer A — Why FDE?
-> "...And **FDE** is the exact seat where that reflex hits maximum leverage. After eight-plus years leading product, my biggest frustration was the **'telephone game'**—seeing the customer's exact bottleneck clearly, then handing a PRD over the fence and watching half that intent evaporate in transit. Building Bomie hands-on taught me how to ship RAG pipelines, MCP tools, and eval harnesses myself. I want to be **one accountable owner** in the room with the customer—writing the production fix, wiring the evals, and owning the live outcome end-to-end."
+### Closer A — Why FDE / FDPM?（合体最强版）
+> "...And **[FDE / FDPM]** is the exact seat where that reflex hits maximum leverage. After eight-plus years leading product, my biggest frustration was the **'telephone game'**—seeing the customer's exact bottleneck clearly, then handing a PRD over the fence and watching half that intent evaporate in transit. Meanwhile, pure delivery teams often get trapped building one-off custom hacks that never scale.
+>
+> Building Bomie hands-on—shipping RAG pipelines, MCP tools, and eval harnesses myself—taught me how to collapse both worlds into **one accountable owner**: sitting in the room with the customer to ship an eval-backed fix in days, and **codifying** what worked in the field straight back into repeatable core product primitives."
 
-### Closer B — Why FDPM?
-> "...And **FDPM** sits right on the sharpest edge of that shift. Traditional PMs are often too insulated from messy customer reality behind quarterly roadmaps, while pure delivery teams get trapped building one-off custom hacks that never scale. At **Bomie** and **TikTok**, I loved bridging both sides: embedding with customers alongside FDEs to turn ambiguous chaos into eval-backed launches in days, and then **codifying** what worked in the field straight back into repeatable core product primitives."
-
-### Closer C — Why AI PM?
+### Closer B — Why AI PM?
 > "...And **AI PM** is where I can turn that builder reflex into massive distribution leverage. Traditional software is deterministic, so PMs manage feature checklists; AI products are **probabilistic**, so the real craft is designing **eval harnesses, latency/cost cascades, and human-in-the-loop guardrails** that make frontier models reliable in messy real-world workflows. That's the exact muscle I built shipping Bomie and TikTok's GenAI tools—and I want to scale it across **[Company]**'s platform."
 
-### Closer D — Why Ops / Strategy & Ops?
+### Closer C — Why Ops / Strategy & Ops?
 > "...And that's exactly why I'm excited about **Ops** here. The generic PM market is oversupplied right now, while the highest-leverage Ops leaders today operate like **systems architects**—replacing manual ticket queues and tribal knowledge with automated agents, clean telemetry, and tight SLAs. Whether clearing a 100K-ticket crisis backlog at TikTok or automating SMB campaigns at Bomie, I don't just manage manual processes—I build **scalable operational engines** that compound every week."`,
-  contentHtml: `<div style="background:#FFFFFF;border:1px solid #E5E7EB;border-radius:14px;padding:20px 22px;">
-<h2 style="margin:0 0 10px;font-size:17px;font-weight:700;color:#4C1D95;">🧱 Shared Base Conviction (~25s — 四个岗位统一背诵)</h2>
+  contentHtml: `<!-- role-3closers-v2 --><div style="background:#FFFFFF;border:1px solid #E5E7EB;border-radius:14px;padding:20px 22px;">
+<h2 style="margin:0 0 10px;font-size:17px;font-weight:700;color:#4C1D95;">🧱 Shared Base Conviction (~25s — 三个赛道统一背诵)</h2>
 <div style="margin:10px 0 18px;padding:16px 20px;border-left:4px solid #6E32F5;background:#F8F6FF;border-radius:0 12px 12px 0;">
 <p style="margin:6px 0;line-height:1.75;color:#1F2430;">"Honestly, I believe the next generation of product and operations looks fundamentally different—most outcomes will be delivered through <strong>scalable, agentic systems</strong> rather than manual workflows.</p>
 <p style="margin:6px 0;line-height:1.75;color:#1F2430;">My default reflex as a builder is always, <em>'How do we solve this with an automated workflow and evals before throwing manual headcount at it?'</em>—while still staying close to the ground: running 0-to-1 concierge pilots, debugging raw data, and moving comfortably between shipping an AI workflow on Monday and aligning customers or engineers on Tuesday. Across <strong>TikTok Shop</strong> and my own AI startup <strong>Bomie</strong>, I've always focused on building <strong>compounding assets</strong> that earn their keep—not isolated features."</p>
 </div>
-<h2 style="margin:18px 0 10px;font-size:17px;font-weight:700;color:#111827;">🎯 4 大岗位专属收尾（按当天面试 1 秒切换，~25–30s）</h2>
+<h2 style="margin:18px 0 10px;font-size:17px;font-weight:700;color:#111827;">🎯 3 大赛道专属收尾（按当天面试 1 秒切换，~25–30s）</h2>
 <div style="margin:10px 0;padding:14px 18px;border:1px solid #E5E7EB;background:#FAFAFA;border-radius:10px;">
-<div style="font-size:14.5px;font-weight:700;color:#4C1D95;margin-bottom:6px;">Closer A — Why FDE?</div>
-<p style="margin:0;line-height:1.7;color:#1F2430;">"...And <strong>FDE</strong> is the exact seat where that reflex hits maximum leverage. After eight-plus years leading product, my biggest frustration was the <strong>'telephone game'</strong>—seeing the customer's exact bottleneck clearly, then handing a PRD over the fence and watching half that intent evaporate in transit. Building Bomie hands-on taught me how to ship RAG pipelines, MCP tools, and eval harnesses myself. I want to be <strong>one accountable owner</strong> in the room with the customer—writing the production fix, wiring the evals, and owning the live outcome end-to-end."</p>
+<div style="font-size:14.5px;font-weight:700;color:#4C1D95;margin-bottom:6px;">Closer A — Why FDE / FDPM?（合体最强版）</div>
+<p style="margin:6px 0;line-height:1.7;color:#1F2430;">"...And <strong>[FDE / FDPM]</strong> is the exact seat where that reflex hits maximum leverage. After eight-plus years leading product, my biggest frustration was the <strong>'telephone game'</strong>—seeing the customer's exact bottleneck clearly, then handing a PRD over the fence and watching half that intent evaporate in transit. Meanwhile, pure delivery teams often get trapped building one-off custom hacks that never scale.</p>
+<p style="margin:6px 0;line-height:1.7;color:#1F2430;">Building Bomie hands-on—shipping RAG pipelines, MCP tools, and eval harnesses myself—taught me how to collapse both worlds into <strong>one accountable owner</strong>: sitting in the room with the customer to ship an eval-backed fix in days, and <strong>codifying</strong> what worked in the field straight back into repeatable core product primitives."</p>
 </div>
 <div style="margin:10px 0;padding:14px 18px;border:1px solid #E5E7EB;background:#FAFAFA;border-radius:10px;">
-<div style="font-size:14.5px;font-weight:700;color:#4C1D95;margin-bottom:6px;">Closer B — Why FDPM?</div>
-<p style="margin:0;line-height:1.7;color:#1F2430;">"...And <strong>FDPM</strong> sits right on the sharpest edge of that shift. Traditional PMs are often too insulated from messy customer reality behind quarterly roadmaps, while pure delivery teams get trapped building one-off custom hacks that never scale. At <strong>Bomie</strong> and <strong>TikTok</strong>, I loved bridging both sides: embedding with customers alongside FDEs to turn ambiguous chaos into eval-backed launches in days, and then <strong>codifying</strong> what worked in the field straight back into repeatable core product primitives."</p>
-</div>
-<div style="margin:10px 0;padding:14px 18px;border:1px solid #E5E7EB;background:#FAFAFA;border-radius:10px;">
-<div style="font-size:14.5px;font-weight:700;color:#4C1D95;margin-bottom:6px;">Closer C — Why AI PM?</div>
+<div style="font-size:14.5px;font-weight:700;color:#4C1D95;margin-bottom:6px;">Closer B — Why AI PM?</div>
 <p style="margin:0;line-height:1.7;color:#1F2430;">"...And <strong>AI PM</strong> is where I can turn that builder reflex into massive distribution leverage. Traditional software is deterministic, so PMs manage feature checklists; AI products are <strong>probabilistic</strong>, so the real craft is designing <strong>eval harnesses, latency/cost cascades, and human-in-the-loop guardrails</strong> that make frontier models reliable in messy real-world workflows. That's the exact muscle I built shipping Bomie and TikTok's GenAI tools—and I want to scale it across <strong>[Company]</strong>'s platform."</p>
 </div>
 <div style="margin:10px 0;padding:14px 18px;border:1px solid #E5E7EB;background:#FAFAFA;border-radius:10px;">
-<div style="font-size:14.5px;font-weight:700;color:#4C1D95;margin-bottom:6px;">Closer D — Why Ops / Strategy &amp; Ops?</div>
+<div style="font-size:14.5px;font-weight:700;color:#4C1D95;margin-bottom:6px;">Closer C — Why Ops / Strategy &amp; Ops?</div>
 <p style="margin:0;line-height:1.7;color:#1F2430;">"...And that's exactly why I'm excited about <strong>Ops</strong> here. The generic PM market is oversupplied right now, while the highest-leverage Ops leaders today operate like <strong>systems architects</strong>—replacing manual ticket queues and tribal knowledge with automated agents, clean telemetry, and tight SLAs. Whether clearing a 100K-ticket crisis backlog at TikTok or automating SMB campaigns at Bomie, I don't just manage manual processes—I build <strong>scalable operational engines</strong> that compound every week."</p>
 </div>
 </div>`,
@@ -1235,7 +1231,24 @@ function injectWhyFdeLesson(selfIntro: CourseSyllabus): CourseSyllabus {
       sub.lessons.some((l) => l.id === WHY_ROLE_MASTER_4V_LESSON.id)
     )
   );
-  if (!hasCultureMaster) {
+  if (hasCultureMaster) {
+    nextModules = nextModules.map((m) => ({
+      ...m,
+      subSections: m.subSections.map((sub) => ({
+        ...sub,
+        title:
+          sub.id === 'culture-fit-active-master'
+            ? '✨ Master Playbook (1 Shared Base + 3 Closers)'
+            : sub.title,
+        lessons: sub.lessons.map((l) =>
+          l.id === WHY_ROLE_MASTER_4V_LESSON.id &&
+          !l.contentHtml?.includes('<!-- role-3closers-v2 -->')
+            ? WHY_ROLE_MASTER_4V_LESSON
+            : l
+        ),
+      })),
+    }));
+  } else {
     let restructured = false;
     nextModules = nextModules.map((m) => {
       if (
