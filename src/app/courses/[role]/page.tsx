@@ -1466,7 +1466,9 @@ function CourseSyllabusContent() {
                       }
 
                       return nonEmptySubs.map((sub) => {
-                        const isCollapsed = Boolean(collapsedSubs[sub.id]);
+                        const isCollapsed =
+                          collapsedSubs[sub.id] ??
+                          (sub.id.includes('archive') || sub.title.includes('Archived'));
                         const subNorm = sub.title.trim().toLowerCase();
                         const hideSubHeader =
                           nonEmptySubs.length <= 1 ||

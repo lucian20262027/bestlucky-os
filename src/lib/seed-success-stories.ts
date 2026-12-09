@@ -1018,6 +1018,88 @@ export const MASTER_SELF_INTRO_2V_LESSON = {
 </div>`,
 };
 
+export const WHY_ROLE_MASTER_4V_LESSON = {
+  id: 'self-intro-why-role-master-4v',
+  title: 'Why [Company] & Role? (1 Shared Base + 4 Closers)',
+  kind: 'lesson' as const,
+  summary:
+    '只背 1 段 25s 通用信念基底，按岗位 1 秒切换 FDE / FDPM / AI PM / Ops 专属收尾（总时长 ~50–55s）。',
+  completed: false,
+  published: true,
+  content: `## 🧱 Shared Base Conviction (~25s — 四个岗位统一背诵)
+
+> "Honestly, I believe the next generation of product and operations looks fundamentally different—most outcomes will be delivered through **scalable, agentic systems** rather than manual workflows.
+>
+> My default reflex as a builder is always, *'How do we solve this with an automated workflow and evals before throwing manual headcount at it?'*—while still staying close to the ground: running 0-to-1 concierge pilots, debugging raw data, and moving comfortably between shipping an AI workflow on Monday and aligning customers or engineers on Tuesday. Across **TikTok Shop** and my own AI startup **Bomie**, I've always focused on building **compounding assets** that earn their keep—not isolated features."
+
+---
+
+## 🎯 4 大岗位专属收尾（按当天面试 1 秒切换，每段 ~25–30s）
+
+### Closer A — Why FDE?
+> "...And **FDE** is the exact seat where that reflex hits maximum leverage. After eight-plus years leading product, my biggest frustration was the **'telephone game'**—seeing the customer's exact bottleneck clearly, then handing a PRD over the fence and watching half that intent evaporate in transit. Building Bomie hands-on taught me how to ship RAG pipelines, MCP tools, and eval harnesses myself. I want to be **one accountable owner** in the room with the customer—writing the production fix, wiring the evals, and owning the live outcome end-to-end."
+
+### Closer B — Why FDPM?
+> "...And **FDPM** sits right on the sharpest edge of that shift. Traditional PMs are often too insulated from messy customer reality behind quarterly roadmaps, while pure delivery teams get trapped building one-off custom hacks that never scale. At **Bomie** and **TikTok**, I loved bridging both sides: embedding with customers alongside FDEs to turn ambiguous chaos into eval-backed launches in days, and then **codifying** what worked in the field straight back into repeatable core product primitives."
+
+### Closer C — Why AI PM?
+> "...And **AI PM** is where I can turn that builder reflex into massive distribution leverage. Traditional software is deterministic, so PMs manage feature checklists; AI products are **probabilistic**, so the real craft is designing **eval harnesses, latency/cost cascades, and human-in-the-loop guardrails** that make frontier models reliable in messy real-world workflows. That's the exact muscle I built shipping Bomie and TikTok's GenAI tools—and I want to scale it across **[Company]**'s platform."
+
+### Closer D — Why Ops / Strategy & Ops?
+> "...And that's exactly why I'm excited about **Ops** here. The generic PM market is oversupplied right now, while the highest-leverage Ops leaders today operate like **systems architects**—replacing manual ticket queues and tribal knowledge with automated agents, clean telemetry, and tight SLAs. Whether clearing a 100K-ticket crisis backlog at TikTok or automating SMB campaigns at Bomie, I don't just manage manual processes—I build **scalable operational engines** that compound every week."`,
+  contentHtml: `<div style="background:#FFFFFF;border:1px solid #E5E7EB;border-radius:14px;padding:20px 22px;">
+<h2 style="margin:0 0 10px;font-size:17px;font-weight:700;color:#4C1D95;">🧱 Shared Base Conviction (~25s — 四个岗位统一背诵)</h2>
+<div style="margin:10px 0 18px;padding:16px 20px;border-left:4px solid #6E32F5;background:#F8F6FF;border-radius:0 12px 12px 0;">
+<p style="margin:6px 0;line-height:1.75;color:#1F2430;">"Honestly, I believe the next generation of product and operations looks fundamentally different—most outcomes will be delivered through <strong>scalable, agentic systems</strong> rather than manual workflows.</p>
+<p style="margin:6px 0;line-height:1.75;color:#1F2430;">My default reflex as a builder is always, <em>'How do we solve this with an automated workflow and evals before throwing manual headcount at it?'</em>—while still staying close to the ground: running 0-to-1 concierge pilots, debugging raw data, and moving comfortably between shipping an AI workflow on Monday and aligning customers or engineers on Tuesday. Across <strong>TikTok Shop</strong> and my own AI startup <strong>Bomie</strong>, I've always focused on building <strong>compounding assets</strong> that earn their keep—not isolated features."</p>
+</div>
+<h2 style="margin:18px 0 10px;font-size:17px;font-weight:700;color:#111827;">🎯 4 大岗位专属收尾（按当天面试 1 秒切换，~25–30s）</h2>
+<div style="margin:10px 0;padding:14px 18px;border:1px solid #E5E7EB;background:#FAFAFA;border-radius:10px;">
+<div style="font-size:14.5px;font-weight:700;color:#4C1D95;margin-bottom:6px;">Closer A — Why FDE?</div>
+<p style="margin:0;line-height:1.7;color:#1F2430;">"...And <strong>FDE</strong> is the exact seat where that reflex hits maximum leverage. After eight-plus years leading product, my biggest frustration was the <strong>'telephone game'</strong>—seeing the customer's exact bottleneck clearly, then handing a PRD over the fence and watching half that intent evaporate in transit. Building Bomie hands-on taught me how to ship RAG pipelines, MCP tools, and eval harnesses myself. I want to be <strong>one accountable owner</strong> in the room with the customer—writing the production fix, wiring the evals, and owning the live outcome end-to-end."</p>
+</div>
+<div style="margin:10px 0;padding:14px 18px;border:1px solid #E5E7EB;background:#FAFAFA;border-radius:10px;">
+<div style="font-size:14.5px;font-weight:700;color:#4C1D95;margin-bottom:6px;">Closer B — Why FDPM?</div>
+<p style="margin:0;line-height:1.7;color:#1F2430;">"...And <strong>FDPM</strong> sits right on the sharpest edge of that shift. Traditional PMs are often too insulated from messy customer reality behind quarterly roadmaps, while pure delivery teams get trapped building one-off custom hacks that never scale. At <strong>Bomie</strong> and <strong>TikTok</strong>, I loved bridging both sides: embedding with customers alongside FDEs to turn ambiguous chaos into eval-backed launches in days, and then <strong>codifying</strong> what worked in the field straight back into repeatable core product primitives."</p>
+</div>
+<div style="margin:10px 0;padding:14px 18px;border:1px solid #E5E7EB;background:#FAFAFA;border-radius:10px;">
+<div style="font-size:14.5px;font-weight:700;color:#4C1D95;margin-bottom:6px;">Closer C — Why AI PM?</div>
+<p style="margin:0;line-height:1.7;color:#1F2430;">"...And <strong>AI PM</strong> is where I can turn that builder reflex into massive distribution leverage. Traditional software is deterministic, so PMs manage feature checklists; AI products are <strong>probabilistic</strong>, so the real craft is designing <strong>eval harnesses, latency/cost cascades, and human-in-the-loop guardrails</strong> that make frontier models reliable in messy real-world workflows. That's the exact muscle I built shipping Bomie and TikTok's GenAI tools—and I want to scale it across <strong>[Company]</strong>'s platform."</p>
+</div>
+<div style="margin:10px 0;padding:14px 18px;border:1px solid #E5E7EB;background:#FAFAFA;border-radius:10px;">
+<div style="font-size:14.5px;font-weight:700;color:#4C1D95;margin-bottom:6px;">Closer D — Why Ops / Strategy &amp; Ops?</div>
+<p style="margin:0;line-height:1.7;color:#1F2430;">"...And that's exactly why I'm excited about <strong>Ops</strong> here. The generic PM market is oversupplied right now, while the highest-leverage Ops leaders today operate like <strong>systems architects</strong>—replacing manual ticket queues and tribal knowledge with automated agents, clean telemetry, and tight SLAs. Whether clearing a 100K-ticket crisis backlog at TikTok or automating SMB campaigns at Bomie, I don't just manage manual processes—I build <strong>scalable operational engines</strong> that compound every week."</p>
+</div>
+</div>`,
+};
+
+export const WHY_ROLE_ARCHIVE_LOG_LESSON = {
+  id: 'self-intro-why-role-archive-log',
+  title: 'Archive Log (2026-12-08 归档说明)',
+  kind: 'lesson' as const,
+  summary: '记录 2026-12-08 将原 3 课整合升级为「1 Shared Base + 4 Closers」并保留旧原稿的原因。',
+  completed: false,
+  published: true,
+  content: `## 📦 归档日志（Archive Log）
+
+- **归档日期**：\`2026-12-08\`
+- **归档范围**：原 \`Module 3 · Company Culture Fit & "Why This Company"\` 中的 3 节原稿：
+  1. \`Why company? Why this role?\`（4 段长版基调）
+  2. \`Why FDE?\`
+  3. \`Why FDPM?\`
+- **归档原因**：
+  为了减轻考前记忆负担、统一四岗位开场格局，我们将上述内容升级整合进了上方新 Section **「✨ Master Playbook (1 Shared Base + 4 Closers)」**（1 段 25s 通用信念基底 + 4 个岗位专属收尾：\`FDE / FDPM / AI PM / Ops\`）。
+  旧版 3 篇原稿（含 30s 版与追问防御话术）完整保留在本折叠归档区，方便随时点开对照检索，**零删除**。`,
+  contentHtml: `<div style="background:#FFFFFF;border:1px solid #E5E7EB;border-radius:14px;padding:20px 22px;">
+<h2 style="margin:0 0 10px;font-size:17px;font-weight:700;color:#111827;">📦 归档日志（Archive Log）</h2>
+<ul style="margin:8px 0;padding-left:20px;list-style:disc;line-height:1.75;color:#1F2430;">
+<li><strong>归档日期：</strong><code>2026-12-08</code></li>
+<li><strong>归档范围：</strong>原 <code>Why company? Why this role?</code>、<code>Why FDE?</code>、<code>Why FDPM?</code> 三节原稿。</li>
+<li><strong>归档原因：</strong>将分散内容升级整合为上方 <strong>「✨ Master Playbook (1 Shared Base + 4 Closers)」</strong>（1 段 25s 通用信念基底 + <code>FDE / FDPM / AI PM / Ops</code> 四大专属收尾）。旧版三篇原稿（含 30s 版与追问防御）完整保留在本折叠归档区，零删除，随时可展开查阅。</li>
+</ul>
+</div>`,
+};
+
 export const WHY_FDE_LESSON = {
   id: 'self-intro-why-fde',
   title: 'Why FDE?',
@@ -1147,33 +1229,42 @@ export const BOMIE_MASTER_FOLLOWUPS_LESSON = {
 function injectWhyFdeLesson(selfIntro: CourseSyllabus): CourseSyllabus {
   let nextModules = selfIntro.modules;
 
-  // 1. Inject Why FDE? & Why FDPM? into Company Culture Fit module
-  const cultureLessons = [WHY_FDE_LESSON, WHY_FDPM_LESSON].filter(
-    (target) =>
-      !nextModules.some((m) =>
-        m.subSections.some((sub) =>
-          sub.lessons.some(
-            (l) =>
-              l.id === target.id ||
-              l.title.trim().toLowerCase() === target.title.toLowerCase()
-          )
-        )
-      )
+  // 1. Restructure Company Culture Fit module into Active Master Playbook + Collapsed Archived v1
+  const hasCultureMaster = nextModules.some((m) =>
+    m.subSections.some((sub) =>
+      sub.lessons.some((l) => l.id === WHY_ROLE_MASTER_4V_LESSON.id)
+    )
   );
-  if (cultureLessons.length > 0) {
-    let injected = false;
+  if (!hasCultureMaster) {
+    let restructured = false;
     nextModules = nextModules.map((m) => {
       if (
-        !injected &&
-        (m.id === 'self-intro-mod-2' || m.title.includes('Company Culture Fit')) &&
-        m.subSections.length > 0
+        !restructured &&
+        (m.id === 'self-intro-mod-2' || m.title.includes('Company Culture Fit'))
       ) {
-        injected = true;
+        restructured = true;
+        const existingLessons = m.subSections.flatMap((sub) => sub.lessons);
+        const existingIds = new Set(existingLessons.map((l) => l.id));
+        const archivedLessons = [...existingLessons];
+        if (!existingIds.has(WHY_FDE_LESSON.id)) archivedLessons.push(WHY_FDE_LESSON);
+        if (!existingIds.has(WHY_FDPM_LESSON.id)) archivedLessons.push(WHY_FDPM_LESSON);
+
         return {
           ...m,
-          subSections: m.subSections.map((sub, idx) =>
-            idx === 0 ? { ...sub, lessons: [...sub.lessons, ...cultureLessons] } : sub
-          ),
+          subSections: [
+            {
+              id: 'culture-fit-active-master',
+              title: '✨ Master Playbook (1 Shared Base + 4 Closers)',
+              titleStyle: m.subSections[0]?.titleStyle ?? { fontFamily: 'sans', fontSize: 'base' },
+              lessons: [WHY_ROLE_MASTER_4V_LESSON],
+            },
+            {
+              id: 'culture-fit-archived-v1',
+              title: '📦 Archived v1 Originals (2026-12-08)',
+              titleStyle: m.subSections[0]?.titleStyle ?? { fontFamily: 'sans', fontSize: 'base' },
+              lessons: [WHY_ROLE_ARCHIVE_LOG_LESSON, ...archivedLessons],
+            },
+          ],
         };
       }
       return m;
