@@ -622,25 +622,25 @@ export const FDE_30_COURSE: CourseSyllabus = {
                         "id": "fde30-mod4-ode-q08",
                         "title": "Ode Q8 · 上线后没人用怎么办 (Rollout & Day-2 Adoption)",
                         "summary": "Ode with Anthropic 顶配 FDPM：Q8 (Rollout, Enablement & Day-2 Adoption — Tier 2)",
-                        "md": "## Q8 (Rollout, Enablement & Day-2 Adoption — Tier 2)\n\n> **📌 中文 3 锚点**：① 先查漏斗埋点（打开率低 / 修改率高 / 绕过系统），不急着改模型；② 做 **30 分钟现场 Shadowing 观察**（找切屏复制粘贴、慢 3 秒、或怕被 AI 替代的摩擦力）；③ 落定客户内部 **Day-2 Owner** 管权限与周度抽检。\n> **🪝 放钩子**：引回 Bomie *\"dashboard allergy\"* 与 register QR。\n\n**How Interviewers Ask This**:\n- **[Ode / Rollout]**: *\"Your AI system passed offline evals and launched, but two weeks later nobody on the client's ops team is actually using it. How do you diagnose and fix that?\"*\n\n**🎙️ 20s Core Spoken Anchor**:\n> \"Before touching the model, I check telemetry and do a 30-minute live shadowing session—90% of low adoption is workflow friction or 'dashboard allergy,' not model accuracy. Then I embed the workflow inside their existing tools and lock a Day-2 internal owner.\""
+                        "md": "## Q8 (Rollout, Enablement & Day-2 Adoption — Tier 2)\n\n> **📌 中文 3 锚点**：① 先查漏斗埋点（打开率低 / 修改率高 / 绕过系统），不急着改模型；② 做 **30 分钟现场 Shadowing 观察**（找切屏复制粘贴、慢 3 秒、或怕被 AI 替代的摩擦力）；③ 落定客户内部 **Day-2 Owner** 管权限与周度抽检。\n> **🪝 放钩子**：引回 Bomie *\"dashboard allergy\"* 与 register QR。\n\n**How Interviewers Ask This**:\n- **[Ode / Rollout]**: *\"Your AI system passed offline evals and launched, but two weeks later nobody on the client's ops team is actually using it. How do you diagnose and fix that?\"*\n\n**🎙️ 20s Core Spoken Anchor**:\n> \"Before touching the model, I check telemetry and do a 30-minute live shadowing session—90% of low adoption is workflow friction or 'dashboard allergy,' not model accuracy. Then I embed the workflow inside their existing tools and lock a Day-2 internal owner.\"\n\n**🎙️ Full Spoken English Answer (~50–55s)**:\n> \"Honestly, before I even touch the model, I check telemetry and do a 30-minute live shadowing session—because 90% of low adoption is workflow friction or 'dashboard allergy,' not model accuracy.\n>\n> First, I look at the funnel to see where ops users drop: are they never opening the tool, rejecting outputs right away, or silently copying back into spreadsheets? Then I sit next to them for half an hour to catch hidden friction—extra clicks, a three-second lag that breaks their rhythm, or quiet fear that AI is replacing their job.\n>\n> We hit this exact wall at Bomie: café owners hated logging into another dashboard, so we killed the dashboard login and embedded the flow straight into their counter with a register QR. Once it lives inside their existing habit—and you lock in a Day-2 internal owner for permissions and weekly spot-checks—adoption sticks.\""
             },
             {
                         "id": "fde30-mod4-ode-q09",
                         "title": "Ode Q9 · 定制交付 vs. 沉淀 Playbook (Rule of Three)",
                         "summary": "Ode with Anthropic 顶配 FDPM：Q9 (Services → Product Leverage: Playbook Governance — Tier 2)",
-                        "md": "## Q9 (Services → Product Leverage: Playbook Governance — Tier 2)\n\n> **📌 中文 3 锚点**：① 切三层：**通用底座**（Eval/护栏/日志）+ **可配置层**（行业 Prompt/Schema 映射）+ **强定制层**（私有 ERP 接口）；② 拒绝为单客户改核心架构；③ **Rule of Three**（2–3 个客户重复出现才抽进 Ode 共享 Playbook）。\n\n**How Interviewers Ask This**:\n- **[Ode / Services-First]**: *\"Ode is a services-first company building custom AI systems for clients. How do you avoid becoming a one-off consulting shop where nothing is reusable?\"*\n\n**🎙️ 20s Core Spoken Anchor**:\n> \"I split every build into a shared core harness, vertical config templates, and thin client-specific adapters—and use a Rule of Three so a pattern only graduates into Ode's shared playbook once it repeats across multiple deployments.\""
+                        "md": "## Q9 (Services → Product Leverage: Playbook Governance — Tier 2)\n\n> **📌 中文 3 锚点**：① 切三层：**通用底座**（Eval/护栏/日志）+ **可配置层**（行业 Prompt/Schema 映射）+ **强定制层**（私有 ERP 接口）；② 拒绝为单客户改核心架构；③ **Rule of Three**（2–3 个客户重复出现才抽进 Ode 共享 Playbook）。\n\n**How Interviewers Ask This**:\n- **[Ode / Services-First]**: *\"Ode is a services-first company building custom AI systems for clients. How do you avoid becoming a one-off consulting shop where nothing is reusable?\"*\n\n**🎙️ 20s Core Spoken Anchor**:\n> \"I split every build into a shared core harness, vertical config templates, and thin client-specific adapters—and use a Rule of Three so a pattern only graduates into Ode's shared playbook once it repeats across multiple deployments.\"\n\n**🎙️ Full Spoken English Answer (~50–55s)**:\n> \"Yeah, that's the classic services-first trap—if you're not careful, every client becomes a custom consulting one-off. My rule is to split every build into three layers: a shared core harness for evals, guardrails, and logging; vertical config templates for domain prompts and schemas; and a thin client-specific adapter layer for their messy legacy APIs.\n>\n> And I enforce a strict **Rule of Three** before touching core product: I'll push back on rewriting core architecture for a single customer's edge case, because that kills velocity. Only when I see the same bottleneck repeat across two or three deployments do I graduate it into our shared playbook.\n>\n> That's literally how we scaled from cafés to beauty salons at Bomie—and earlier at TikTok Shop, once a merchant onboarding fix proved itself across regions, we pulled it out of ops hacks into a modular platform primitive.\""
             },
             {
                         "id": "fde30-mod4-ode-q10",
                         "title": "Ode Q10 · 长多步 Context 管理 + Build vs. Buy",
                         "summary": "Ode with Anthropic 顶配 FDPM：Q10 (Long-Horizon Context Management & Build vs. Buy — Tier 2)",
-                        "md": "## Q10 (Long-Horizon Context Management & Build vs. Buy — Tier 2)\n\n> **📌 中文 3 锚点**：① **Context**：按当前步骤需求做**状态压缩 + 结构化摘要 + 外部按需检索**，防 Lost in the middle 与爆 Token；② **Build vs. Buy**：通用基建（鉴权/向量库/标准连接器/基础观测）全 Buy；决定客户核心差异化业务规则与 Ground Truth 评测才 Build。\n\n**How Interviewers Ask This**:\n- **[Ode Technical Decisions]**: *\"In a multi-step enterprise workflow, how do you manage context so the model doesn't lose the thread or blow up the token bill—and when do you buy off-the-shelf instead of building custom?\"*\n\n**🎙️ 20s Core Spoken Anchor**:\n> \"I treat the context window like scarce L1 cache—compacting stale turns and loading only step-relevant state—and I buy commodity infra like auth and standard connectors so we only build the domain-specific rules and evals that differentiate the client.\""
+                        "md": "## Q10 (Long-Horizon Context Management & Build vs. Buy — Tier 2)\n\n> **📌 中文 3 锚点**：① **Context**：按当前步骤需求做**状态压缩 + 结构化摘要 + 外部按需检索**，防 Lost in the middle 与爆 Token；② **Build vs. Buy**：通用基建（鉴权/向量库/标准连接器/基础观测）全 Buy；决定客户核心差异化业务规则与 Ground Truth 评测才 Build。\n\n**How Interviewers Ask This**:\n- **[Ode Technical Decisions]**: *\"In a multi-step enterprise workflow, how do you manage context so the model doesn't lose the thread or blow up the token bill—and when do you buy off-the-shelf instead of building custom?\"*\n\n**🎙️ 20s Core Spoken Anchor**:\n> \"I treat the context window like scarce L1 cache—compacting stale turns and loading only step-relevant state—and I buy commodity infra like auth and standard connectors so we only build the domain-specific rules and evals that differentiate the client.\"\n\n**🎙️ Full Spoken English Answer (~50–55s)**:\n> \"I treat the context window like scarce L1 cache—you never want to dump raw chat history or a 50-page PDF in there and pray the model doesn't lose the thread in the middle. Instead, between steps I pass compact, structured state snapshots—just the verified IDs, current constraints, and a tight summary—while keeping raw docs in an external store for on-demand retrieval. That keeps token bills predictable and reasoning sharp.\n>\n> On **Build vs. Buy**, I'm ruthless about buying commodity plumbing: auth, vector stores, observability, and standard CRM connectors are solved problems—never burn engineering sprints reinventing them. I only build custom where the client's proprietary differentiation lives: their domain-specific business rules, messy schema normalization, and the Ground Truth eval suite that actually proves the workflow works.\""
             },
             {
                         "id": "fde30-mod4-ode-q11",
                         "title": "Ode Q11 · 高压多项目并行与阻塞拆解 (Multi-Project Triage)",
                         "summary": "Ode with Anthropic 顶配 FDPM：Q11 (Multi-Project Triage & Execution Intensity — Tier 2)",
-                        "md": "## Q11 (Multi-Project Triage & Execution Intensity — Tier 2)\n\n> **📌 中文 3 锚点**：① 按**不可逆性与上线窗口**排序（先救阻塞上线或涉及安全合规红线的项目，体验微调往后挪）；② **第一时间透明暴露风险**（现状 + 根因 + 两个方案：保时间砍范围 vs 保范围延时间），让客户和高管一起做知情决策。\n\n**How Interviewers Ask This**:\n- **[Ode Execution]**: *\"You're juggling two high-stakes client deployments at the same time—both have exec visibility and both hit blockers on the same week. How do you triage?\"*\n\n**🎙️ 20s Core Spoken Anchor**:\n> \"I triage by blast radius and launch-window criticality—unblocking compliance or go-live gates first—and surface blockers immediately with two clear options: cut scope to hit Friday, or hold scope and shift the date.\""
+                        "md": "## Q11 (Multi-Project Triage & Execution Intensity — Tier 2)\n\n> **📌 中文 3 锚点**：① 按**不可逆性与上线窗口**排序（先救阻塞上线或涉及安全合规红线的项目，体验微调往后挪）；② **第一时间透明暴露风险**（现状 + 根因 + 两个方案：保时间砍范围 vs 保范围延时间），让客户和高管一起做知情决策。\n\n**How Interviewers Ask This**:\n- **[Ode Execution]**: *\"You're juggling two high-stakes client deployments at the same time—both have exec visibility and both hit blockers on the same week. How do you triage?\"*\n\n**🎙️ 20s Core Spoken Anchor**:\n> \"I triage by blast radius and launch-window criticality—unblocking compliance or go-live gates first—and surface blockers immediately with two clear options: cut scope to hit Friday, or hold scope and shift the date.\"\n\n**🎙️ Full Spoken English Answer (~50–55s)**:\n> \"When two high-stakes deployments blow up in the same week, I triage strictly by blast radius and launch-window criticality—never by who yells loudest.\n>\n> First, I separate hard blockers—anything touching data privacy, compliance gates, or a hard customer go-live date—from nice-to-have UX polish, and put engineering wood behind the irreversible risk first. At TikTok Shop, when a global seller launch collided with a regional compliance gate, we paused lower-priority UI tweaks overnight to clear the regulatory blocker.\n>\n> Second, I never wait until Friday status to drop bad news. The same afternoon a blocker hits, I send execs and the client a crisp update: here's what broke, here's why, and here are two clear options—cut X scope to hit Friday, or hold full scope and shift by three days—so leadership makes an informed trade-off with us instead of getting surprised.\""
             },
             {
                         "id": "fde30-mod4-ode-q12",
@@ -652,7 +652,7 @@ export const FDE_30_COURSE: CourseSyllabus = {
                         "id": "fde30-mod4-ode-q13",
                         "title": "Ode Q13 · Tool 5 大崩点与高敏权限隔离 (医疗/金融安全)",
                         "summary": "Ode with Anthropic 顶配 FDPM：Q13 (Where Tool-Using Agents Break & Regulated Security — Tier 2)",
-                        "md": "## Q13 (Where Tool-Using Agents Break & Regulated Security — Tier 2)\n\n> **📌 中文 3 锚点**：① **5 大崩点**：幻觉传参（Schema 校验拦）、非幂等写入（`idempotency_key`+HITL）、死循环烧 Token（`max_steps` 熔断）、权限越界（读写分离）、上游 Schema Drift；② **高敏安全**：推理前 PII 脱敏 + 检索层硬带 `tenant_id`/ACL（绝不靠 Prompt 守隐私）+ Zero Data Retention。\n\n**How Interviewers Ask This**:\n- **[Ode AI Fluency & Security]**: *\"Where do tool-using agents tend to break in practice—and how do you guarantee a healthcare or financial client's sensitive data never leaks across tenants?\"*\n\n**🎙️ 20s Core Spoken Anchor**:\n> \"Tool-using agents break on malformed args, non-idempotent writes, infinite loops, and schema drift—so we enforce strict JSON schemas, idempotency keys, step caps, and hard SQL/ACL tenant isolation, never relying on prompts for data privacy.\""
+                        "md": "## Q13 (Where Tool-Using Agents Break & Regulated Security — Tier 2)\n\n> **📌 中文 3 锚点**：① **5 大崩点**：幻觉传参（Schema 校验拦）、非幂等写入（`idempotency_key`+HITL）、死循环烧 Token（`max_steps` 熔断）、权限越界（读写分离）、上游 Schema Drift；② **高敏安全**：推理前 PII 脱敏 + 检索层硬带 `tenant_id`/ACL（绝不靠 Prompt 守隐私）+ Zero Data Retention。\n\n**How Interviewers Ask This**:\n- **[Ode AI Fluency & Security]**: *\"Where do tool-using agents tend to break in practice—and how do you guarantee a healthcare or financial client's sensitive data never leaks across tenants?\"*\n\n**🎙️ 20s Core Spoken Anchor**:\n> \"Tool-using agents break on malformed args, non-idempotent writes, infinite loops, and schema drift—so we enforce strict JSON schemas, idempotency keys, step caps, and hard SQL/ACL tenant isolation, never relying on prompts for data privacy.\"\n\n**🎙️ Full Spoken English Answer (~50–55s)**:\n> \"Yeah, tool-calling looks magical in demos until it hits prod—there are really five places it breaks: malformed arguments, non-idempotent writes, infinite retry loops, permission overreach, and silent upstream schema drift.\n>\n> So before any write action ships, I put three hard guardrails in code: every tool call validates arguments against a strict JSON schema before execution; state-changing actions require an `idempotency_key` plus a human-in-the-loop gate so retries never double-execute; and we enforce a hard `max_steps` fuse to kill looping agents before they burn tokens.\n>\n> And for healthcare or finance, you never rely on prompts for data privacy—prompts get jailbroken. We scrub PII upstream before inference, enforce `tenant_id` and ACL checks directly inside the SQL retrieval layer, and lock zero-data-retention terms with the model provider.\""
             },
             {
                         "id": "fde30-mod4-ode-q14",
@@ -666,5 +666,103 @@ export const FDE_30_COURSE: CourseSyllabus = {
     },
   ],
   published: true,
-  updatedAt: '2026-12-17T01:30:00Z',
+  updatedAt: '2026-12-17T01:40:00Z',
 };
+
+const TARGET_FDE30_MERGE_IDS = new Set([
+  'fde30-mod4-ode-q08',
+  'fde30-mod4-ode-q09',
+  'fde30-mod4-ode-q10',
+  'fde30-mod4-ode-q11',
+  'fde30-mod4-ode-q13',
+]);
+
+/**
+ * Incrementally merge updated Ode Q8–Q11 & Q13 (and any missing lessons)
+ * into an existing user course without overwriting UI/UX edits on Q1–Q7.
+ */
+export function refreshFde30Course(course: CourseSyllabus): CourseSyllabus {
+  if (
+    course.updatedAt &&
+    Date.parse(course.updatedAt) >= Date.parse(FDE_30_COURSE.updatedAt)
+  ) {
+    return course;
+  }
+
+  const seedLessonMap = new Map<
+    string,
+    (typeof FDE_30_COURSE)['modules'][number]['subSections'][number]['lessons'][number]
+  >();
+  for (const mod of FDE_30_COURSE.modules) {
+    for (const sub of mod.subSections) {
+      for (const lesson of sub.lessons) {
+        seedLessonMap.set(lesson.id, lesson);
+      }
+    }
+  }
+
+  const existingLessonIds = new Set<string>();
+  const existingModuleIds = new Set<string>();
+
+  const mergedModules = course.modules.map((mod) => {
+    existingModuleIds.add(mod.id);
+    const seedMod = FDE_30_COURSE.modules.find((m) => m.id === mod.id);
+    const existingSubIds = new Set<string>();
+
+    const mergedSubs = mod.subSections.map((sub) => {
+      existingSubIds.add(sub.id);
+      const seedSub = seedMod?.subSections.find((s) => s.id === sub.id);
+
+      const mergedLessons = sub.lessons.map((lesson) => {
+        existingLessonIds.add(lesson.id);
+        if (TARGET_FDE30_MERGE_IDS.has(lesson.id)) {
+          const fresh = seedLessonMap.get(lesson.id);
+          if (fresh) {
+            return { ...fresh, completed: lesson.completed };
+          }
+        }
+        return lesson;
+      });
+
+      if (seedSub) {
+        for (const seedLesson of seedSub.lessons) {
+          if (!existingLessonIds.has(seedLesson.id)) {
+            existingLessonIds.add(seedLesson.id);
+            mergedLessons.push(seedLesson);
+          }
+        }
+      }
+
+      return { ...sub, lessons: mergedLessons };
+    });
+
+    if (seedMod) {
+      for (const seedSub of seedMod.subSections) {
+        if (!existingSubIds.has(seedSub.id)) {
+          const freshLessons = seedSub.lessons.filter((l) => {
+            if (existingLessonIds.has(l.id)) return false;
+            existingLessonIds.add(l.id);
+            return true;
+          });
+          if (freshLessons.length > 0) {
+            mergedSubs.push({ ...seedSub, lessons: freshLessons });
+          }
+        }
+      }
+    }
+
+    return { ...mod, subSections: mergedSubs };
+  });
+
+  for (const seedMod of FDE_30_COURSE.modules) {
+    if (!existingModuleIds.has(seedMod.id)) {
+      mergedModules.push(seedMod);
+    }
+  }
+
+  return {
+    ...course,
+    modules: mergedModules,
+    updatedAt: FDE_30_COURSE.updatedAt,
+  };
+}

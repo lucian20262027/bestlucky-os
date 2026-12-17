@@ -1,7 +1,7 @@
 import { mergePmAcedSyllabus } from './pm-syllabus-merge';
 import { SEED_COURSES } from './seed-courses';
 import { MASTER_CONTROL_COURSE } from './seed-master-control';
-import { FDE_30_COURSE } from './seed-fde-30';
+import { FDE_30_COURSE, refreshFde30Course } from './seed-fde-30';
 import { RAG_AGENT_20_COURSE } from './seed-rag-agent-20';
 import { PYTHON_SQL_7DAY_COURSE } from './seed-python-sql-7day';
 import {
@@ -371,12 +371,9 @@ export function loadAppState(): AppState {
               Date.parse(MASTER_CONTROL_COURSE.updatedAt)
               ? rawCourses['master-control']
               : MASTER_CONTROL_COURSE,
-          'fde-30-guide':
-            rawCourses['fde-30-guide']?.updatedAt &&
-            Date.parse(rawCourses['fde-30-guide'].updatedAt) >=
-              Date.parse(FDE_30_COURSE.updatedAt)
-              ? rawCourses['fde-30-guide']
-              : FDE_30_COURSE,
+          'fde-30-guide': rawCourses['fde-30-guide']
+            ? refreshFde30Course(rawCourses['fde-30-guide'])
+            : FDE_30_COURSE,
           'rag-agent-20':
             rawCourses['rag-agent-20']?.updatedAt &&
             Date.parse(rawCourses['rag-agent-20'].updatedAt) >=
@@ -572,12 +569,9 @@ export function parseImportedState(jsonText: string): AppState | null {
               Date.parse(MASTER_CONTROL_COURSE.updatedAt)
               ? rawCourses['master-control']
               : MASTER_CONTROL_COURSE,
-          'fde-30-guide':
-            rawCourses['fde-30-guide']?.updatedAt &&
-            Date.parse(rawCourses['fde-30-guide'].updatedAt) >=
-              Date.parse(FDE_30_COURSE.updatedAt)
-              ? rawCourses['fde-30-guide']
-              : FDE_30_COURSE,
+          'fde-30-guide': rawCourses['fde-30-guide']
+            ? refreshFde30Course(rawCourses['fde-30-guide'])
+            : FDE_30_COURSE,
           'rag-agent-20':
             rawCourses['rag-agent-20']?.updatedAt &&
             Date.parse(rawCourses['rag-agent-20'].updatedAt) >=
