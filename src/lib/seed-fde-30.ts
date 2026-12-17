@@ -666,5 +666,5 @@ export const FDE_30_COURSE: CourseSyllabus = {
     },
   ],
   published: true,
-  updatedAt: '2026-12-16T17:15:00Z',
+  updatedAt: '2026-12-17T01:30:00Z',
 };
