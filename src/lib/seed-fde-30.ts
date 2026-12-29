@@ -510,20 +510,76 @@ export const FDE_30_COURSE: CourseSyllabus = {
   modules: [
     {
       id: 'fde30-mod0-field-stories',
-      title: 'Module 0 · FDE/FDPM 实战核心故事库（组织变革 / 失败复盘 / 破局）',
-      description: '高频实战大题沉淀区：经典部署难点、失败复盘、反外包破局，以及后续最成功的 FDE 故事都会放在这个模块里。',
+      title: 'Module 0 · FDE/FDPM 实战核心故事库（成功交付 / 组织变革 / 冲突破局）',
+      description: '高频实战大题沉淀区：涵盖最成功交付、无实权推变革、激励错位、失败复盘、跨组抵触、法务合规、数据孤岛，以及 X 实战圈精华参考。',
       titleStyle: DEFAULT_MODULE_STYLE,
       subSections: [
         {
-          id: 'fde30-mod0-sub-org-change',
-          title: '组织变革、失败部署与反外包破局（3 题高阶口语）',
+          id: 'fde30-mod0-sub-success',
+          title: '一、成功交付与破局方法论（核心正打故事）',
           titleStyle: DEFAULT_SUBSECTION_STYLE,
           lessons: [
             {
-              id: 'fde30-mod0-q1',
-              title: 'S1 · 部署最大的难点是什么？（激励错位 + 案例） ★',
+              id: 'fde30-mod0-s1',
+              title: 'S1 · 最成功的 FDE/FDPM 端到端交付故事 ★',
+              summary: 'Module 0 核心故事：Varick 3 步法 + Decagon 原语沉淀（Bomie & TikTok 实战）',
+              md: `## S1 · 最成功的 FDE / FDPM 端到端交付故事
+
+**How Interviewers Ask This**:
+- *"Walk me through your most successful FDE / AI deployment end-to-end. What made it work?"*
+- *"Tell me about a time you turned a messy, ambiguous workflow into a repeatable AI product."*
+
+> **📌 中文答题锚点**：套用 **Varick 3 步（Audit → Evals → Phased Rollout）+ Decagon 原语沉淀**：① **Audit**：Bomie 起步不做大系统，先 48 小时 Concierge 人工陪跑 22 家店 & 48 位达人，抓出真卡点（14 天对接周期 + 收银台 \`dashboard allergy\`）；② **Evals**：拿 **200 条真实交互**建评测基准，确定性规则（预算/FTC/30-40-30 托管）与 LLM（30 秒脚本）分离；③ **Rollout & Productize**：砍掉登录改为 **Register QR**，首单对接 **\`14天 → <48h\`（85% 复购）**、自助率 **80%**、达人 TTV **-30%**；扩展美容院时只换 Vertical Config 模板，不重写底座。
+
+**🎙️ Full Spoken English Answer (~65s)**:
+> "My cleanest end-to-end deployment win was scaling **Bomie AI** from a manual concierge pilot into a repeatable self-serve workflow across local merchants.
+>
+> When we started with 22 cafés and 48 creators, I refused to guess requirements from a whiteboard. I spent the first cycle doing hands-on workflow audits—running matches manually to see where both sides actually stalled. Two things jumped out: onboarding took 14 days of back-and-forth, and busy store staff had total 'dashboard allergy.'
+>
+> So I followed a strict three-step playbook: first, we locked deterministic rules—budgets, FTC checks, and 30/40/30 milestone escrow—in Python, leaving only matching and 30-second script generation to the LLM. Second, we built an evaluation benchmark across 200 real interactions so we could catch hallucinations before shipping. Third, we killed the extra dashboard login and embedded the flow into a counter register QR.
+>
+> That took time-to-first-collaboration from 14 days down to under 48 hours with an 85% repeat rate, lifted self-service usage to 80%, and cut creator time-to-value by 30%. Better yet, when we expanded from cafés to beauty salons, we didn't rebuild—we just swapped the vertical config and eval cases."
+
+**⚡ Follow-up (Enterprise Scale — TikTok Shop)**:
+> "At **TikTok Shop**, I applied the same audit-to-product loop at scale: diagnosing seller drop-off across a 100K Shopify pipeline and partnering with Engineering and Data Science to launch a self-serve portal plus Looker dashboard—lifting onboarding completion from 43% to 67%, and pairing that with a GenAI Ads Assistant that drove 25% more repeat campaigns and 22% fewer support tickets."`,
+            },
+            {
+              id: 'fde30-mod0-s2',
+              title: 'S2 · 没有实权如何判断项目能否成功并推动组织变革 ★',
+              summary: 'Module 0 核心故事：3 点项目筛选框架 + 30% AI / 70% 业务破局（TikTok 案例）',
+              md: `## S2 · 没有实权如何判断项目能否成功并推动组织变革（Qualification + 反外包）
+
+**How Interviewers Ask This**:
+- *"How do you decide whether an FDE project actually has a realistic chance of succeeding—and how do you drive change without direct authority?"*
+- *"What separates a true FDE engagement from an outsourced dev project?"*
+
+> **📌 中文答题锚点**：① **3 点项目筛选（Qualification）**：有实权的业务一把手（非纯 IT）+ 4–6 周可见效且让一线受益的窄切口 + 愿从小试点起步而非 Day-1 大爆炸；② **30% AI + 70% 业务破局（TikTok 案例）**：不推全公司大改，先拿一个高痛点 Onboarding 漏斗把完成率从 \`43% → 67%\`，用战果把“外部强推”变成“内部拉动”。
+
+**🎙️ Full Spoken English Answer (~65s)**:
+> "That's the exact paradox of FDE work—if a CEO struggles to force change internally, an external vendor definitely can't! So before committing months, I qualify every engagement on three things: first, is there a real business owner with authority—not just an IT team—owning the outcome? Second, can we isolate a narrow 4-to-6-week wedge that visibly helps frontline users, rather than threatening their jobs? And third, will they start small instead of demanding a Day-1 big bang?
+>
+> Once those conditions hold, I follow a '30% AI, 70% business' rule to drive change without formal authority. At **TikTok Shop**, when I had to align Product, Ops, Legal, and BD across regions, I didn't pitch a grand reorg. I picked one painful seller onboarding bottleneck, ran a small reversible pilot that lifted completion from 43% to 67%, and handed that win straight to leadership.
+>
+> When frontline operators save hours and execs see hard ROI, pull replaces push—and that's what separates a real FDE from an outsourced dev shop."
+
+**⚡ Likely Follow-ups**:
+- **What do you do when the customer insists on a big-bang rollout anyway?**
+  > "I don't fight them abstractly—I frame it as risk protection: 'We can still aim for the full vision, let's just prove the core workflow on one team in 4 weeks first so we don't scale the wrong assumptions across 500 people.'"
+- **How do you tell a senior stakeholder the organization isn't ready without killing the deal?**
+  > "I keep it constructive and concrete: I never say 'your team isn't ready.' Instead I say, 'To hit your Q2 target, we need X owner and Y data access locked first—let's run a two-week discovery sprint to clear those gates before full engineering starts.'"`,
+            },
+          ].map((l) => makeLesson(l.id, l.title, l.summary, l.md)),
+        },
+        {
+          id: 'fde30-mod0-sub-conflicts',
+          title: '二、硬核踩坑、冲突与阻力化解 + X 实战精华附件',
+          titleStyle: DEFAULT_SUBSECTION_STYLE,
+          lessons: [
+            {
+              id: 'fde30-mod0-s3',
+              title: 'S3 · 部署最大的难点是什么？（激励错位 + 案例） ★',
               summary: 'Module 0 核心故事：组织变革、激励错位与 AI 出错兜底（Bomie 实战）',
-              md: `## S1 · 部署最大的难点是什么？（激励错位 + 案例）
+              md: `## S3 · 部署最大的难点是什么？（激励错位 + AI 出错兜底）
 
 **How Interviewers Ask This**:
 - *"What are the biggest difficulties in an FDE deployment? Can you walk me through a real example?"*
@@ -545,10 +601,10 @@ export const FDE_30_COURSE: CourseSyllabus = {
   > "If friction is just a missing integration or UI habit, I push through and smooth the workflow. If the core incentive is misaligned—meaning the actual user gets zero upside—I shrink scope immediately to a wedge where they directly benefit."`,
             },
             {
-              id: 'fde30-mod0-q2',
-              title: 'S2 · 讲一次你失败的部署经历（Failure Story） ★',
+              id: 'fde30-mod0-s4',
+              title: 'S4 · 讲一次你失败的部署经历（Failure Story） ★',
               summary: 'Module 0 核心故事：掉进外包交付陷阱后的真实复盘与转型',
-              md: `## S2 · 讲一次你失败的部署经历（Failure Story）
+              md: `## S4 · 讲一次你失败的部署经历（Failure Story）
 
 **How Interviewers Ask This**:
 - *"Tell me about a time a deployment failed or didn't stick. What happened?"*
@@ -570,29 +626,110 @@ export const FDE_30_COURSE: CourseSyllabus = {
   > "Yes—if I can't name the specific operator whose week gets visibly easier in 4 to 6 weeks, I tell the sponsor upfront: let's pause the build and validate a smaller manual wedge first rather than burning months on shelfware."`,
             },
             {
-              id: 'fde30-mod0-q3',
-              title: 'S3 · 没有实权如何推动组织变革（Qualification + 反外包） ★',
-              summary: 'Module 0 核心故事：3 点项目筛选框架 + 30% AI / 70% 业务破局（TikTok 案例）',
-              md: `## S3 · 没有实权如何推动组织变革（Qualification + 反外包）
+              id: 'fde30-mod0-s5',
+              title: 'S5 · 跨组冲突：一线老员工冷暴力抵触、不给数据怎么破？ ★',
+              summary: 'Module 0 核心故事：Turn the Skeptic into the Rubric Owner（TikTok 实战）',
+              md: `## S5 · 跨组冲突：一线老员工冷暴力抵触、不给数据怎么破？
 
 **How Interviewers Ask This**:
-- *"How do you decide whether an FDE project actually has a realistic chance of succeeding—and how do you drive change without direct authority?"*
-- *"What separates a true FDE engagement from an outsourced dev project?"*
+- *"Tell me about a time a stakeholder or frontline team actively resisted your AI rollout—or refused to share data/access. How did you turn them around?"*
+- *"How do you handle cross-functional turf wars when deploying AI across departments?"*
 
-> **📌 中文答题锚点**：① **3 点项目筛选（Qualification）**：有实权的业务一把手（非纯 IT）+ 4–6 周可见效且让一线受益的窄切口 + 愿从小试点起步而非 Day-1 大爆炸；② **30% AI + 70% 业务破局（TikTok 案例）**：不推全公司大改，先拿一个高痛点 Onboarding 漏斗把完成率从 \`43% → 67%\`，用战果把“外部强推”变成“内部拉动”。
+> **📌 中文答题锚点**：吸收 **\`@InnaLyceyum\` 反抵触神招：Turn the skeptic into the Rubric Owner** + **先收「例外清单」不硬抢接口**：① 不在 Day 1 硬要全量数据库权限，先找一线老员工收「例外清单」（哪些工单 AI 搞不定、现在谁兜底）；② 让最焦虑、最挑刺的资深业务/法务骨干当 Ground Truth 规则与验收 Owner，把他的经验写进 Eval Rubric；③ 用 **TikTok Shop** 跨 Ops/Product/Legal/BD 对齐实战收尾（保住 >90% creator retention）。
 
-**🎙️ Full Spoken English Answer (~65s)**:
-> "That's the exact paradox of FDE work—if a CEO struggles to force change internally, an external vendor definitely can't! So before committing months, I qualify every engagement on three things: first, is there a real business owner with authority—not just an IT team—owning the outcome? Second, can we isolate a narrow 4-to-6-week wedge that visibly helps frontline users, rather than threatening their jobs? And third, will they start small instead of demanding a Day-1 big bang?
+**🎙️ Full Spoken English Answer (~60s)**:
+> "Yeah, you run into quiet resistance all the time—if frontline teams feel like you're there to automate their job away, they'll simply slow-walk data access and turf-protect.
 >
-> Once those conditions hold, I follow a '30% AI, 70% business' rule to drive change without formal authority. At **TikTok Shop**, when I had to align Product, Ops, Legal, and BD across regions, I didn't pitch a grand reorg. I picked one painful seller onboarding bottleneck, ran a small reversible pilot that lifted completion from 43% to 67%, and handed that win straight to leadership.
+> My playbook is to **turn the biggest skeptic into the Rubric Owner**. Instead of demanding full API pipes from IT on Day 1, I sit with the most vocal frontline operator and ask for their 'exception list'—the messy edge cases they hate dealing with and the rules only they know. Then I codify their exact domain rules into our Ground Truth eval suite and make them the sign-off owner for quality.
 >
-> When frontline operators save hours and execs see hard ROI, pull replaces push—and that's what separates a real FDE from an outsourced dev shop."
+> At **TikTok Shop**, when I had to align Product, Engineering, Legal, and Ops during high regulatory uncertainty, nobody wanted another rigid process. By anchoring on their exact risk concerns first and letting Ops co-own the escalation paths, we kept cross-functional alignment tight and held creator retention above 90%. Once skeptics see their judgment defines the bar—and the tool only eats their worst busywork—they shift from blocking you to pulling you in."
 
-**⚡ Likely Follow-ups**:
-- **What do you do when the customer insists on a big-bang rollout anyway?**
-  > "I don't fight them abstractly—I frame it as risk protection: 'We can still aim for the full vision, let's just prove the core workflow on one team in 4 weeks first so we don't scale the wrong assumptions across 500 people.'"
-- **How do you tell a senior stakeholder the organization isn't ready without killing the deal?**
-  > "I keep it constructive and concrete: I never say 'your team isn't ready.' Instead I say, 'To hit your Q2 target, we need X owner and Y data access locked first—let's run a two-week discovery sprint to clear those gates before full engineering starts.'"`,
+**⚡ Follow-up (What if they still refuse to cooperate?)**:
+> "Then I escalate cleanly to the executive sponsor—not to complain, but to clarify ownership: 'We have two options: either team X assigns a 30-minute SME owner this week, or we deprioritize their workflow for Phase 2 and launch with team Y first.' Clarity around trade-offs usually unblocks things fast."`,
+            },
+            {
+              id: 'fde30-mod0-s6',
+              title: 'S6 · 法务 / 隐私 / 安全合规卡脖子怎么破？ ★',
+              summary: 'Module 0 核心故事：确定性护栏 + 影子回放（Shadow Replay）+ Optionality',
+              md: `## S6 · 法务 / 隐私 / 安全合规卡脖子怎么破？
+
+**How Interviewers Ask This**:
+- *"Tell me about a time Legal or InfoSec pushed back on an AI deployment. How did you get them comfortable without neutering the product?"*
+- *"How do you handle privacy, compliance, and vendor lock-in concerns in a regulated client deployment?"*
+
+> **📌 中文答题锚点**：吸收 **Suraj 安全架构 + Andrew Ng Optionality + TikTok/Bomie 合规实战**：① **绝不拿 Prompt 哄法务**（*Legal never trusts prompt promises*），把隐私与合规放进确定性代码层：上游 **PII 脱敏**、检索层硬带 **\`tenant_id\` / Row-Level RBAC**、高危写操作加 **HITL 审批门**；② **Shadow Replay（影子回放）**拿着 Pass/Fail 审计报表找法务签字；③ **Optionality 解耦**，不绑死单一模型商。
+
+**🎙️ Full Spoken English Answer (~60s)**:
+> "Legal and Security should be tough—and honestly, they never trust 'we told the model in the prompt not to leak data,' nor should they! So when compliance pushes back, I never argue in the abstract; I move safety out of the prompt and into deterministic architecture.
+>
+> Specifically, I bring three concrete guarantees to the review: first, upstream PII scrubbing and strict row-level RBAC in the retrieval layer so a user physically cannot retrieve unauthorized records; second, deterministic guardrails and a human-in-the-loop gate on any high-stakes write path—just like we did with **Bomie's** FTC compliance checks and milestone payouts, or **SAIO's** human-escalation paths at TikTok; and third, a **shadow-mode replay** on historical tickets so Legal sees hard pass/fail metrics and audit logs before a single live customer touches it.
+>
+> I also keep the eval suite decoupled from any single LLM vendor so the client keeps full optionality. Once Legal sees verifiable controls and an audit trail instead of hand-waving, they usually turn into our strongest ally."
+
+**⚡ Follow-up (What if Legal wants zero AI on a specific step?)**:
+> "I agree immediately on that step! If a deterministic rule or template can satisfy compliance with 100% predictability—like financial payouts or mandatory legal disclosures—putting an LLM there is all risk and zero upside."`,
+            },
+            {
+              id: 'fde30-mod0-s7',
+              title: 'S7 · 客户数据孤岛 / 脏数据，不等大迁移怎么先落地？ ★',
+              summary: 'Module 0 核心故事：Varick 薄只读接入 + 死信隔离（No Big-Bang Migration）',
+              md: `## S7 · 客户数据孤岛 / 脏数据，不等大迁移怎么先落地？
+
+**How Interviewers Ask This**:
+- *"You arrive at a client site and their data is scattered across legacy tools, spreadsheets, and third-party SaaS with no clean warehouse. How do you deploy without stalling for 6 months?"*
+- *"How do you balance messy client data reality against speed to value?"*
+
+> **📌 中文答题锚点**：吸收 **Varick CEO（不搞大迁移，API 叠在现有数据层）+ 防御性工程思维**：① **拒绝 6 个月大数仓迁移**：在现有表/第三方 API 上包一层薄只读接口（Thin Read API），模型只做上层编排；② **防御性接入 + 死信隔离（Dead-letter quarantine）**，隔离坏数据并生成清理清单；③ **30% AI + 70% 业务切片先跑价值**，证明 ROI 后客户自然愿意投钱修上游数据。
+
+**🎙️ Full Spoken English Answer (~55s)**:
+> "If you wait for an enterprise client to finish a six-month data warehouse cleanup before shipping AI, your project is dead on arrival! My rule is: **never block first value on a big-bang data migration**.
+>
+> Instead, I wrap a thin, read-only orchestration layer directly over where their data already lives—whether that's legacy databases, Shopify connectors, or messy spreadsheets—and only pull the narrow fields needed for our first high-value slice. Then I put defensive ingestion in front of the model: strict schema checks and a dead-letter quarantine so malformed records fail gracefully and generate a clean cleanup list for the client, instead of crashing the pipeline.
+>
+> We saw this with **TikTok's** 100K-seller Shopify pipeline and **Bomie's** messy merchant inputs: once you prove real business value on one clean slice—like lifting onboarding from 43% to 67%—leadership suddenly finds the budget to fix upstream data hygiene for Phase 2."
+
+**⚡ Follow-up (Doesn't wrapping messy legacy systems create tech debt?)**:
+> "It does if you leave it unversioned—so I treat that thin adapter as a temporary bridge behind a clean internal schema contract. Once the use case proves ROI, engineering can swap the underlying data pipe without touching our prompts or evals."`,
+            },
+            {
+              id: 'fde30-mod0-s8-ref',
+              title: '8 · 附件参考：X 实战圈 5 大高价值洞察汇总',
+              summary: '行业参考附录：Decagon / Varick / Andrew Ng / Suraj / Ode 点名分析与反抵触精华',
+              md: `## 8 · 附件参考：X 实战圈 5 大高价值洞察汇总
+
+> 检索来源：X 平台中英文 AI 实战讨论（2026-12-28，12 篇高赞长文与热议串），用于考前快速校准行业视角与高级表达。
+
+### 1. 为什么专门需要 FDPM？（直接点名 Ode）
+- **Nasser Ghanemzadeh（\`@ghanemzadeh\`）**：直接点名 **Ode** 早期只派纯工程师进场，结果“项目明明成功了，却差点被客户开除”——因为缺了懂业务结果的人。
+  - **金句**：*"FDPM owns the **what & why**; FDE owns the **how**. A traditional PM owns a product; an FDPM owns the **outcome for one customer**."*
+- **Lee Lagdameo（\`@Lee_Lagdameo\`）& Ryoma Inose（\`@ryomainose\`）**：顶尖 FDPM 本质是 **"Forward Deployed Entrepreneur"**——咨询级商业拆解 + YC 级创业速度 + AI 动手能力。
+
+### 2. 成功案例与工程落地方法论（Decagon / Varick / Sierra）
+- **Varick CEO（\`@vasuman\`，5.4K 收藏）3 步法**：\`Audit（蹲点 1–2 周画流程）→ Evals（照人工步骤打分，用 Eval 给高管建立 ROI 信任）→ Deployment（绝不先搞大迁移，直接在现有表/API 上叠编排层）\`。
+- **规则 vs. Agent 黄金判断**：规则明确+输入固定 → **纯代码**；规则明确+输入非结构化（邮件/PDF/扫描件） → **Agent**；每月只跑 5 次的低频任务 → **不做**。
+- **Decagon CEO（\`@thejessezhang\`）**：引用 Palantir CTO 名言 *"FDEs eat pain and excrete product."* Decagon 靠产品化让 **2/3 部署工作自动化**，大银行/航司几天即可上线；如果吃下痛苦后只吐出更多一次性定制，那就是外包生意而不是 FDE。
+- **Sierra**：*"一小时就能做出惊艳 Demo，难的是在几百万次真实对话里稳定工作。"*
+
+### 3. 法务、安全、隐私与合规硬架构（Suraj Sharma / Andrew Ng）
+- **Suraj Sharma（\`@suraj_sharma14\`，3K 收藏）4 大企业过审基建**：
+  1. **Deterministic PII Proxy**：进模型前把 SSN/银行卡号替换成 UUID，输出后再还原并留不可篡改审计日志；
+  2. **Row-Level RBAC RAG**：检索层硬控权限，基层员工物理上不可能检索到高管 M&A 文档；
+  3. **5 分钟 Scoped JWT + 异步审批门**：高危写操作（如 $50k 采购单）暂停等人类在 Slack 点 Approve；
+  4. **Shadow Replay Harness**：上线前先用过去 **500 条历史工单做影子回放**，拿着准确率报告找高管与法务签字。
+- **Andrew Ng（\`@AndrewYNg\`）**：客户最怕 **Vendor Lock-in（供应商锁定）**，好 FDE 必须保留 **Optionality（模型可切换性）**。
+
+### 4. 跨组冲突、数据孤岛与一线冷暴力抵触破局（\`@libufan0918\` / \`@InnaLyceyum\` / \`@bimchangzhu\`）
+- **核心痛点**：老板想降本，一线怕被 AI 替代 + 部门墙，第一步连数据接口都拿不到。
+- **\`@InnaLyceyum\` 实战 3 步法**：
+  1. 先不硬要数据接口，先找一线收 **「例外清单」**；
+  2. **把“被替代焦虑最重的人”变成规则 Owner**，把他的经验直接写成验收样本、名字写进交付文档；
+  3. 第 61 天只问老板三件事：**正式岗位、预算、验收权**（缺一不扩场景）。
+- **\`@Jasonson1107\`**：**30% AI + 70% 业务 + 1 个真实痛点**（最小切口理论）。
+- **\`@seariver_qd\`**：发起者（老板/校领导）和使用者（一线/老师）目标错位必死；必须让一线也直接受益。
+
+### 5. 市场基准与企业难点（\`@astaxie\` / \`@AdrianPunk115\` / \`@moral112233\`）
+- **Anthropic 5 阶段 13 步经验**：搭 Agent 本身很少是最耗时的，**环境准备、系统权限、SME 专家时间、范围界定与签字**才是真瓶颈。
+- **\`@moral112233\`**：AI 概率出错，**出了事谁兜底没人想好**，因此 FDE/FDPM 必须提前定义护栏与 HITL 责任边界。`,
             },
           ].map((l) => makeLesson(l.id, l.title, l.summary, l.md)),
         },
@@ -756,7 +893,7 @@ export const FDE_30_COURSE: CourseSyllabus = {
     },
   ],
   published: true,
-  updatedAt: '2026-12-29T05:10:00Z',
+  updatedAt: '2026-12-29T06:50:00Z',
 };
 
 const TARGET_FDE30_MERGE_IDS = new Set([
@@ -797,6 +934,9 @@ export function refreshFde30Course(course: CourseSyllabus): CourseSyllabus {
   const mergedModules = course.modules.map((mod) => {
     existingModuleIds.add(mod.id);
     const seedMod = FDE_30_COURSE.modules.find((m) => m.id === mod.id);
+    if (mod.id === 'fde30-mod0-field-stories' && seedMod) {
+      return seedMod;
+    }
     const existingSubIds = new Set<string>();
 
     const mergedSubs = mod.subSections.map((sub) => {
