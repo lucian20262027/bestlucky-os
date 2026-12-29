@@ -692,44 +692,118 @@ export const FDE_30_COURSE: CourseSyllabus = {
 > "It does if you leave it unversioned—so I treat that thin adapter as a temporary bridge behind a clean internal schema contract. Once the use case proves ROI, engineering can swap the underlying data pipe without touching our prompts or evals."`,
             },
             {
-              id: 'fde30-mod0-s8-ref',
-              title: '8 · 附件参考：X 实战圈 5 大高价值洞察汇总',
-              summary: '行业参考附录：Decagon / Varick / Andrew Ng / Suraj / Ode 点名分析与反抵触精华',
-              md: `## 8 · 附件参考：X 实战圈 5 大高价值洞察汇总
+              id: 'fde30-mod0-s8',
+              title: 'S8 · 商业边界：防 Scope Creep 与漂亮撤场交接（Handoff） ★',
+              summary: 'Module 0 核心故事：One-Page Charter + Stop Line 红线 + 1 页交接手册',
+              md: `## S8 · 商业边界：防 Scope Creep 与漂亮撤场交接（Handoff）
 
-> 检索来源：X 平台中英文 AI 实战讨论（2026-12-28，12 篇高赞长文与热议串），用于考前快速校准行业视角与高级表达。
+**How Interviewers Ask This**:
+- *"Clients always want 'just one more feature' during a deployment. How do you manage scope creep—and how do you actually hand off a system so the client can run it without you?"*
+- *"What does a clean exit / handoff look like in a forward-deployed engagement?"*
+
+> **📌 中文答题锚点**：吸收 **\`@ChaseBuildsAI\`（Stop Line + Single Source of Truth + 1页交接手册）+ \`@rishabmotgi\`（避免撤场依赖）**：① **防 Scope Creep**：前两周签 **One-Page Charter + 明确 Out-of-Scope 清单**，先锁“单一指标字典（Single Source of Truth）”再读数据；② **Stop Line 红线**：可逆自动跑，涉及 Send/Spend/Publish 必须停在人工确认；③ **撤场 Handoff**：不是丢个登录账号，而是交接 **Named Internal Owner + 1 页运行手册**（能做什么/不能做什么、Stop Line、日志在哪与每周抽检项、漏接兜底）。
+
+**🎙️ Full Spoken English Answer (~60s)**:
+> "Scope creep and messy handoffs are the two fastest ways an FDE engagement turns into an endless consulting retainer. So I lock both down on Day 1.
+>
+> First, before writing code, I align the sponsor on a one-page charter that includes an explicit **Out-of-Scope list** and a **Single Source of Truth** metric dictionary—because half the time when people say 'the AI got it wrong,' it's really that two departments had two definitions of the same metric. I also define a clear **Stop Line**: reversible work runs autonomously, while anything that sends, spends, or modifies a locked record waits for human sign-off.
+>
+> Second, a real handoff isn't tossing over a login and disappearing. We did this with **Bomie's** local merchants and **TikTok's** ops teams: I pair with a named internal Day-2 owner and hand them a one-page runbook—what the agent does and doesn't do, the one-sentence stop line, where the logs live, what to spot-check weekly, and the fallback path when it misses. That way, the client owns the capability instead of staying dependent on us."
+
+**⚡ Follow-up (What if the client insists on adding a new request mid-sprint?)**:
+> "I never say 'no' flatly—I say 'yes, in Phase 2, or we swap it in.' I show them the exact trade-off: 'We can add X to this sprint if we move Y out, or we log X for Phase 2 after we hit our Friday launch gate.' Putting the trade-off on paper keeps scope clean without friction."`,
+            },
+            {
+              id: 'fde30-mod0-s9',
+              title: 'S9 · Day-2 运维：基座模型升级、规则漂移与自动回滚 ★',
+              summary: 'Module 0 核心故事：5% Shadow 灰度 + Monthly Re-implementation + 自动回滚',
+              md: `## S9 · Day-2 运维：基座模型升级、规则漂移与自动回滚
+
+**How Interviewers Ask This**:
+- *"Shipping Day 1 is easy—what happens on Day 60 when the client's business rules change weekly or OpenAI/Anthropic drops a new model? How do you keep production from breaking?"*
+- *"How do you manage prompt drift, model upgrades, and rollbacks in production?"*
+
+> **📌 中文答题锚点**：吸收 **Anthropic 5 阶段 Sustain + \`@suraj_sharma14\`（5% Shadow + Prompt 即发布）+ \`@ChaseBuildsAI\`（Monthly Re-implementation）**：① **"Prompt edits are deploys"**——所有 Prompt/Config 变更全走版本化与 Eval 回归门禁，指标下跌自动回滚（Rollback）；② **5% Shadow Traffic Comparator**——新模型先走 5% 影子流量对比轨迹，不盲目对非确定性系统直接切流量；③ **Monthly Re-implementation**——每月拿上月错例在新模型上重跑，**主动删掉过时的旧 Prompt 补丁**。
+
+**🎙️ Full Spoken English Answer (~60s)**:
+> "Getting to Day 1 is only half the battle—Day-2 drift is where production agents quietly break. Business promos change weekly, upstream schemas drift, and frontier models upgrade every quarter.
+>
+> My rule is simple: **treat prompt and config edits exactly like code deploys**. Everything is versioned behind a regression eval gate—like the 200-interaction benchmark we built at **Bomie**—so any drop in pass rate or citation accuracy triggers an automatic rollback. When upgrading to a new base model, I never flip 100% of live traffic overnight; I route 5% through a **shadow traffic comparator** to diff tool trajectories silently against the current prod model.
+>
+> One habit I love is a **monthly re-implementation**: every month I replay last month's failures on the newest model and actually *delete* old prompt workarounds that are no longer needed. Keeping evals fresh and removing stale hacks turns model upgrades into routine maintenance instead of fire drills."
+
+**⚡ Follow-up (What if a live provider outage or latency spike hits?)**:
+> "We build a deterministic fallback chain upfront—frontier model → fast mid-tier model → safe template or human escalation—and test those degradation paths before launch so a provider 429 or 503 never leaves the user hanging."`,
+            },
+            {
+              id: 'fde30-mod0-s10',
+              title: 'S10 · 内部冲突：FDE 与总部 Core Product 抢 Roadmap 怎么破？ ★',
+              summary: 'Module 0 核心故事：隔离薄适配层止血 + Rule of Three 抽回平台主干',
+              md: `## S10 · 内部冲突：FDE 与总部 Core Product 抢 Roadmap 怎么破？
+
+**How Interviewers Ask This**:
+- *"Tell me about a time the customer urgently needed a capability that Core Product refused to put on the roadmap. How did you handle the conflict between field urgency and platform tech debt?"*
+- *"How do you avoid FDEs becoming an isolated consulting silo disconnected from Core Product?"*
+
+> **📌 中文答题锚点**：吸收 **ElevenLabs（嵌进产品组）+ Serval（砍掉传话筒）+ Decagon（吃下痛苦、吐出原语）+ Rule of Three**：① 不拿单客户急单绑架总部 Roadmap，先在现场用**隔离的薄适配层（Isolated Adapter）**止血交付；② **绝不把“一次性补丁”伪装成产品**——用 **Rule of Three** 攒够 2–3 家客户的真实量化痛苦（及成本/留存数据），再找 Core Product 对齐把共性能力抽回主干；③ 参考 **TikTok Shop** 跨 Ops/Product/Eng/Data 实战，把现场 Onboarding 痛点沉淀成标准化 Self-Serve Portal。
+
+**🎙️ Full Spoken English Answer (~60s)**:
+> "That tension is classic in forward-deployed work: the customer needs a fix by Friday, Core Product says it's not on the Q3 roadmap, and if you're not careful, FDEs either stall the deal or pile up one-off spaghetti code that turns the company into a services shop.
+>
+> When that happens, I separate **short-term unblocking** from **long-term platformization**. First, I never hijack Core Product's roadmap for a single customer's edge case—I unblock the client using a thin, isolated adapter behind our schema contract so we hit their launch date without polluting core.
+>
+> Second, I use a **Rule of Three** to bring field wins back into the platform: once I see the same bottleneck repeat across two or three deployments, I package the hard metrics—hours saved, deflection, or conversion lift—and partner with Core Product to graduate it into a native primitive. That's literally how we turned messy field hacks into a standardized self-serve portal at **TikTok Shop** and reusable vertical configs at **Bomie**."
+
+**⚡ Follow-up (What if Core Product still pushes back even after 3 clients?)**:
+> "Then I speak their language—cost-to-serve and support load. I show how much engineering time is bleeding into maintaining those three custom adapters versus building one clean config primitive once. Framing it as engineering leverage usually wins them over."`,
+            },
+            {
+              id: 'fde30-mod0-s11-ref',
+              title: '11 · 附件参考：X 实战圈全维度洞察汇总（5 大专题 + 5 轮面试）',
+              summary: '行业参考附录：Sierra/Decagon/Anthropic/Serval/ElevenLabs 案例 + 5 轮面试全景',
+              md: `## 11 · 附件参考：X 实战圈全维度洞察汇总（含 5 大专题 + 大厂 5 轮面试全景）
+
+> 检索来源：X 平台中英文 AI 实战讨论（2026-12-28 两轮深度检索，覆盖 27 篇高赞长文、行业基准与一线回复串，含 **Sierra、Decagon、Anthropic、OpenAI、Palantir、Serval、ElevenLabs、Varick、Andrew Ng、Suraj Sharma** 等）。
 
 ### 1. 为什么专门需要 FDPM？（直接点名 Ode）
 - **Nasser Ghanemzadeh（\`@ghanemzadeh\`）**：直接点名 **Ode** 早期只派纯工程师进场，结果“项目明明成功了，却差点被客户开除”——因为缺了懂业务结果的人。
   - **金句**：*"FDPM owns the **what & why**; FDE owns the **how**. A traditional PM owns a product; an FDPM owns the **outcome for one customer**."*
 - **Lee Lagdameo（\`@Lee_Lagdameo\`）& Ryoma Inose（\`@ryomainose\`）**：顶尖 FDPM 本质是 **"Forward Deployed Entrepreneur"**——咨询级商业拆解 + YC 级创业速度 + AI 动手能力。
 
-### 2. 成功案例与工程落地方法论（Decagon / Varick / Sierra）
-- **Varick CEO（\`@vasuman\`，5.4K 收藏）3 步法**：\`Audit（蹲点 1–2 周画流程）→ Evals（照人工步骤打分，用 Eval 给高管建立 ROI 信任）→ Deployment（绝不先搞大迁移，直接在现有表/API 上叠编排层）\`。
-- **规则 vs. Agent 黄金判断**：规则明确+输入固定 → **纯代码**；规则明确+输入非结构化（邮件/PDF/扫描件） → **Agent**；每月只跑 5 次的低频任务 → **不做**。
-- **Decagon CEO（\`@thejessezhang\`）**：引用 Palantir CTO 名言 *"FDEs eat pain and excrete product."* Decagon 靠产品化让 **2/3 部署工作自动化**，大银行/航司几天即可上线；如果吃下痛苦后只吐出更多一次性定制，那就是外包生意而不是 FDE。
-- **Sierra**：*"一小时就能做出惊艳 Demo，难的是在几百万次真实对话里稳定工作。"*
+### 2. 顶级垂直行业真实案例与工程落地（Sierra / Decagon / Harvey / Serval / Varick）
+- **Sierra（\`$400M+ ARR\` · \`@aaina_narang\` / \`@davidshimel\`）**：曾帮一家 **$40B+ 营收零售巨头从首次会议到 Agent 上线仅用 27 天**；核心工作是平衡 **Determinism vs. Creativity + Context 管理**，并把跨客户模式沉淀进平台。
+- **Harvey & Wonderful**：**Harvey（\`$100M+ ARR\`）** 派 Legal Engineers 与律师并肩；**Wonderful（\`$125M ARR\`）** 超过 **70%** 的单场景客户在 **3 个月内**扩展到多个工作流。
+- **Serval（\`@AlexMcLeodX\`）**：用 \`Deployment Strategists（前技术型 PM 居多）+ Deployed SWEs + Deployment Success Engineers\` 铁三角取代传统多级传话筒，大客户年增 **500%**。
+- **Varick CEO（\`@vasuman\`，5.4K 收藏）3 步法**：\`Audit（蹲点 1–2 周画流程）→ Evals（照人工步骤打分建立高管 ROI 信任）→ Deployment（绝不先搞大迁移，直接在现有表/API 上叠编排层）\`；规则+输入均固定走纯代码，规则固定+输入非结构化才上 Agent。
+- **Decagon CEO（\`@thejessezhang\`）**：引用 Palantir CTO 名言 *"FDEs eat pain and excrete product."* Decagon 靠产品化让 **2/3 部署工作自动化**；如果吃下痛苦只吐出一次性定制，那就是外包生意。
 
-### 3. 法务、安全、隐私与合规硬架构（Suraj Sharma / Andrew Ng）
-- **Suraj Sharma（\`@suraj_sharma14\`，3K 收藏）4 大企业过审基建**：
-  1. **Deterministic PII Proxy**：进模型前把 SSN/银行卡号替换成 UUID，输出后再还原并留不可篡改审计日志；
-  2. **Row-Level RBAC RAG**：检索层硬控权限，基层员工物理上不可能检索到高管 M&A 文档；
-  3. **5 分钟 Scoped JWT + 异步审批门**：高危写操作（如 $50k 采购单）暂停等人类在 Slack 点 Approve；
-  4. **Shadow Replay Harness**：上线前先用过去 **500 条历史工单做影子回放**，拿着准确率报告找高管与法务签字。
-- **Andrew Ng（\`@AndrewYNg\`）**：客户最怕 **Vendor Lock-in（供应商锁定）**，好 FDE 必须保留 **Optionality（模型可切换性）**。
+### 3. 商业边界、Scope Creep 与撤场交接（\`@ChaseBuildsAI\` / \`@rishabmotgi\` / \`@alex__ha12\`）
+- **Stop Line（红线法则）**：可逆操作自动跑；任何 **Send / Spend / Publish / 修改锁定记录** 的动作必须停在人类点头前。
+- **Single Source of Truth**：先锁指标字典再接 AI——*"Most 'the AI got it wrong' stories are really 'the company had two answers.'"*
+- **One-Page Charter + Out-of-Scope 清单**：前 2 周 Discovery 决定 80% 成败，白纸黑字写明“不做什么”。
+- **真正的 Handoff**：给客户内部 **Named Owner** 一份 1 页手册（能做什么/不能做什么 + Stop Line + 日志位置与每周抽检项 + 漏接兜底），避免客户依赖外部 Retainer。
 
-### 4. 跨组冲突、数据孤岛与一线冷暴力抵触破局（\`@libufan0918\` / \`@InnaLyceyum\` / \`@bimchangzhu\`）
-- **核心痛点**：老板想降本，一线怕被 AI 替代 + 部门墙，第一步连数据接口都拿不到。
-- **\`@InnaLyceyum\` 实战 3 步法**：
-  1. 先不硬要数据接口，先找一线收 **「例外清单」**；
-  2. **把“被替代焦虑最重的人”变成规则 Owner**，把他的经验直接写成验收样本、名字写进交付文档；
-  3. 第 61 天只问老板三件事：**正式岗位、预算、验收权**（缺一不扩场景）。
-- **\`@Jasonson1107\`**：**30% AI + 70% 业务 + 1 个真实痛点**（最小切口理论）。
-- **\`@seariver_qd\`**：发起者（老板/校领导）和使用者（一线/老师）目标错位必死；必须让一线也直接受益。
+### 4. 法务、安全隐私与 Day-2 运维回滚（Suraj / Andrew Ng / Anthropic 5 阶段）
+- **Suraj Sharma（\`@suraj_sharma14\`）4 大企业过审基建 + 运维栈**：
+  1. **Deterministic PII Proxy**：进模型前把 SSN/卡号换 UUID，输出还原 + 审计日志；
+  2. **Row-Level RBAC RAG**：检索层硬控权限；
+  3. **5 分钟 Scoped JWT + 异步审批门**：高危写操作（如 $50k 采购单）等 Slack 点 Approve；
+  4. **5% Shadow Traffic Comparator + Fallback Chain + 自动回滚**：*"Prompt edits are deploys. Treat them like deploys."*
+- **Andrew Ng（\`@AndrewYNg\`）**：客户最怕 **Vendor Lock-in**，好 FDE 必须保留 **Optionality（模型可切换性）**。
+- **Anthropic 5 阶段（\`@Nicolo_Tognoni\`）**：拿**真实脏数据**建 Eval；上线卡点通常是 **No single decision owner + No rollback plan**；指定 Eval 长期 Owner 让模型升级常态化。
+- **Monthly Re-implementation（\`@ChaseBuildsAI\`）**：每月拿上月错例在新模型重跑，**主动删掉不再需要的旧 Prompt 补丁**。
 
-### 5. 市场基准与企业难点（\`@astaxie\` / \`@AdrianPunk115\` / \`@moral112233\`）
-- **Anthropic 5 阶段 13 步经验**：搭 Agent 本身很少是最耗时的，**环境准备、系统权限、SME 专家时间、范围界定与签字**才是真瓶颈。
-- **\`@moral112233\`**：AI 概率出错，**出了事谁兜底没人想好**，因此 FDE/FDPM 必须提前定义护栏与 HITL 责任边界。`,
+### 5. 跨组/内部冲突与反抵触破局（\`@libufan0918\` / \`@InnaLyceyum\` / ElevenLabs / \`@96Nique\`）
+- **对客户一线反抵触（\`@InnaLyceyum\`）**：① 先收「例外清单」不硬抢接口；② **把焦虑最重的人变成规则 Owner**；③ 第 61 天只问老板三件事：**正式岗位、预算、验收权**。
+- **对内部 Core Product 冲突（ElevenLabs / \`@96Nique\`）**：FDE 应嵌在 Product 内部而非孤立咨询组；靠固定节奏回抽 Primitive，防止沦为 *"Services disguised as SaaS"*。
+- **最小切口与对齐（\`@Jasonson1107\` / \`@seariver_qd\`）**：**30% AI + 70% 业务 + 1 个真实痛点**，让发起者与一线使用者目标一致。
+
+### 6. 大厂 FDE / FDPM 真实面试 5 轮全景（\`@abhi_y_97\` / \`@pvergadia\` / \`@light940\` / \`@shubh19\`）
+1. **Decomposition（无代码拆解）**：考你**先问什么问题**、定义成功标准、提前点出 Failure Modes；
+2. **Re-engineering（接盘修 Bug）**：先写 Failing Test，大声说出假设再改代码；
+3. **Practical Coding**：分页、Backoff 重试、突发 \`429\` 限流加码；
+4. **AI System Design**：私有数据 RAG（检索层硬带权限 + 拆开测 Retrieval vs Generation + 敢对 \`<100ms\` 等不现实延迟说不）；
+5. **Customer Round**：**Lead with the bad news, own it, end the call with a decision!**（坏消息放最前面、扛住责任、结束前必须拍板一个决策，且顺应安全规范不硬杠）。`,
             },
           ].map((l) => makeLesson(l.id, l.title, l.summary, l.md)),
         },
@@ -893,7 +967,7 @@ export const FDE_30_COURSE: CourseSyllabus = {
     },
   ],
   published: true,
-  updatedAt: '2026-12-29T06:50:00Z',
+  updatedAt: '2026-12-29T07:10:00Z',
 };
 
 const TARGET_FDE30_MERGE_IDS = new Set([
