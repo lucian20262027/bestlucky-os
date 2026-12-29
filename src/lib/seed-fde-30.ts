@@ -575,47 +575,64 @@ export const FDE_30_COURSE: CourseSyllabus = {
             },
             {
               id: 'fde30-mod0-s0b-bomie-slices',
-              title: '0B · Bomie 单项目 6 切片深挖卡（45 秒极简版 + 3 层追问清单）',
-              summary: '专防面试官揪着 Bomie 连环追问 4–5 题：6 个互不重复的 45 秒极简切片',
-              md: `## 0B · Bomie 单项目 6 切片深挖卡（专防连环追问）
+              title: '0B · Bomie 单项目 6 切片深挖库（45s 切片 + 5 维硬核追问底稿）',
+              summary: '专防面试官揪着 Bomie 连环追问：6 个 45s 切片 + 备选方案/数据流转/失败边界/口径/个人分工',
+              md: `## 0B · Bomie 单项目 6 切片深挖库（追问弹药库）
 
-> **什么时候用这张卡？** 当面试官已经听过 Bomie 背景，并**连续揪着 Bomie 追问**（“那采用呢？自动化边界呢？怎么测质量？上线后呢？怎么复用？”）时，直接切对应切片，**45 秒讲完、绝不重复介绍背景**！
+> **定位**：\`S1–S6\` 负责 65 秒开场；当面试官听完后**继续揪着 Bomie 追问底层细节**，直接从下面对应切片调取 **备选方案、数据流转、失败处理、指标口径、个人贡献**。
 
 ---
 
 ### 切片 1 · 找对问题（Scoping：做什么）
 > *"At Bomie, merchants wanted an easier way to work with local creators. 'Automate the whole thing' sounded attractive, but it didn't tell us where to start. So I ran matches manually first across 22 cafés and 48 creators to see where the back-and-forth happened. That helped me narrow the first workflow—intake, matching, review, and handoffs—cutting getting a campaign live from about two weeks to under 48 hours."*
-- **3 层追问**：① **业务层**：最耗时的是哪个环节？为什么先选它？ ② **实现层**：从输入到上线经过哪些步骤？ ③ **证据层**：两周与 48h 的起止点、样本与人工投入？
+- **放弃的备选方案**：放弃“一上来就做全自动 AI 议价+自动签约”，因为早期商家连目标和预算都没标准化，自动签约只会放大误匹配纠纷。
+- **请求与数据流转**：商家输入需求 → Python 校验必填约束（预算/档期/品类） → LLM 生成匹配推荐与 30s 脚本 → 人工确认 → 发出达人邀约与托管任务。
+- **失败边界**：若商家输入缺关键字段，不直接送给 LLM 猜，先拦截并提示补全。
+- **指标口径与个人贡献**：14 天 → <48h 指 22 店试点中“商家提交需求到首条内容确认对接”的平均周期；**我个人完成**人工陪跑、流程拆解、规则设计与全部核心代码/脚本实现。
 
 ---
 
 ### 切片 2 · 采用失败（Adoption：为什么没人用）
 > *"An early mistake at Bomie was assuming a clean portal would make the workflow easier. The product worked, but two weeks later people still weren't logging in. So I went behind the counter and watched—staff already had multiple systems competing for attention. We removed the extra login and moved the entry point to a QR code by the register, while keeping controls around sensitive actions. Now I want to see someone use a workflow during a busy day, not just nod in a demo."*
-- **3 层追问**：① **判断层**：最初为什么以为门户能被采用？忽略了什么信号？ ② **方案层**：为什么选 QR 而不是培训或提醒？ ③ **结果层**：改动后什么行为证明采用改善？
+- **放弃的备选方案**：放弃“给店长发邮件提醒”和“安排集中培训”，因为午高峰收银台根本没时间切后台，培训无法解决操作摩擦。
+- **权限与流转**：QR 并非零鉴权，而是绑定商户专属 Token / 店内设备会话的快捷入口；浏览与确认按 \`merchant_id\` 隔离，涉及放款仍须二次确认。
+- **失败边界**：若扫 QR 后长时间未确认或参数异常，任务保留在待确认队列，不自动放行。
+- **行为证据与个人贡献**：改动后看三项行为——现场发起率、任务完成率与跨周重复使用率；**我个人**驻店观察收银台痛点并完成前端入口与鉴权简化。
 
 ---
 
 ### 切片 3 · 自动化边界（Authority：自动化到哪里）
 > *"At Bomie, I had to decide how much authority to give the AI. Matching creators and drafting scripts were great for flexibility, but budgets and payouts needed tight control—**a convincing model response shouldn't be enough to move someone's money**. So we separated them: the model generated suggestions, while budget and payout rules lived in code with human approval and disclosure checks."*
-- **3 层追问**：① **边界层**：哪些动作必须审批？ ② **工程层**：审批对应什么状态、怎么防重付？ ③ **控制层**：代码检查能保证什么、人工还需判断什么？
+- **放弃的备选方案**：放弃“让 Agent 直接调用 Stripe 放款工具”，因为概率模型一旦幻觉或被注入，资金损失不可逆。
+- **状态流转与防重付**：任务状态严格走 \`draft → pending_approval → approved → paid\`；每次放款请求绑定唯一 \`idempotency_key\`，审批通过后若金额/收款方参数变动则状态失效，必须重新审批。
+- **控制边界**：Python 检查预算上限与必填披露标签是否存在；但视频口播是否自然、画面是否显著仍由人工抽检判断。
+- **个人贡献**：**我个人**设计状态机边界、Python 校验规则与幂等放款门禁。
 
 ---
 
 ### 切片 4 · 质量与上线（Evals：怎样判断质量）
 > *"At Bomie, I didn't want our quality standard to be whoever saw the best demo. We took 200 real merchant and creator conversations to build an evaluation baseline for matching and scripts. I treated that separately from hard rules—**a script could pass a required check and still be unhelpful**. Those examples made every release discussion concrete: what got better, what got worse, and what still blocked launch."*
-- **3 层追问**：① **样本层**：200 条怎么选、覆盖哪些困难样本？ ② **评分层**：匹配和脚本各怎么评？ ③ **决策层**：什么错阻止上线？调试集与 Holdout 如何区分？
+- **放弃的备选方案**：放弃“纯人工拍脑袋看几个好例子就上线”，以及“只用单一总分平均数验收”（容易掩盖高危错误）。
+- **样本与评分流转**：200 条覆盖常规饮品活动、模糊描述、超预算和边界脏数据；硬规则（JSON 格式/预算/必填标签）用 Python 自动判，语义有用性用人工 + Rubric 抽检对照；调试集与独立检验集分开，防止刷题过拟合。
+- **失败拦截条件**：硬约束违反率必须为 0 才放行；语义表达瑕疵可在人工审批下带限制灰度。
+- **个人贡献**：**我个人**抽样整理标注集、编写自动化校验脚本并做核心 Rubric 评审。
 
 ---
 
 ### 切片 5 · 上线后运维（Day-2 Ops：上线后怎么办）
 > *"Once Bomie was in use, we had to keep the workflow reliable as business rules, prompts, and models changed. I treated those changes like releases—versioned, with regression checks against real interactions before shipping. For model upgrades, we used shadow testing on a sample of live requests in the background so users kept seeing the stable version while we checked the new one, with fallback or human handoff when needed."*
-- **3 层追问**：① **发布层**：代码/模型/Prompt/配置如何版本化？ ② **观测层**：Shadow 怎么隔离写操作？什么信号触发回滚？ ③ **恢复层**：回滚能撤回什么、不能撤回什么？
+- **放弃的备选方案**：放弃“直接在线上改 Prompt 观察用户骂不骂”，以及“新模型发布当天全量切换”。
+- **Shadow 与写操作隔离**：代码、Prompt、模型 ID 与行业配置均做版本绑定；Shadow 仅在只读建议路径后台静默对比输出，**严格屏蔽任何真实发信或 Stripe 写操作**。
+- **恢复与降级边界**：离线回归不通过直接阻止发布；线上发现异常立即回滚 Prompt/模型配置，并切向备用模板或人工接管——但已执行的外部发送不可通过版本回滚撤销，因此高危写操作必须前置 HITL 门。
+- **个人贡献**：**我个人**搭建版本回归流程、Shadow 对比逻辑与降级模板。
 
 ---
 
 ### 切片 6 · 产品化（Productization：如何跨行业复用）
 > *"When Bomie expanded from cafés to beauty salons, we had to decide how much needed a separate build. The businesses were different, but the core workflow—intake, matching, review, handoffs—was familiar. We kept those shared capabilities and put industry-specific differences into configuration templates. Each vertical teaches you where the product is too rigid, and where a one-off request points to something reusable."*
-- **3 层追问**：① **差异层**：咖啡店与美容院具体配置差异（如医疗/功效合规词）？ ② **架构层**：配置在哪里生效与校验？ ③ **经济层**：复用了哪些交付工作、哪些仍须定制？`,
+- **放弃的备选方案**：放弃“为美容院复制一套独立代码库”，也放弃“把所有行业特殊合规词硬编码进主流程”。
+- **2 个真实配置差异**：① **合规红线词库不同**（咖啡店查过敏原/FTC 声明；美容院重点拦截“医疗疗效夸大承诺”）；② **交付物与履约窗口不同**（咖啡店当天到店核销 QR；美容院多为预约制与套餐分期）。
+- **生效与经济账**：公共状态机、托管与 Eval 框架 100% 复用，新行业仅加载独立的 YAML/JSON 配置模板并过对应 Eval 集；**我个人**抽象出核心配置 Schema 并完成美容院模板迁移。`,
             },
           ].map((l) => makeLesson(l.id, l.title, l.summary, l.md)),
         },
@@ -703,28 +720,28 @@ export const FDE_30_COURSE: CourseSyllabus = {
             },
             {
               id: 'fde30-mod0-s4',
-              title: 'S4 · 无实权破局：跨部门抵触与数据孤岛（Card D：TikTok Shop 主战场） ★',
-              summary: '覆盖：无实权推动组织变革、一线冷暴力抵触、数据孤岛不等大迁移',
-              md: `## S4 · 无实权破局：跨部门抵触与数据孤岛（Card D：TikTok Shop 主战场）
+              title: 'S4 · 跨组冲突：无实权推动多部门对齐与反抵触（Card D：TikTok Shop） ★',
+              summary: '专注一次跨组冲突：TikTok 监管波动期无实权对齐 Product/Eng/Legal/Ops（数据孤岛放追问）',
+              md: `## S4 · 跨组冲突：无实权推动多部门对齐与反抵触（Card D：TikTok Shop）
 
 **How Interviewers Ask This**:
-- *"How do you drive organizational change across departments without formal authority—especially when teams protect turf or won't share data?"*
-- *"How do you deploy when client data is messy or stuck in silos without stalling for 6 months?"*
+- *"Tell me about a time you drove alignment across skeptical teams without formal authority."*
+- *"How do you handle cross-functional turf wars when teams push back on a new workflow?"*
 
-> **📌 中文答题锚点**：① **筛选 + 30/70 破局**：先找有实权的业务 Sponsor + 4–6 周窄切口；不硬要全量数仓迁移，先在现有数据源上接薄只读层（坏数据进死信清单）；② **反抵触神招（Turn Skeptic into Rule Owner）**：先找一线收「例外清单」，让最挑刺的 Ops 共同制定升级规则与验收标准；③ **TikTok 战果**：Shopify 100K 漏斗 \`43% → 67%\`，监管波动期跨 Product/Eng/Legal/Ops 准时上线零中断。
+> **📌 中文答题锚点**：（专注一场真实跨组冲突，不硬塞大迁移与筛选杂项！）① **背景**：TikTok Shop 监管波动期，Product、Engineering、Legal 和 Ops 诉求打架，没人想再接一套僵化流程；② **动作（Turn Skeptic into Rule Owner）**：不直接压流程，先找最挑刺的一线 Ops 团队收集「例外清单」，让他们共同制定升级规则与验收标准；③ **结果**：消除部门抵触，准时稳定上线且无运营中断，支撑整体创作者留存保持在 90%+。
 
-**🎙️ Full Spoken English Answer (~65–75s)**:
-> "If a CEO struggles to force change internally, an outsider without direct authority is going to struggle even more! So I never try to reorganize a whole company on Day 1.
+**🎙️ Full Spoken English Answer (~60–70s)**:
+> "If a CEO struggles to force change internally, an outsider without direct authority is going to struggle even more. So when teams protect their turf, I don't push a grand reorg from the top.
 >
-> Instead, I focus on three moves: first, I qualify a narrow 4-to-6-week problem with a real business owner—and avoid waiting six months for a giant data migration by wrapping a thin read layer over existing tables. Second, **I turn the biggest skeptic into the rule owner**. Instead of begging for every API pipe upfront, I ask frontline teams for their 'exception list' and bake their exact edge-case rules into our acceptance bar.
+> Instead, **I turn the biggest skeptic into the rule owner**. At **TikTok Shop**, I had to align Product, Engineering, Legal, and Ops during heavy regulatory uncertainty. Nobody wanted another rigid process slowing them down. Rather than forcing a generic checklist on Ops, I sat with the most vocal team leads, collected their 'exception list'—the messy cases they actually worried about—and let them co-own the escalation rules and sign-off bar.
 >
-> At **TikTok Shop**, I had to align Product, Engineering, Legal, and Ops during heavy regulatory uncertainty. By focusing on their top risks first and letting Ops co-own the escalation rules—alongside fixing a key Shopify onboarding bottleneck from 43% to 67%—we shipped on time without operational disruptions. When staff save hours and define the bar, pull replaces push."
+> Because their judgment shaped the rules, resistance turned into ownership. We shipped on time without operational disruptions, helping keep creator retention steady above 90% through that transition."
 
 **⚡ Likely Follow-ups**:
+- **How do you deploy if client data is also stuck in messy legacy silos? (Data Silos)**
+  > "Avoid blocking first value on a six-month data migration. Wrap a thin read layer over existing tables for one high-value slice—like we did on TikTok's Shopify pipeline—quarantine broken rows, and prove ROI first."
 - **What if the customer insists on a big-bang rollout anyway?**
-  > "I frame it as protecting them: 'Let's keep the big vision, and just prove it on one team in 4 weeks first so we don't scale the wrong guess to 500 people.'"
-- **Doesn't wrapping messy legacy data create tech debt?**
-  > "Only if you leave it unversioned. I keep that thin adapter behind a clean internal schema, so once ROI is proven, engineering can swap the pipe without touching our prompts or tests."`,
+  > "I frame it as protecting them: 'Let's keep the big vision, and just prove it on one team in 4 weeks first so we don't scale the wrong guess to 500 people.'"`,
             },
             {
               id: 'fde30-mod0-s5',
@@ -753,28 +770,28 @@ export const FDE_30_COURSE: CourseSyllabus = {
             },
             {
               id: 'fde30-mod0-s6',
-              title: 'S6 · 质量 Evals、Day-2 运维与平台回流（Card F：Evals, Drift & Roadmap） ★',
-              summary: '覆盖：怎么建 Evals、模型升级/漂移/回滚、与总部 Core Product 抢 Roadmap',
-              md: `## S6 · 质量 Evals、Day-2 运维与平台回流（Card F：Evals, Drift & Roadmap）
+              title: 'S6 · 质量评估与上线后运维（Card F：Evals, Shadow & Drift） ★',
+              summary: '专注质量与 Day-2 变更：200 条对话基线 + Prompt 当发版 + 5% Shadow + 每月清理补丁',
+              md: `## S6 · 质量评估与上线后运维（Card F：Evals, Shadow & Drift）
 
 **How Interviewers Ask This**:
 - *"How do you know an AI workflow is actually good enough to ship—and how do you keep it from breaking on Day 60 when prompts, rules, or models change?"*
-- *"How do you balance urgent field requests against Core Product's roadmap?"*
+- *"How do you manage prompt drift, model upgrades, and rollbacks in production?"*
 
-> **📌 中文答题锚点**：① **Evals 独立于硬规则**：*"过了硬规则的文案照样可能对商家没用"*（Bomie 200 条真实对话建基线）；② **Day-2 发布与灰度**：促销/模型升级时 Prompt 当发版过离线门禁，上线用 5% 后台静默 Shadow，异常则回滚配置，并**每月清理过时的旧 Prompt 补丁**；③ **内部 Roadmap 冲突**：先用隔离薄适配层止血，再用 **Rule of Three** 攒够 2–3 家量化收益推回平台主干。
+> **📌 中文答题锚点**：（专注质量评估与 Day-2 运维，平台复用留给 S1 与 0B 切片 6！）① **Evals 独立于硬规则**：*"过了硬规则的文案照样可能对商家没用"*（Bomie 200 条真实对话建基线）；② **Day-2 发布与灰度**：促销/模型升级时 Prompt 当发版过离线门禁，上线用 5% 后台静默 Shadow，异常则回滚配置；③ **Monthly Cleanup**：每月拿上月错例在新模型重跑，主动删掉旧 Prompt 补丁。
 
-**🎙️ Full Spoken English Answer (~65–75s)**:
+**🎙️ Full Spoken English Answer (~60–70s)**:
 > "Getting to Day 1 is easy. Day 60 is where production agents quietly break—say a merchant changes their Friday promo, or a new model update drops, and suddenly your bot starts promising last month's expired discount.
 >
 > So I don't judge quality by a good demo. At **Bomie**, we saved 200 real conversations as an eval baseline—because **a script could pass every hard rule check and still be completely unhelpful**. Every prompt or rule tweak goes through that offline suite before shipping. When a new base model drops, I avoid switching everyone over at once; I test it silently on 5% of live traffic in the background, and roll back the config if live quality slips.
 >
-> And once a month, I replay last month's misses on the newest model and actually **delete** old prompt Band-Aids we don't need anymore. Meanwhile, any field fix that repeats across two or three clients graduates via a **Rule of Three** straight back into our core platform."
+> And once a month, I replay last month's misses on the newest model and actually **delete** old prompt Band-Aids we don't need anymore. That turns model upgrades from fire drills into boring routine."
 
 **⚡ Likely Follow-ups**:
-- **What if Core Product refuses to put a field request on the roadmap?**
-  > "I never hijack Core Product for one edge case—I unblock the client with an isolated adapter first. Once it repeats across three clients, I bring Core Product the maintenance cost vs. leverage math, and that usually wins them over."
 - **What if a live model provider has an outage or 429 spike?**
-  > "We test a fallback chain upfront—main model, faster backup model, then a safe template or human handoff—so users never freeze."`,
+  > "We test a fallback chain upfront—main model, faster backup model, then a safe template or human handoff—so users never freeze."
+- **How do you balance urgent field requests against Core Product's roadmap?**
+  > "I never hijack Core Product for one edge case—I unblock the client with an isolated adapter first. Once it repeats across two or three clients, I bring Core Product the maintenance cost vs. leverage math so we pull it into the platform."`,
             },
             {
               id: 'fde30-mod0-s11-ref',
@@ -1088,7 +1105,7 @@ export const FDE_30_COURSE: CourseSyllabus = {
     },
   ],
   published: true,
-  updatedAt: '2026-12-29T20:25:00Z',
+  updatedAt: '2026-12-29T20:35:00Z',
 };
 
 const TARGET_FDE30_MERGE_IDS = new Set([
