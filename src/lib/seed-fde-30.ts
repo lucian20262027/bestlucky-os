@@ -10,6 +10,10 @@ function inlineMd(text: string): string {
       /`([^`]+)`/g,
       '<code style="background:#F4F0FF;color:#5D26D9;padding:1px 5px;border-radius:4px;font-size:0.9em;">$1</code>'
     )
+    .replace(
+      /\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g,
+      '<a href="$2" target="_blank" rel="noopener noreferrer" style="color:#6E32F5;text-decoration:underline;font-weight:500;">$1</a>'
+    )
     .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
     .replace(/\*([^*]+)\*/g, '<em>$1</em>');
 }
@@ -51,7 +55,13 @@ function mdToStyledHtml(md: string): string {
     }
 
     if (line.startsWith('## ')) {
-      out.push(`<h2 style="margin:18px 0 10px;font-size:18px;font-weight:700;color:#111118;">${inlineMd(line.slice(3))}</h2>`);
+      out.push(`<h2 style="margin:22px 0 10px;font-size:18px;font-weight:700;color:#111118;">${inlineMd(line.slice(3))}</h2>`);
+      i++;
+      continue;
+    }
+
+    if (line.startsWith('### ')) {
+      out.push(`<h3 style="margin:20px 0 8px;font-size:15.5px;font-weight:700;color:#4C1D95;border-bottom:1px solid #EFEAFD;padding-bottom:5px;">${inlineMd(line.slice(4))}</h3>`);
       i++;
       continue;
     }
@@ -118,20 +128,20 @@ function mdToStyledHtml(md: string): string {
     if (/^\s*[-*]\s+/.test(line)) {
       const items: string[] = [];
       while (i < lines.length && /^\s*[-*]\s+/.test(lines[i])) {
-        items.push(`<li style="margin:4px 0;">${inlineMd(lines[i].replace(/^\s*[-*]\s+/, ''))}</li>`);
+        items.push(`<li style="margin:6px 0;">${inlineMd(lines[i].replace(/^\s*[-*]\s+/, ''))}</li>`);
         i++;
       }
-      out.push(`<ul style="margin:8px 0;padding-left:20px;list-style:disc;line-height:1.65;">${items.join('')}</ul>`);
+      out.push(`<ul style="margin:10px 0;padding-left:20px;list-style:disc;line-height:1.72;">${items.join('')}</ul>`);
       continue;
     }
 
     if (/^\s*\d+\.\s+/.test(line)) {
       const items: string[] = [];
       while (i < lines.length && /^\s*\d+\.\s+/.test(lines[i])) {
-        items.push(`<li style="margin:4px 0;">${inlineMd(lines[i].replace(/^\s*\d+\.\s+/, ''))}</li>`);
+        items.push(`<li style="margin:6px 0;">${inlineMd(lines[i].replace(/^\s*\d+\.\s+/, ''))}</li>`);
         i++;
       }
-      out.push(`<ol style="margin:8px 0;padding-left:22px;list-style:decimal;line-height:1.65;">${items.join('')}</ol>`);
+      out.push(`<ol style="margin:10px 0;padding-left:22px;list-style:decimal;line-height:1.72;">${items.join('')}</ol>`);
       continue;
     }
 
@@ -759,50 +769,88 @@ export const FDE_30_COURSE: CourseSyllabus = {
             },
             {
               id: 'fde30-mod0-s11-ref',
-              title: '11 · 附件参考：X 实战圈全维度洞察汇总（5 大专题 + 5 轮面试）',
-              summary: '行业参考附录：Sierra/Decagon/Anthropic/Serval/ElevenLabs 案例 + 5 轮面试全景',
-              md: `## 11 · 附件参考：X 实战圈全维度洞察汇总（含 5 大专题 + 大厂 5 轮面试全景）
+              title: '11 · 附件参考：X 实战圈全维度洞察汇总（附原帖链接）',
+              summary: '考前 1 分钟速览表 + 6 大专题卡片 + 全部 X 原帖直达链接',
+              md: `## 11 · 附件参考：X 实战圈全维度洞察汇总
 
-> 检索来源：X 平台中英文 AI 实战讨论（2026-12-28 两轮深度检索，覆盖 27 篇高赞长文、行业基准与一线回复串，含 **Sierra、Decagon、Anthropic、OpenAI、Palantir、Serval、ElevenLabs、Varick、Andrew Ng、Suraj Sharma** 等）。
+> **检索范围**：2026-12-28 两轮 X 深度检索（27 篇高赞长文、行业基准与一线回复串）。每条结论均附 **可点击原帖链接**，方便考前 1 分钟速览或点开复看原文。
+
+---
+
+### ⚡ 考前 1 分钟速览（6 大专题一句话抓手）
+
+| 专题 | 核心一句话抓手 | 对应故事 |
+|---|---|---|
+| **1. FDPM 定位** | FDPM 管 **What & Why**（单客户业务结果），FDE 管 **How** | S1 / S2 |
+| **2. 行业标杆** | Sierra **27 天**上线 \$40B 零售商；Wonderful 3 个月 **70%** 扩单；Serval +500% | S1 / S4 |
+| **3. 边界与交接** | 前 2 周签 **One-Page Charter** + **Stop Line** + **1 页运行手册**交接 | S8 |
+| **4. 安全与运维** | PII 脱敏 + 行级权限 + **5% Shadow** + **Monthly Re-implementation** | S6 / S9 |
+| **5. 冲突破局** | 把最焦虑一线变成 **Rubric Owner**；内部靠 **Rule of Three** 抽回主干 | S5 / S10 |
+| **6. 大厂 5 轮面** | Decomp 先问问题 → Re-eng 先写测试 → Coding → RAG → Customer 先报坏消息 | 全模块 |
+
+---
 
 ### 1. 为什么专门需要 FDPM？（直接点名 Ode）
-- **Nasser Ghanemzadeh（\`@ghanemzadeh\`）**：直接点名 **Ode** 早期只派纯工程师进场，结果“项目明明成功了，却差点被客户开除”——因为缺了懂业务结果的人。
-  - **金句**：*"FDPM owns the **what & why**; FDE owns the **how**. A traditional PM owns a product; an FDPM owns the **outcome for one customer**."*
-- **Lee Lagdameo（\`@Lee_Lagdameo\`）& Ryoma Inose（\`@ryomainose\`）**：顶尖 FDPM 本质是 **"Forward Deployed Entrepreneur"**——咨询级商业拆解 + YC 级创业速度 + AI 动手能力。
 
-### 2. 顶级垂直行业真实案例与工程落地（Sierra / Decagon / Harvey / Serval / Varick）
-- **Sierra（\`$400M+ ARR\` · \`@aaina_narang\` / \`@davidshimel\`）**：曾帮一家 **$40B+ 营收零售巨头从首次会议到 Agent 上线仅用 27 天**；核心工作是平衡 **Determinism vs. Creativity + Context 管理**，并把跨客户模式沉淀进平台。
-- **Harvey & Wonderful**：**Harvey（\`$100M+ ARR\`）** 派 Legal Engineers 与律师并肩；**Wonderful（\`$125M ARR\`）** 超过 **70%** 的单场景客户在 **3 个月内**扩展到多个工作流。
-- **Serval（\`@AlexMcLeodX\`）**：用 \`Deployment Strategists（前技术型 PM 居多）+ Deployed SWEs + Deployment Success Engineers\` 铁三角取代传统多级传话筒，大客户年增 **500%**。
-- **Varick CEO（\`@vasuman\`，5.4K 收藏）3 步法**：\`Audit（蹲点 1–2 周画流程）→ Evals（照人工步骤打分建立高管 ROI 信任）→ Deployment（绝不先搞大迁移，直接在现有表/API 上叠编排层）\`；规则+输入均固定走纯代码，规则固定+输入非结构化才上 Agent。
-- **Decagon CEO（\`@thejessezhang\`）**：引用 Palantir CTO 名言 *"FDEs eat pain and excrete product."* Decagon 靠产品化让 **2/3 部署工作自动化**；如果吃下痛苦只吐出一次性定制，那就是外包生意。
+| 作者 / 来源 | 核心洞察与金句 | 原帖 |
+|---|---|---|
+| **Nasser Ghanemzadeh** | 点名 **Ode** 早期只派纯工程师进场，“项目成功了却差点被开除”。**金句**：*"FDPM owns the what & why; FDE owns the how."* | [原帖](https://x.com/ghanemzadeh/status/2135767389987832299) |
+| **Lee Lagdameo** | 顶尖 FDPM 本质是 **"Forward Deployed Entrepreneur"**（McKinsey 商业拆解 + YC 速度 + AI 实战） | [原帖](https://x.com/Lee_Lagdameo/status/2137065659846811995) |
+| **Ryoma Inose** | 兼备 CS/咨询/创业的复合型 FDPM 是稀缺“幻影人才”，大厂更看重直接动手原型与系统直觉 | [原帖](https://x.com/ryomainose/status/2083813136210248159) |
 
-### 3. 商业边界、Scope Creep 与撤场交接（\`@ChaseBuildsAI\` / \`@rishabmotgi\` / \`@alex__ha12\`）
-- **Stop Line（红线法则）**：可逆操作自动跑；任何 **Send / Spend / Publish / 修改锁定记录** 的动作必须停在人类点头前。
-- **Single Source of Truth**：先锁指标字典再接 AI——*"Most 'the AI got it wrong' stories are really 'the company had two answers.'"*
-- **One-Page Charter + Out-of-Scope 清单**：前 2 周 Discovery 决定 80% 成败，白纸黑字写明“不做什么”。
-- **真正的 Handoff**：给客户内部 **Named Owner** 一份 1 页手册（能做什么/不能做什么 + Stop Line + 日志位置与每周抽检项 + 漏接兜底），避免客户依赖外部 Retainer。
+---
 
-### 4. 法务、安全隐私与 Day-2 运维回滚（Suraj / Andrew Ng / Anthropic 5 阶段）
-- **Suraj Sharma（\`@suraj_sharma14\`）4 大企业过审基建 + 运维栈**：
-  1. **Deterministic PII Proxy**：进模型前把 SSN/卡号换 UUID，输出还原 + 审计日志；
-  2. **Row-Level RBAC RAG**：检索层硬控权限；
-  3. **5 分钟 Scoped JWT + 异步审批门**：高危写操作（如 $50k 采购单）等 Slack 点 Approve；
-  4. **5% Shadow Traffic Comparator + Fallback Chain + 自动回滚**：*"Prompt edits are deploys. Treat them like deploys."*
-- **Andrew Ng（\`@AndrewYNg\`）**：客户最怕 **Vendor Lock-in**，好 FDE 必须保留 **Optionality（模型可切换性）**。
-- **Anthropic 5 阶段（\`@Nicolo_Tognoni\`）**：拿**真实脏数据**建 Eval；上线卡点通常是 **No single decision owner + No rollback plan**；指定 Eval 长期 Owner 让模型升级常态化。
-- **Monthly Re-implementation（\`@ChaseBuildsAI\`）**：每月拿上月错例在新模型重跑，**主动删掉不再需要的旧 Prompt 补丁**。
+### 2. 顶级垂直行业真实案例与工程方法论
 
-### 5. 跨组/内部冲突与反抵触破局（\`@libufan0918\` / \`@InnaLyceyum\` / ElevenLabs / \`@96Nique\`）
-- **对客户一线反抵触（\`@InnaLyceyum\`）**：① 先收「例外清单」不硬抢接口；② **把焦虑最重的人变成规则 Owner**；③ 第 61 天只问老板三件事：**正式岗位、预算、验收权**。
-- **对内部 Core Product 冲突（ElevenLabs / \`@96Nique\`）**：FDE 应嵌在 Product 内部而非孤立咨询组；靠固定节奏回抽 Primitive，防止沦为 *"Services disguised as SaaS"*。
-- **最小切口与对齐（\`@Jasonson1107\` / \`@seariver_qd\`）**：**30% AI + 70% 业务 + 1 个真实痛点**，让发起者与一线使用者目标一致。
+| 公司 / 标杆 | 真实数据与落地做法 | 原帖 |
+|---|---|---|
+| **Sierra**（\$400M+ ARR） | 帮 **\$40B+ 营收零售巨头从首会到 Agent 上线仅 27 天**；核心是调优 **Determinism vs. Creativity** | [数据](https://x.com/aaina_narang/status/2135254733199917282) · [一线](https://x.com/davidshimel/status/2115125900660580519) |
+| **Harvey & Wonderful** | Harvey（\$100M+ ARR）派 Legal Engineers 与律师同坐；Wonderful 超过 **70%** 客户 3 个月内扩多场景 | [原帖](https://x.com/aaina_narang/status/2135254733199917282) |
+| **Serval**（大客户 +500%） | 用 \`Deployment Strategist + Deployed SWE + Deployment Success\` 铁三角取代多层传话筒 | [原帖](https://x.com/AlexMcLeodX/status/2129994866193051818) |
+| **Varick CEO**（3 步法） | **Audit（蹲点 1–2 周）→ Evals → Deployment（绝不大迁移，现有表上叠编排层）** | [原帖](https://x.com/vasuman/status/2057177266984226892) |
+| **Decagon CEO** | *"FDEs eat pain and excrete product."* 产品化让 **2/3 部署工作自动化**，否则就是外包 | [原帖](https://x.com/thejessezhang/status/2087198484093149421) |
 
-### 6. 大厂 FDE / FDPM 真实面试 5 轮全景（\`@abhi_y_97\` / \`@pvergadia\` / \`@light940\` / \`@shubh19\`）
-1. **Decomposition（无代码拆解）**：考你**先问什么问题**、定义成功标准、提前点出 Failure Modes；
-2. **Re-engineering（接盘修 Bug）**：先写 Failing Test，大声说出假设再改代码；
-3. **Practical Coding**：分页、Backoff 重试、突发 \`429\` 限流加码；
-4. **AI System Design**：私有数据 RAG（检索层硬带权限 + 拆开测 Retrieval vs Generation + 敢对 \`<100ms\` 等不现实延迟说不）；
+> **规则 vs. Agent 黄金判断（Varick）**：规则与输入均固定 → **纯代码**；规则固定但输入非结构化（邮件/PDF/扫描件） → **Agent**；每月仅跑 5 次的低频任务 → **不做**。
+
+---
+
+### 3. 商业边界、Scope Creep 与撤场交接（Handoff）
+
+- **前 2 周 Discovery 定生死**：技术管线还没画之前，前 2 周就已决定项目成败；务必签 **One-Page Charter + Out-of-Scope 清单**（[Alex Ha](https://x.com/alex__ha12/status/2137643774797132090)）。
+- **Stop Line 红线**：可逆操作自动跑；涉及 **Send / Spend / Publish / 修改锁定记录** 必须等人类确认（[Chase Whited](https://x.com/ChaseBuildsAI/status/2137590349933805834)）。
+- **Single Source of Truth**：先锁统一指标字典再接 AI——*"Most 'the AI got it wrong' stories are really 'the company had two answers.'"*（[Chase Whited](https://x.com/ChaseBuildsAI/status/2137590349933805834)）。
+- **真正的 Handoff**：交接给内部 **Named Owner** 一份 1 页手册（能做/不能做 + 一句话 Stop Line + 日志位置与每周抽检项 + 漏接兜底），避免退出尽调时的外部依赖风险（[Rishab Motgi](https://x.com/rishabmotgi/status/2134000098753368292)）。
+
+---
+
+### 4. 法务、安全隐私与 Day-2 运维回滚
+
+| 机制 | 核心做法 | 原帖 |
+|---|---|---|
+| **企业过审 4 基建** | **PII 脱敏代理（UUID 替换）** + **Row-Level RBAC RAG** + **5 分钟 Scoped JWT** + **Slack 异步审批门** | [安全清单](https://x.com/suraj_sharma14/status/2125197762752806998) |
+| **5% Shadow + 回滚** | *"Prompt edits are deploys."* 新模型走 **5% 影子流量对比** + Fallback 降级链 + 指标跌自动回滚 | [运维栈](https://x.com/suraj_sharma14/status/2100200529507082385) |
+| **Anthropic 5 阶段** | 拿**真实脏数据**建 Eval；上线卡点多是 **缺单一决策人 + 缺回滚方案**；指定 Eval 长期 Owner | [原帖](https://x.com/Nicolo_Tognoni/status/2130854018146558288) |
+| **Monthly Re-impl** | 每月拿上月错例在新模型重跑，**主动删掉不再需要的旧 Prompt 补丁** | [原帖](https://x.com/ChaseBuildsAI/status/2137590349933805834) |
+| **保留 Optionality** | 解耦 Eval 与底层模型，避免客户陷入 **Vendor Lock-in**（Andrew Ng） | [原帖](https://x.com/AndrewYNg/status/2061477558693384395) |
+
+---
+
+### 5. 跨组/内部冲突与反抵触破局
+
+- **反客户冷暴力 3 步（\`@InnaLyceyum\`）**：① 先收「例外清单」不硬抢数据接口；② **把焦虑最重的人变成规则 Owner**（经验写进验收标准）；③ 第 61 天只问老板三件事：**正式岗位、预算、验收权**（[原帖](https://x.com/libufan0918/status/2137547074958934315)）。
+- **最小切口 & 目标对齐**：**30% AI + 70% 业务 + 1 个真实痛点**（[Jason Shen](https://x.com/Jasonson1107/status/2137584372345954800)）；必须让发起者与一线使用者目标一致（[Eric Zhang](https://x.com/seariver_qd/status/2137748316075315272)）。
+- **内部 Core Product 冲突**：FDE 应嵌在 Product 团队内而非孤立咨询部门（[ElevenLabs 访谈](https://x.com/0xcresta/status/2137638299225223306)），并按固定节奏将现场胜利抽回平台，防止沦为 *"Services disguised as SaaS"*（[96Nique](https://x.com/96Nique/status/2137751263827664955)）。
+
+---
+
+### 6. 大厂 FDE / FDPM 真实面试 5 轮全景
+
+> 综合参考：[5 轮解析](https://x.com/abhi_y_97/status/2125805039340212444) · [Anthropic 5 阶段面经](https://x.com/light940/status/2128630861985657305) · [40 题实录](https://x.com/shubh19/status/2135717435349381493)
+
+1. **Decomposition（无代码拆解）**：考你**先问什么问题**、定义成功标准、提前点出 Failure Modes。
+2. **Re-engineering（接盘修 Bug）**：先写 Failing Test，大声说出假设再改代码。
+3. **Practical Coding**：分页、Backoff 重试、突发 \`429\` 限流加码。
+4. **AI System Design**：私有数据 RAG（检索层硬带权限 + 拆开测 Retrieval vs Generation + 敢对 \`<100ms\` 等不现实延迟说不）。
 5. **Customer Round**：**Lead with the bad news, own it, end the call with a decision!**（坏消息放最前面、扛住责任、结束前必须拍板一个决策，且顺应安全规范不硬杠）。`,
             },
           ].map((l) => makeLesson(l.id, l.title, l.summary, l.md)),
@@ -967,7 +1015,7 @@ export const FDE_30_COURSE: CourseSyllabus = {
     },
   ],
   published: true,
-  updatedAt: '2026-12-29T07:10:00Z',
+  updatedAt: '2026-12-29T07:20:00Z',
 };
 
 const TARGET_FDE30_MERGE_IDS = new Set([
