@@ -520,8 +520,8 @@ export const FDE_30_COURSE: CourseSyllabus = {
   modules: [
     {
       id: 'fde30-mod0-field-stories',
-      title: 'Module 0 · FDE/FDPM 6 大核心故事母库（1 卡 1 故事 · 零撞车）',
-      description: '精简合并为 6 张底层故事卡对应的 6 大主题故事（Bomie + TikTok 双引擎）+ Bomie 单项目 6 切片深挖卡 + X 实战精华附件。',
+      title: 'Module 0 · FDE/FDPM 六大主题主答 + BOMIE 深挖',
+      description: '最终定稿：S1–S6 负责主题开场，0B 负责 BOMIE 6 切片深挖追问，0 号总控台统一时间线与指标口径。',
       titleStyle: DEFAULT_MODULE_STYLE,
       subSections: [
         {
@@ -543,9 +543,9 @@ export const FDE_30_COURSE: CourseSyllabus = {
 
 | 故事 | 底层故事卡 | 真实事件与核心决策 | 覆盖的所有面试问法 |
 |---|---|---|---|
-| **S1** | **Card A · 完整交付与复用** | **Bomie 0→1**（22 店 / 48 达人）：先人工陪跑砍出窄范围 → 规则与 LLM 分离 → QR 入口 + 1 页交接 → 美容院用配置模板复用；\`14d → <48h\`，85% 复购 | 最成功交付、模糊需求拆范围、防 Scope Creep、撤场交接、产品化复用 |
-| **S2** | **Card B · 现场采用阻力** | **Bomie 咖啡馆上线 2 周**：技术正常但店员不登录 → 站柜台观察发现多屏过载 + 店长怕担责 → 砍额外登录改收银台 QR + 一键审批 | 部署最大难点、用户为什么不用、现场观察与同理心 |
-| **S3** | **Card C · 早期误判复盘** | **Bomie 早期全自动试点**：没做人工陪跑直接闷头写 2 周门户 → 缺一线价值与审批门禁导致返工 → 改为先做 48h 人工试点再建 | 失败经历、错判客户准备度、自我反思 |
+| **S1** | **Card A · 完整交付与复用** | **Bomie 0→1（早期门户受挫后重置）**：先人工陪跑砍出窄范围 → 规则与 LLM 分离 → QR 入口 + 1 页交接 → 美容院用配置模板复用；\`14d → <48h\`，85% 复购 | 最成功交付、模糊需求拆范围、防 Scope Creep、撤场交接、产品化复用 |
+| **S2** | **Card B · 现场采用阻力** | **Bomie 早期门户上线 2 周（与 S3 同源，侧重诊断）**：技术正常但店员不登录 → 站柜台观察发现多屏过载 + 店长怕担责 → 砍额外登录改收银台 QR + 一键审批 | 部署最大难点、用户为什么不用、现场观察与同理心 |
+| **S3** | **Card C · 早期误判复盘** | **Bomie 早期全自动试点（与 S2 同源，侧重自身误判）**：没先跑人工试点直接闷头写 2 周门户 → 缺一线价值与审批门禁导致返工 → 改为先做 48h 人工试点再建 | 失败经历、错判客户准备度、自我反思 |
 | **S4** | **Card D · 跨组冲突与破局** | **TikTok Shop**（100K Shopify / 监管波动期）：不等大迁移先接薄层；让最挑刺的 Ops 共管规则与例外清单；Onboarding \`43% → 67%\` | 无实权推变革、一线冷暴力抵触、跨部门对齐、数据孤岛不等大迁移 |
 | **S5** | **Card E · 自动化边界与合规** | **Bomie 托管/FTC + TikTok SAIO**：*"再像样的模型回答也不能直接把钱转走"*；PII 脱敏 + 库层权限 + 人工门 + 影子回放 + Optionality | 自动化边界、法务/安全/隐私卡脖子、何时不用 AI |
 | **S6** | **Card F · 质量 Evals 与 Day-2 运维** | **Bomie 200 条对话基线 + 规则周变**：*"过了硬规则的文案照样可能没用"*；Prompt 当发版 + 5% Shadow + 每月清理旧补丁 + Rule of Three | Evals 怎么建、Day-2 运维、模型升级与回滚、与 Core Product 冲突 |
@@ -556,8 +556,8 @@ export const FDE_30_COURSE: CourseSyllabus = {
 
 | 数字 | 真实口径与边界（被追问时这样答） | 注意避免的坑 |
 |---|---|---|
-| **\`14 天 → <48 小时\`** | 指商家发布需求到**首条达人内容确认对接**的周期（22 家试点均值，含人工匹配提速） | 别混同“商家注册”或“最终核销” |
-| **\`85% 复购率\`** | 指完成首轮试点体验的商户中，在**后续周期继续发起至少一次活动**的比例 | 明确是试点期小样本观察指标 |
+| **\`14 天 → <48 小时\`** | 指商家发布需求到**首条达人内容确认对接（matched & confirmed）**的周期（22 店试点均值，含人工匹配提速） | 英文统一说 *matched and confirmed*，别说 *campaign live* |
+| **\`85% 复购率\`** | 指完成首轮试点体验的商户中，在**后续试点观察周期（建议自填实际窗口，如 30/60 天内）**继续发起至少一次活动的比例 | 明确是试点期小样本观察指标与具体时间窗 |
 | **\`200 条真实交互\`** | 从早期真实商家/达人对话中抽样标注的**离线基准集**（含边界脏数据） | 留出一部分做 Holdout，不拿全部调 Prompt |
 | **\`43% → 67%\`（TikTok）** | 指 **Shopify 渠道卖家**在自助建联到完成商品/资质校验阶段的完成率提升（H1 窗口） | 说明是自助门户 + Looker 诊断共同贡献 |
 | **\`>90% 留存\`（TikTok）** | 监管波动期大盘达人留存指标；**不能说**单靠一次跨组对齐就独自贡献了 90% | 正确表述：对齐动作避免了运营中断，支撑了整体留存稳定 |
@@ -584,7 +584,7 @@ export const FDE_30_COURSE: CourseSyllabus = {
 ---
 
 ### 切片 1 · 找对问题（Scoping：做什么）
-> *"At Bomie, merchants wanted an easier way to work with local creators. 'Automate the whole thing' sounded attractive, but it didn't tell us where to start. So I ran matches manually first across 22 cafés and 48 creators to see where the back-and-forth happened. That helped me narrow the first workflow—intake, matching, review, and handoffs—cutting getting a campaign live from about two weeks to under 48 hours."*
+> *"At Bomie, merchants wanted an easier way to work with local creators. 'Automate the whole thing' sounded attractive, but it didn't tell us where to start. So I ran matches manually first across 22 cafés and 48 creators to see where the back-and-forth happened. That helped me narrow the first workflow—intake, matching, review, and handoffs—cutting getting a creator matched and confirmed from about two weeks to under 48 hours."*
 - **放弃的备选方案**：放弃“一上来就做全自动 AI 议价+自动签约”，因为早期商家连目标和预算都没标准化，自动签约只会放大误匹配纠纷。
 - **请求与数据流转**：商家输入需求 → Python 校验必填约束（预算/档期/品类） → LLM 生成匹配推荐与 30s 脚本 → 人工确认 → 发出达人邀约与托管任务。
 - **失败边界**：若商家输入缺关键字段，不直接送给 LLM 猜，先拦截并提示补全。
@@ -604,7 +604,7 @@ export const FDE_30_COURSE: CourseSyllabus = {
 ### 切片 3 · 自动化边界（Authority：自动化到哪里）
 > *"At Bomie, I had to decide how much authority to give the AI. Matching creators and drafting scripts were great for flexibility, but budgets and payouts needed tight control—**a convincing model response shouldn't be enough to move someone's money**. So we separated them: the model generated suggestions, while budget and payout rules lived in code with human approval and disclosure checks."*
 - **放弃的备选方案**：放弃“让 Agent 直接调用 Stripe 放款工具”，因为概率模型一旦幻觉或被注入，资金损失不可逆。
-- **状态流转与防重付**：任务状态严格走 \`draft → pending_approval → approved → paid\`；每次放款请求绑定唯一 \`idempotency_key\`，审批通过后若金额/收款方参数变动则状态失效，必须重新审批。
+- **状态流转与防重付**：任务状态严格走 \`draft → pending_approval → approved → paid\`；每次放款请求绑定唯一 \`idempotency_key\` 拦截重复点击，若请求超时先查上游交易状态再决定是否重试；审批通过后若金额/收款方参数变动则状态失效，必须重新审批。
 - **控制边界**：Python 检查预算上限与必填披露标签是否存在；但视频口播是否自然、画面是否显著仍由人工抽检判断。
 - **个人贡献**：**我个人**设计状态机边界、Python 校验规则与幂等放款门禁。
 
@@ -614,7 +614,7 @@ export const FDE_30_COURSE: CourseSyllabus = {
 > *"At Bomie, I didn't want our quality standard to be whoever saw the best demo. We took 200 real merchant and creator conversations to build an evaluation baseline for matching and scripts. I treated that separately from hard rules—**a script could pass a required check and still be unhelpful**. Those examples made every release discussion concrete: what got better, what got worse, and what still blocked launch."*
 - **放弃的备选方案**：放弃“纯人工拍脑袋看几个好例子就上线”，以及“只用单一总分平均数验收”（容易掩盖高危错误）。
 - **样本与评分流转**：200 条覆盖常规饮品活动、模糊描述、超预算和边界脏数据；硬规则（JSON 格式/预算/必填标签）用 Python 自动判，语义有用性用人工 + Rubric 抽检对照；调试集与独立检验集分开，防止刷题过拟合。
-- **失败拦截条件**：硬约束违反率必须为 0 才放行；语义表达瑕疵可在人工审批下带限制灰度。
+- **失败拦截条件**：**在 200 条指定评估集上观察到硬约束违反率为 0 才作为发布门槛**（不代表线上永远零错误）；语义表达瑕疵可在人工审批下带限制灰度。
 - **个人贡献**：**我个人**抽样整理标注集、编写自动化校验脚本并做核心 Rubric 评审。
 
 ---
@@ -632,7 +632,7 @@ export const FDE_30_COURSE: CourseSyllabus = {
 > *"When Bomie expanded from cafés to beauty salons, we had to decide how much needed a separate build. The businesses were different, but the core workflow—intake, matching, review, handoffs—was familiar. We kept those shared capabilities and put industry-specific differences into configuration templates. Each vertical teaches you where the product is too rigid, and where a one-off request points to something reusable."*
 - **放弃的备选方案**：放弃“为美容院复制一套独立代码库”，也放弃“把所有行业特殊合规词硬编码进主流程”。
 - **2 个真实配置差异**：① **合规红线词库不同**（咖啡店查过敏原/FTC 声明；美容院重点拦截“医疗疗效夸大承诺”）；② **交付物与履约窗口不同**（咖啡店当天到店核销 QR；美容院多为预约制与套餐分期）。
-- **生效与经济账**：公共状态机、托管与 Eval 框架 100% 复用，新行业仅加载独立的 YAML/JSON 配置模板并过对应 Eval 集；**我个人**抽象出核心配置 Schema 并完成美容院模板迁移。`,
+- **生效与经济账**：复用的是公共编排流程、状态机与托管校验代码，新行业仍须加载独立配置模板并跑对应的配置校验与 Eval 集；**我个人**抽象出核心配置 Schema 并完成美容院模板迁移。`,
             },
           ].map((l) => makeLesson(l.id, l.title, l.summary, l.md)),
         },
@@ -654,11 +654,11 @@ export const FDE_30_COURSE: CourseSyllabus = {
 > **📌 中文答题锚点**：① **先人工拆窄范围**：Bomie 22 店 / 48 达人先人工跑通，签一页纸边界（写明不做什么 + 统一指标口径）与 Stop Line；② **规则与 AI 分工**：Python 管预算/托管/合规门禁，LLM 写脚本并拿 200 条真实交互压测；③ **轻入口 + 1 页交接 + 复用**：QR 嵌收银台 + 留 1 页运行手册给店内 Owner；\`14d → <48h\`（85% 复购），扩美容院只换配置模板。
 
 **🎙️ Full Spoken English Answer (~65–75s)**:
-> "My favorite end-to-end deployment win was turning **Bomie AI** from a manual test into a real self-serve product.
+> "My favorite end-to-end deployment win was turning **Bomie AI** into a real self-serve product after an early portal stumble.
 >
-> Merchants came in saying, 'Automate the whole creator process'—which sounds great, but doesn't tell you where to start. So I ran matches manually first across 22 cafés and 48 creators to see where things actually stalled. We locked a simple one-page scope with clear guardrails: reversible tasks ran automatically, while anything touching money or legal disclosures waited for a human click.
+> Merchants came in saying, 'Automate the whole creator process'—which sounds great, but doesn't tell you where to start. After an early portal didn't get traction, I stepped back and ran matches manually first across 22 cafés and 48 creators to see where things actually stalled. We locked a simple one-page scope with clear guardrails: reversible tasks ran automatically, while anything touching money or legal disclosures waited for human review.
 >
-> We put budgets and payouts in plain Python code, used the AI only for matching and 30-second scripts, and moved the daily entry point to a simple register QR. Getting a campaign live dropped from 14 days to under 48 hours, with 85% of merchants coming back. Before stepping back, I left each owner a one-page cheat sheet—and when we expanded to beauty salons, we didn't rebuild anything, just swapped the rules template."
+> We put budgets and payouts in plain Python code, used the AI only for matching and 30-second scripts, and moved the daily entry point to a simple register QR. Getting a creator matched and confirmed dropped from about two weeks to under 48 hours, with 85% of merchants coming back. Before stepping back, I left each owner a one-page cheat sheet—and when we expanded to beauty salons, we didn't rebuild the core flow, just swapped the rules template."
 
 **⚡ Likely Follow-ups**:
 - **How do you show this at larger enterprise scale? (TikTok Shop)**
@@ -758,9 +758,9 @@ export const FDE_30_COURSE: CourseSyllabus = {
 **🎙️ Full Spoken English Answer (~65–75s)**:
 > "Legal and Security should be tough! And honestly, they rarely trust 'we told the prompt not to leak data'—nor should they. My rule is simple: **a convincing model response shouldn't be enough to move someone's money**.
 >
-> So when compliance pushes back, I take safety out of the prompt and put it into hard code. First, we scrub PII before it hits the model and enforce user permissions at the database layer so nobody can pull records they shouldn't. Second, we split suggestions from execution: any risky write action—like **Bomie's** milestone payouts and disclosure checks, or **SAIO's** support escalations at TikTok—waits for a human click before it fires. Third, we run a **shadow replay** on past tickets so Legal sees hard pass/fail numbers and audit logs before live users touch it.
+> So when compliance pushes back, I move enforceable constraints—like budgets, permissions, and approvals—out of the prompt and into code. First, we scrub PII before it hits the model and enforce user permissions at the database layer so nobody can pull records they shouldn't. Second, I separate content checks from actual execution: disclosure checks flag missing items for review, while real payouts—like **Bomie's** milestone escrow—wait for human approval before money moves. Third, we run a **shadow replay** on past tickets so Legal sees concrete pass/fail numbers and audit logs before live users touch it.
 >
-> I also keep our tests separate from any one model vendor so the client isn't locked in. Once Legal sees real guardrails instead of hand-waving, they become your best ally."
+> I also keep our eval suite separate from any one model vendor, so comparing or switching models is much easier. Once Legal sees real controls and audit logs instead of hand-waving, it clears the core risk questions so we can ship."
 
 **⚡ Likely Follow-ups**:
 - **What if Legal wants zero AI on a specific step?**
@@ -1105,7 +1105,7 @@ export const FDE_30_COURSE: CourseSyllabus = {
     },
   ],
   published: true,
-  updatedAt: '2026-12-29T20:35:00Z',
+  updatedAt: '2026-12-29T20:45:00Z',
 };
 
 const TARGET_FDE30_MERGE_IDS = new Set([
