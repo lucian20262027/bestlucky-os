@@ -1332,7 +1332,151 @@ export const FDE_30_COURSE: CourseSyllabus = {
 - **What if Legal wants zero AI on a specific step?**
   > "I'm usually quick to agree there! If a simple Python rule or template gives 100% predictability—like payouts or legal disclaimers—putting an AI there is all risk and zero upside."
 - **Can Python checks alone guarantee FTC compliance?**
-  > "No—code checks required tags and blocks missing fields, while placement and wording nuance still rely on templates and human review."`,
+  > "No—code checks required tags and blocks missing fields, while placement and wording nuance still rely on templates and human review."
+
+---
+
+### 📚 S5 自动化边界与风险控制追问 30 题（先练：\`1, 3, 6, 7, 11, 12, 14, 21, 23, 29\`）
+
+> **与 S6 的分工**：S5 关注**谁有权看什么、批准什么、执行什么，以及控制能覆盖的范围**；S6 关注输出好不好、变更怎么验证与运行问题怎样发现。每题用 **“具体控制 → 作用范围 → 剩余风险”** 展开。
+
+#### 一、风险判断与自动化范围 (Q1–Q5)
+
+**Q1 · What risk were you actually trying to control?**
+> "The model could make a useful suggestion without being entitled to execute it. At Bomie, that distinction mattered for budgets and payouts. I wanted matching and script generation to help the workflow, while the rules and approvals determined whether a consequential action could go ahead."
+*追问准备：用实际资金流程作例子，不把所有风险都归为幻觉。*
+
+**Q2 · How did you decide which actions needed human approval?**
+> "I looked at the consequence of a wrong action and how easily it could be corrected. Drafting a script and moving money were different decisions. We kept review around sensitive actions rather than treating every step as either fully automatic or fully manual."
+*追问准备：准备真实审批清单；可逆性只是一个因素，不能说所有可逆动作都可自动执行。*
+
+**Q3 · Why not let the AI decide whether an action is safe?**
+> "Because that would make the same uncertain component both propose the action and authorize it. We used code for enforceable constraints and people for the review decisions that needed them. A convincing explanation from the model didn't give it extra authority over a payout."
+*追问准备：解释职责分离，不声称程序没有缺陷或人不会误判。*
+
+**Q4 · Does moving rules into code make the system safe?**
+> "It makes specific constraints enforceable, but it doesn't make the whole system risk-free. The rule can still be wrong, the input can be incomplete, or the implementation can fail. I'd explain which checks existed, how they were tested, and what still required review."
+*追问准备：准备一条实际规则与失败测试，不用“hard code”结束回答。*
+
+**Q5 · What efficiency did you give up for those controls?**
+> "Sensitive actions still took review effort. That was a deliberate trade-off: reduce unnecessary work in matching and content preparation, while keeping control over consequential execution. I wouldn't claim approval was free; I'd look at the waiting time and workload it added."
+*追问准备：实际等待时间和成本未提供，不补数字。*
+
+#### 二、身份与商户权限 (Q6–Q10)
+
+**Q6 · What did a QR scan actually authorize?**
+> "It opened the app and promotional entry point. It wasn't proof that the person was the merchant. Sensitive features required the assigned merchant admin code. I keep those two steps separate when explaining the design: reaching the workflow and being allowed to perform a sensitive action."
+*追问准备：与本轮确认一致，不新增个人账号或 MFA。*
+
+**Q7 · Did the admin code verify the person's identity?**
+> "It was a code-based authorization check. Access depended on having the code assigned to the merchant; it didn't independently establish the person's identity. If someone else obtained it, that would weaken the control. I wouldn't describe it as stronger identity verification than it was."
+*追问准备：不要把能输入 code 等同于已证明老板本人身份。*
+
+**Q8 · How did you keep one merchant from accessing another merchant's records?** \`[实现待补]\`
+> "The workflow used merchant-level separation. The specific server-side check was \`[actual authorization check]\`, applied before \`[actual data access or action]\`. I'd distinguish selecting a merchant record from proving access to it; sending a \`merchant_id\` alone shouldn't be treated as permission."
+*追问准备：材料确认 \`merchant_id\` 隔离，但未给具体服务端校验、会话与查询代码，须按仓库填实。*
+
+**Q9 · What would you do if an admin code was exposed?** \`[情境示范]\`
+> "I'd stop treating that code as a trustworthy authorization factor, restrict the affected access, and investigate what it could have allowed. Then I'd use the actual recovery process to replace or revoke it. I wouldn't assume a code remained safe just because it was assigned to one merchant."
+*追问准备：码的有效期、撤销、重置未提供；不声称已有自动轮换系统。*
+
+**Q10 · What about several staff members using the same merchant code?**
+> "A shared code can establish access at the merchant level, but it doesn't identify which staff member acted. If individual accountability or different staff permissions are required, that needs an additional design decision. I'd state that limit rather than claim merchant-level access solved employee-level authorization."
+*追问准备：方法边界，不新增已实施的员工 RBAC。*
+
+#### 三、付款与审批执行 (Q11–Q15)
+
+**Q11 · Walk me through the payment approval flow.**
+> "The workflow moved from draft to pending approval, then approved, and finally paid when execution was confirmed. The model didn't authorize that transition by itself. Budget rules and approval were separate controls, and a changed payment parameter had to go through approval again."
+*追问准备：不要把调用已发出等同于付款已成功；真实执行中/失败状态按仓库补齐。*
+
+**Q12 · What happened if the payment request timed out?**
+> "We checked the payment status instead of assuming the operation had failed. A retry for the same intended operation used the same idempotency key. The aim was to resolve an uncertain result without accidentally starting a second payment."
+*追问准备：补实际 Stripe 对象、查询方式与本地记录，不混用 API 对象。*
+
+**Q13 · Why wasn't a fresh idempotency key used for every retry?**
+> "Because the retry was still for the same intended operation. A fresh key could make it look like a new request. The key helped connect repeated attempts to that operation; it didn't replace approval or prove that the original payment was allowed."
+*追问准备：供应商幂等有适用范围与保存期限，不能说一个 key 永久防重。*
+
+**Q14 · What if the amount changed after approval?**
+> "The old approval didn't silently carry over. The changed parameters needed approval again. Otherwise, a person could approve one amount and the system could execute another. The action being executed needed to stay consistent with what had actually been approved."
+*追问准备：准备参数绑定和比较的真实方式。*
+
+**Q15 · What if two people approved or submitted the same payout at once?** \`[实现待补]\`
+> "In our implementation, \`[actual concurrency control]\` handled competing attempts, and \`[actual stored state]\` recorded the result. I'd separate that from the provider's idempotency handling. The application still needs to avoid conflicting transitions rather than assume one external key solves every race."
+*追问准备：未确认数据库约束、锁或事务，须按代码填写方括号。*
+
+#### 四、数据最小化与隐私边界 (Q16–Q20)
+
+**Q16 · How did you remove PII before calling the model?** \`[实现待补]\`
+> "We handled \`[actual sensitive fields]\` using \`[actual removal or masking method]\` before the model call. The model still received \`[necessary task information]\`. I'd explain what was removed and where, rather than use PII scrubbing as a blanket claim that no sensitive information could ever leave the system."
+*追问准备：未确认具体检测器、字段与还原方式，不补造 UUID proxy 或 DLP 服务。*
+
+**Q17 · Does masking personal information remove all privacy risk?** \`[方法说明]\`
+> "No. It can reduce exposure, but the remaining context may still be sensitive, and the data exists somewhere in the workflow. I'd look at what is sent, retained, and accessible, including logs and test cases, instead of treating masking as a complete privacy solution."
+*追问准备：不宣称已完成匿名化认证或满足某项法规。*
+
+**Q18 · Where should permissions be enforced if retrieval is involved?** \`[情境示范]\`
+> "Before unauthorized records are exposed to the model or the user. I'd base access on trusted authorization context and enforce it in the data-access path. A prompt saying don't reveal another merchant's information is not a substitute for controlling what data can be retrieved."
+*追问准备：这是检索场景设计原则，不宣称 BOMIE 使用了向量数据库或 RAG。*
+
+**Q19 · Could your logs expose information you removed from the prompt?** \`[情境示范]\`
+> "They could, depending on what gets recorded. I'd check the whole path, including request logging, errors, evaluation samples, and payment metadata. Removing a field before the model call wouldn't help much if the same field was copied into a broadly accessible log."
+*追问准备：不新增既有日志泄露，也不自动声称所有日志已脱敏。*
+
+**Q20 · Would you put payment credentials in the model context?** \`[情境示范]\`
+> "I'd keep credentials out of model-generated decisions and limit what information the model needs for its task. The application should execute an approved operation through its own controlled integration. A model's ability to suggest a task shouldn't give it access to the secrets needed to perform arbitrary payments."
+*追问准备：安全实现思路，不声称使用过某种密钥服务。*
+
+#### 五、披露检查与审批沟通 (Q21–Q25)
+
+**Q21 · Did your disclosure checks guarantee FTC compliance?**
+> "No. They checked specified fields or missing disclosure items. They weren't a complete legal judgment about the final content and how it was presented. That's why I kept review in the workflow and described the checks in terms of their actual coverage."
+*追问准备：不新增律师意见、认证或监管批准；展示显著度同样重要。*
+
+**Q22 · What if a reviewer just clicked approve without reading?** \`[情境示范]\`
+> "Then approval could become a weak control. I'd look at whether the person could understand the proposed action and its consequences, and whether the review step was realistically usable. A button records an action; it doesn't automatically prove that meaningful review happened."
+*追问准备：不把有人类点击视作无条件安全保证。*
+
+**Q23 · How was shadow replay different from testing on live users?**
+> "We replayed historical cases to examine behavior and review the results. That could expose failures before putting the changed workflow in front of users. It wasn't evidence that real users had adopted the change, and replaying an action didn't mean executing a real payment again."
+*追问准备：不能把历史回放与线上 Shadow 完全混用。*
+
+**Q24 · What if Legal wanted one step to stay completely non-AI?** \`[情境示范]\`
+> "I'd clarify the requirement and the outcome that step needed to achieve. If code, a template, or a manual review could do it, I'd use that path and explain the effect on scope and effort. I wouldn't make AI usage the goal of the project."
+*追问准备：不把确定性代码描述为永远正确。*
+
+**Q25 · Who actually reviewed or approved the risk controls?** \`[事实待补]\`
+> "The review involved \`[actual person or role]\`, and the decision covered \`[actual scope]\`. I provided \`[actual evidence or artifact]\`. I'd distinguish that review from a general claim that Legal had approved every aspect of the product."
+*追问准备：BOMIE 的外部律师、商户负责人与 TikTok Legal 不能混为同一审批主体。*
+
+#### 六、测试与进一步深挖 (Q26–Q30)
+
+**Q26 · How did you test the execution boundaries?**
+> "We used hard-rule checks separately from judging the usefulness of matches and scripts. To explain the implementation properly, I'd show one actual disallowed request, the expected blocked behavior, and the observed result. That is more informative than saying the system had guardrails."
+*追问准备：补一条真实的预算、审批或缺字段失败测试。*
+
+**Q27 · What if merchant content tells the AI to ignore the budget rules?** \`[情境示范]\`
+> "I'd treat that content as task data, not authority to change the rules. A model response couldn't grant permission to spend more. The enforceable budget and approval checks would still need to run in the execution path, even if the model proposed something inconsistent."
+*追问准备：防御性设计示范，不是已发生的攻击；单一 prompt 不能解决所有注入问题。*
+
+**Q28 · What would you need in an audit trail?** \`[方法说明]\`
+> "I'd want to connect the request, relevant version, approval, and execution result, with access limited to the appropriate people. For an actual claim about Bomie, I'd identify the fields we really recorded. Auditability depends on the records, not simply on having a logging system."
+*追问准备：当前材料没有完整日志 schema，不能自动声称有防篡改审计。*
+
+**Q29 · Did keeping evals separate from the vendor eliminate lock-in?**
+> "No. It made comparison easier, but switching could still change output quality, tool behavior, latency, and cost. I'd use the same task criteria to compare alternatives and then validate the integration. A portable test set helps; it doesn't make providers interchangeable."
+*追问准备：保留对供应商差异的真实理解。*
+
+**Q30 · How would you explain these controls to a non-technical owner?** \`[沟通示范]\`
+> "The AI can suggest a creator or draft content, but it can't decide to pay someone on its own. The system checks the rules, and sensitive actions wait for approval. I'd also explain what those checks don't cover and what still needs their attention."
+*追问准备：用一句业务后果、一句机制、一句边界；不列出所有安全术语。*
+
+---
+
+### 🎯 S5 技术参考与待补清单
+- **关键待补**：\`merchant_id\` 服务端授权检查；\`admin code\` 发放/检查/撤销；付款对象、状态保存与并发控制；PII 具体字段与处理路径；实际审阅角色。
+- **参考**：[Stripe 幂等请求](https://docs.stripe.com/api/idempotent_requests) · [FTC 披露说明](https://www.ftc.gov/business-guidance/resources/disclosures-101-social-media-influencers)（仅支持原则，不构成合规认证）。`,
             },
             {
               id: 'fde30-mod0-s6',
@@ -1357,7 +1501,151 @@ export const FDE_30_COURSE: CourseSyllabus = {
 - **What if a live model provider has an outage or 429 spike?**
   > "We test a fallback chain upfront—main model, faster backup model, then a safe template or human handoff—so users never freeze."
 - **How do you balance urgent field requests against Core Product's roadmap?**
-  > "I never hijack Core Product for one edge case—I unblock the client with an isolated adapter first. Once it repeats across two or three clients, I bring Core Product the maintenance cost vs. leverage math so we pull it into the platform."`,
+  > "I never hijack Core Product for one edge case—I unblock the client with an isolated adapter first. Once it repeats across two or three clients, I bring Core Product the maintenance cost vs. leverage math so we pull it into the platform."
+
+---
+
+### 📚 S6 质量评估与上线后运维追问 30 题（先练：\`1, 3, 5, 6, 7, 11, 16, 17, 20, 22, 27, 28\`）
+
+> **与 S5 的分工**：S5 讲权限与执行边界；S6 讲**怎样知道系统是否仍然好用，以及变更与故障怎样被验证、发现和处理**。重点区分：测试零违反 ≠ 线上永不失败；历史回放 ≠ 线上 Shadow；版本回滚 ≠ 撤销已执行付款。
+
+#### 一、评估目标与样本 (Q1–Q5)
+
+**Q1 · What did good quality mean for Bomie?**
+> "A useful match or script had to fit the merchant's request, not just look polished. Hard constraints were a separate requirement. I wanted to know both whether the workflow respected its rules and whether the output helped the merchant take the next step."
+*追问准备：准备匹配与脚本分别如何判断；不用同一个平均分掩盖不同失败。*
+
+**Q2 · Why did you use 200 conversations?**
+> "They gave us a baseline from real merchant and creator interactions. Two hundred wasn't a magic number or proof of complete coverage. I'd judge the set by the situations and failures it represented, and add relevant cases as the workflow changed."
+*追问准备：不要声称 200 足以证明线上错误率上限或代表 200 个独立客户。*
+
+**Q3 · Can you show me one actual evaluation case?** \`[样本待补]\`
+> "One case was \`[actual request]\`. The expected behavior was \`[expected output or action]\`, and the result was \`[actual output and assessment]\`. It tested \`[specific behavior]\`. I'd use that example to explain the evaluation rather than give only the total number of conversations."
+*追问准备：填真实且脱敏的输入、输出和判分，不把泛用例子说成已保存样本。*
+
+**Q4 · How did you score usefulness?** \`[实现待补]\`
+> "For matches, we checked \`[actual criteria]\`. For scripts, we checked \`[actual criteria]\`. The scoring process was \`[actual reviewer or method]\`. I'd make those criteria explicit so useful didn't just mean that I personally liked the output."
+*追问准备：未确认量表或评审器前，不自动添加 LLM judge 或 1–5 分制。*
+
+**Q5 · How did you separate development cases from the holdout?** \`[实现待补]\`
+> "We separated cases used for development from a holdout set. The actual split was \`[development count]\` and \`[holdout count]\`. The important distinction was whether a case had influenced the changes. Once it became part of debugging, I wouldn't still call it unseen evidence."
+*追问准备：源材料确认拆分但未给数量，不要套用其他课程的 20/10 比例。*
+
+#### 二、判断分数与回归 (Q6–Q10)
+
+**Q6 · What did zero hard-constraint violations actually prove?**
+> "It meant we observed no violations in that designated test set for that version. It was a release condition, not a guarantee about every future request. I'd still look at what the set covered and what happened once the workflow was in use."
+*追问准备：明确分母、版本与案例范围；发布门槛和线上风险不是同一结论。*
+
+**Q7 · Why not just use one overall accuracy score?**
+> "Different errors have different consequences. An unhelpful script and an unauthorized payment shouldn't cancel each other out inside an average. I kept hard-rule checks separate from usefulness, so a good average couldn't hide a failure that should block release."
+*追问准备：不宣称已使用某种具体加权评分模型。*
+
+**Q8 · Would you rerun a case more than once?** \`[情境示范]\`
+> "I would when output variability could change the conclusion. One successful run wouldn't tell me whether the behavior was dependable. I'd keep the input and configuration clear, then compare repeated outcomes for the behaviors that mattered rather than expect identical wording every time."
+*追问准备：区分文字变化与任务失败。*
+
+**Q9 · Did you use an LLM to grade the outputs?** \`[实现待补]\`
+> "The actual grading method was \`[actual method]\`. If I used a model grader, I'd check its judgments against reviewed examples and keep objective rule checks separate. I wouldn't assume another model's score was correct simply because it was easy to automate."
+*追问准备：不要为显得先进而添加未使用的自动评审器。*
+
+**Q10 · What if a new failure wasn't in the evaluation set?** \`[方法说明]\`
+> "I'd investigate it and turn the confirmed failure into a repeatable case. Then I'd check the fix against the other relevant cases as well. Adding it to development would help future changes, but I'd keep separate evidence for checking whether we were generalizing."
+*追问准备：若描述一次真实修复，补具体失败与测试；不新增已自动化闭环。*
+
+#### 三、版本与发布决策 (Q11–Q15)
+
+**Q11 · Why treat a prompt edit like a release?**
+> "Because it can change what the workflow does even when the application code hasn't changed. At Bomie, prompt and rule changes went through the offline checks before shipping. I wanted evidence about the behavior change, not an assumption that a small text edit was harmless."
+*追问准备：准备一次真实 prompt 或规则变更，不必逐字公开完整提示词。*
+
+**Q12 · What did you version together?** \`[实现待补]\`
+> "Code, prompts, model configuration, and business configuration. I needed to know which combination produced a result and which earlier setup we could restore. The implementation used \`[actual version record and release mechanism]\` to connect those pieces."
+*追问准备：保存位置与版本标识未确认，不自动填 Git tag 或 CI 平台。*
+
+**Q13 · How would you compare a new model with the existing one?** \`[方法说明]\`
+> "I'd compare them on the same relevant cases and task criteria, then look at quality, latency, cost, and integration behavior. A better headline benchmark wouldn't be enough. The decision would depend on whether the new setup improved this workflow without introducing unacceptable regressions."
+*追问准备：可接已做的 Shadow；未提供真实对比结果不补百分比。*
+
+**Q14 · If the bot offered an expired promotion, would changing the prompt fix it?** \`[情境示范]\`
+> "Not necessarily. I'd check where the offer came from and whether the current business information reached the system. It could be a data or configuration issue, not just a prompt issue. I'd fix the source of the wrong information before adding another instruction around it."
+*追问准备：原 S6 过期优惠只是示例，不自动写成真实生产事故，也不自动认定用了 RAG。*
+
+**Q15 · What if the new version improved quality but failed a critical rule?** \`[情境示范]\`
+> "I wouldn't let the quality improvement average out a critical rule failure. I'd hold the affected release, understand the failure, and either fix it or choose a supported scope that preserved the required controls. The comparison needs to respect the release conditions."
+*追问准备：不新增真实延期事件，说明发布取舍。*
+
+#### 四、Shadow 与验证边界 (Q16–Q20)
+
+**Q16 · What did shadow testing mean in your deployment?**
+> "A sample of live requests was evaluated by the new setup in the background while the stable version continued serving users. The shadow path was restricted to read-only suggestions. We could compare behavior without letting that path execute real writes or payments."
+*追问准备：不声称使用了 SageMaker；准备实际请求复制与隔离方式。*
+
+**Q17 · How was that different from offline replay?**
+> "Offline replay used historical cases. Shadow testing let us observe a new setup on sampled current requests while the stable version served the user. They answered different questions: replay helped repeat comparisons, while shadowing could expose behavior on the traffic arriving now."
+*追问准备：两者都不自动证明实际用户采用效果。*
+
+**Q18 · Why five percent, and how much traffic did that represent?** \`[运行数据待补]\`
+> "We used five percent over \`[actual period]\`, which represented \`[actual request count]\`. I'd explain the coverage and operating cost behind that choice. The percentage alone doesn't say whether we saw enough relevant cases to make a decision."
+*追问准备：5% 来自材料，实际样本量与时长未提供，不补造统计功效。*
+
+**Q19 · How did you stop the shadow run from causing side effects?** \`[实现待补]\`
+> "The shadow path was limited to read-only suggestions rather than real execution. The implementation enforced that through \`[actual isolation mechanism]\`. I'd show where writes were disabled or replaced; a prompt asking the model not to execute wouldn't establish the boundary."
+*追问准备：按实际代码补充工具层隔离、mock 或权限实现。*
+
+**Q20 · Could shadow testing tell you whether users preferred the new model?**
+> "Not by itself. Users were still seeing the stable version, so their behavior wasn't a direct response to the shadow output. We could compare outputs and operating characteristics, but preference or adoption would need a separate evaluation in which that effect could actually be observed."
+*追问准备：避免将 Shadow 说成已对 5% 用户上线或验证了业务转化。*
+
+#### 五、线上观测与故障处理 (Q21–Q25)
+
+**Q21 · How would you tell that quality was getting worse in production?** \`[情境示范]\`
+> "I'd combine available operational signals with reviewed examples. Errors, completion, handoffs, and user feedback can point to a problem, but they don't all measure correctness directly. I'd inspect the affected cases before deciding whether the issue was the model, data, configuration, or workflow."
+*追问准备：未提供真实监控面板，不声称上述指标全部已上线。*
+
+**Q22 · What exactly triggered an automatic rollback?** \`[实现待补]\`
+> "The actual rollback rule was \`[measured signal, threshold, window, and action]\`. I'd distinguish an immediate technical failure from a quality issue that needed review. If quality wasn't measured automatically, I wouldn't describe the rollback as being triggered by an automatic accuracy score."
+*追问准备：按真实情况说明自动触发、人工确认或手动回滚。*
+
+**Q23 · How would you investigate a latency or cost spike?** \`[情境示范]\`
+> "I'd break the request into stages and compare similar tasks: input handling, model work, tool calls, retries, and the completed result. Then I'd look at what changed. Shortening the visible answer might help, but it wouldn't explain a retry loop or a slow external dependency."
+*追问准备：不编造 p95、预算或 SLA；首响与完整耗时分开。*
+
+**Q24 · What if the provider was unavailable?** \`[情境示范]\`
+> "I'd avoid leaving the workflow waiting indefinitely, make the failure clear, and use an appropriate tested fallback or human handoff. The right response depends on the step. A model outage shouldn't become a reason to skip payment approval or other execution controls."
+*追问准备：不新增已发生的供应商故障、跨云容灾或某备用模型。*
+
+**Q25 · Does having a fallback model solve the reliability problem?** \`[方法说明]\`
+> "Not automatically. The fallback has to support the task, pass the relevant checks, and fit the data and tool constraints. If it fails for the same reason or changes the behavior unexpectedly, switching can make things worse. Sometimes a controlled handoff is the better fallback."
+*追问准备：不要把“有降级链”说成保证永不中断。*
+
+#### 六、恢复与持续改进 (Q26–Q30)
+
+**Q26 · Tell me about one production issue you actually handled.** \`[真实事件待补]\`
+> "The issue was \`[actual incident]\`. I first noticed \`[actual signal]\`, narrowed it to \`[verified cause or current hypothesis]\`, and took \`[actual containment action]\`. We then \`[actual fix and validation]\`. The result was \`[verified outcome]\`, with \`[remaining limitation]\` still to address."
+*追问准备：不要将“Friday promo”假设或 TikTok Brazil 事件当作 BOMIE 事故；无完整事故链时明确在解释机制。*
+
+**Q27 · What can rollback restore, and what can't it undo?**
+> "It can restore the prior setup for subsequent requests, within the system's actual recovery capabilities. It can't undo an external action that already happened. That's why approvals and execution checks mattered before a payment, rather than treating rollback as a way to reverse everything afterward."
+*追问准备：不保证旧模型始终可用，也不假定数据迁移自动可逆。*
+
+**Q28 · How did you decide a prompt workaround could be deleted?**
+> "I revisited previous misses when evaluating newer models. I wouldn't delete a workaround just because the model was newer. I'd compare behavior with and without it on the relevant cases and check for regressions before releasing the simpler version."
+*追问准备：删除依据不能只看新模型在单条旧错例上成功。*
+
+**Q29 · Why review monthly rather than update every time a model came out?**
+> "The monthly review gave us a regular opportunity to revisit previous failures and unnecessary prompt complexity. It wasn't a rule that every release required a model switch. The decision still depended on the workflow evidence, the operating cost, and the risk of changing the current setup."
+*追问准备：不把月度清理扩大成每月全面重写或固定升级模型。*
+
+**Q30 · What changed in the evaluation process for a new vertical?**
+> "We could reuse shared workflow and rule checks, but the new industry configuration still needed validation and relevant evaluation cases. A café test set wouldn't automatically represent a beauty salon's requirements. Reusing the core flow didn't mean copying the old quality claim unchanged."
+*追问准备：准备真实配置差异与独立评估例子，不把跨行业复用说成免测试。*
+
+---
+
+### 🎯 S6 技术参考与待补清单
+- **关键待补**：匹配与脚本评分细则；开发集与 Holdout 数量；版本记录与发布实现；5% 实际流量与时长；Shadow 读写隔离；回滚自动化与触发条件；真实运行事故链。
+- **参考**：[OpenAI 评估最佳实践](https://developers.openai.com/api/docs/guides/evaluation-best-practices) · [AWS Shadow 说明](https://docs.aws.amazon.com/sagemaker/latest/dg/model-validation.html)（仅支持原则，不证明 BOMIE 使用了对应基础设施）。`,
             },
             {
               id: 'fde30-mod0-s11-ref',
@@ -1671,7 +1959,7 @@ export const FDE_30_COURSE: CourseSyllabus = {
     },
   ],
   published: true,
-  updatedAt: '2026-12-29T21:55:00Z',
+  updatedAt: '2026-12-29T22:10:00Z',
 };
 
 const TARGET_FDE30_MERGE_IDS = new Set([
