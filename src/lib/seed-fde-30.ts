@@ -1906,7 +1906,7 @@ export const FDE_30_COURSE: CourseSyllabus = {
     },
   ],
   published: true,
-  updatedAt: '2026-12-29T23:10:00Z',
+  updatedAt: '2026-12-29T23:20:00Z',
 };
 
 const TARGET_FDE30_MERGE_IDS = new Set([
@@ -1915,6 +1915,11 @@ const TARGET_FDE30_MERGE_IDS = new Set([
   'fde30-mod4-ode-q10',
   'fde30-mod4-ode-q11',
   'fde30-mod4-ode-q13',
+  'fde30-bilingual-q30',
+  'fde30-cs-cs4',
+  'fde30-cs-obj6',
+  'fde30-mod3-doc10',
+  'fde30-mod3-doc13',
 ]);
 
 /**
