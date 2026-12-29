@@ -851,7 +851,71 @@ export const FDE_30_COURSE: CourseSyllabus = {
 2. **Re-engineering（接盘修 Bug）**：先写 Failing Test，大声说出假设再改代码。
 3. **Practical Coding**：分页、Backoff 重试、突发 \`429\` 限流加码。
 4. **AI System Design**：私有数据 RAG（检索层硬带权限 + 拆开测 Retrieval vs Generation + 敢对 \`<100ms\` 等不现实延迟说不）。
-5. **Customer Round**：**Lead with the bad news, own it, end the call with a decision!**（坏消息放最前面、扛住责任、结束前必须拍板一个决策，且顺应安全规范不硬杠）。`,
+5. **Customer Round**：**Lead with the bad news, own it, end the call with a decision!**（坏消息放最前面、扛住责任、结束前必须拍板一个决策，且顺应安全规范不硬杠）。
+
+---
+
+### 7. 深度拆解参考（一）：首轮 X 实战圈 5 大高价值洞察详版
+
+> 以下保留对话中对首轮 X 实战帖的完整方法论拆解与面试转化金句，方便精读对照。
+
+- **① 为什么专门需要 FDPM？（直接点名 Ode）**
+  - **Nasser Ghanemzadeh（\`@ghanemzadeh\`）**：直接点名 **Ode** 曾经只派纯工程师进场，结果“项目明明成功了，却差点被客户开除”——因为缺了懂业务结果的人。**金句**：*"FDPM owns the **what & why**; FDE owns the **how**. A traditional PM owns a product; an FDPM owns the **outcome for one customer**."*
+  - **Lee Lagdameo（\`@Lee_Lagdameo\`）& Ryoma Inose（\`@ryomainose\`）**：顶尖 FDPM 本质上是 **"Forward Deployed Entrepreneur"**——既有咨询级别的商业拆解力，又有创业公司的执行速度（*"McKinsey commercial chops + YC startup speed + AI skills"*）。
+
+- **② 成功案例与数据怎么讲才高级？（Decagon / Varick / Sierra）**
+  - **Varick CEO（\`@vasuman\`）3 步法**：\`Audit（先跟业务蹲点 1–2 周画流程）→ Evals（照着人工步骤逐项打分，用 Eval 给高管建立 ROI 信任）→ Deployment（绝不先搞大迁移，直接在现有表/API 上叠编排层）\`。
+  - **规则 vs. Agent 黄金判断**：规则明确+输入固定 → **纯代码**；规则明确+输入非结构化（邮件/PDF/扫描件） → **Agent**；每月只跑 5 次的低频任务 → **不做**。
+  - **Decagon CEO（\`@thejessezhang\`）**：Palantir CTO 名言 *"FDEs eat pain and excrete product."* Decagon 靠产品化让 **2/3 部署工作自动化**，大银行/航司几天即可上线。
+  - **Sierra**：*"一小时就能做出惊艳 Demo，难的是在几百万次真实对话里稳定工作。"*
+
+- **③ 法务、安全、隐私与合规护栏（Suraj Sharma / Andrew Ng）**
+  - **PII 脱敏代理（Deterministic PII Proxy）**：进模型前把 SSN/银行卡号替换成 UUID，输出后再还原并留不可篡改审计日志——既过法务合规，又不破坏模型推理。
+  - **行级权限隔离（Row-Level RBAC RAG）**：在检索层硬控权限，基层员工物理上不可能检索到高管 M&A 文档片段。
+  - **5 分钟短效代理令牌（Scoped JWT）+ 异步审批门（Approval Gate）**：高危写操作（如 $50k 采购单）暂停等人类在 Slack 点 Approve 才继续。
+  - **历史影子回放（Shadow Replay Harness）**：上线前先用过去 **500 条真实历史工单做影子回放**，给高管和法务看真实准确率再放量。
+  - **Optionality（Andrew Ng）**：客户法务/CTO 最怕 Vendor Lock-in，好的 FDE/FDPM 必须保证客户的流程和数据保留可切换性。
+
+- **④ 跨组冲突、数据孤岛与一线冷暴力抵触破局（\`@libufan0918\` / \`@InnaLyceyum\` / \`@bimchangzhu\`）**
+  - **痛点**：员工怕被 AI 替代 + 各部门圈地盘，第一步你就连数据接口都拿不到。
+  - **破局 3 步**：① 先不硬要数据接口，先找一线收 **「例外清单」**（哪类工单 AI 搞不定、现在谁兜底、谁能拍板定规则）；② **把“被替代焦虑最重的人”变成规则 Owner**，把他的经验直接写成验收标准（Eval/Golden Set），名字写进交付文档；③ 第 61 天只问老板三件事：**正式岗位、预算、验收权**（缺一不扩场景）。
+  - **Jensen（\`@bimchangzhu\`）**：永远不要卖“大而全数字化转型”，要卖**一个明确的业务结果**；否则就会沦为帮客户接网线、清历史脏数据的无底洞。
+
+- **⑤ 面试可直接套用的 4 句高阶英文锚句**
+  - *反抵触*：*"Instead of asking IT for all data pipes on Day 1, I start by collecting an 'exception list' from frontline operators—and I make the most skeptical senior operator the Ground Truth Rubric Owner."*
+  - *过法务*：*"Legal never trusts 'prompt promises'—and they shouldn't. So I separate probabilistic generation from deterministic enforcement: PII masking upstream, row-level ACLs in retrieval, and a shadow-mode replay on historical tickets."*
+  - *数据孤岛*：*"I never block a deployment waiting for a 6-month data warehouse migration. I wrap thin read APIs over their existing tables, quarantine malformed rows into a dead-letter queue, and prove ROI on one high-volume slice first."*
+
+---
+
+### 8. 深度拆解参考（二）：5 大实战盲区与 X 检索框架详版
+
+> 以下保留第二轮“5 大实战盲区”的完整背景思考、行业对照与可直接复用的 X 检索词。
+
+- **1. 商业边界、SOW 定价与“怎么撤场交接”（Scoping & Handoff）**
+  - **核心考题**：客户不断加需求（Scope Creep）怎么砍？部署完怎么定义验收标准（Acceptance Criteria）并顺利撤场交接给客户自己运维？
+  - **关键机制**：前 2 周 Discovery 签 One-Page Charter + Out-of-Scope 清单；先锁 Single Source of Truth 指标字典；定义 Stop Line（Send / Spend / Publish 必须人工确认）；交接给 Named Owner 一份 1 页操作手册。
+  - **X 检索词**：\`("FDE" OR "forward deployed") ("scope creep" OR "SOW" OR "handoff" OR "pricing" OR "exit criteria")\`
+
+- **2. 垂直行业真实部署 Case Study（具体数字 + 真实踩坑）**
+  - **核心考题**：面试能否顺口带出行业标杆的真实做法与量级？
+  - **关键标杆**：**Sierra**（27 天上线 $40B+ 零售巨头）、**Harvey**（Legal Engineers 与律师并肩）、**Wonderful**（70% 客户 3 个月内扩流）、**Serval**（Deployment 铁三角带动大客户 +500%）。
+  - **X 检索词**：\`("Sierra" OR "Decagon" OR "Harvey" OR "Glean" OR "Hebbia") ("deployment" OR "FDE" OR "evals" OR "production") min_faves:15\`
+
+- **3. 上线后 Day-2 运维：基座模型升级、客户规则天天变怎么办？（Post-Launch Drift）**
+  - **核心考题**：上线只是 Day 1。客户促销/合规规则每周变、或者 OpenAI/Anthropic 发新模型时，怎么在不搞崩生产环境的前提下做灰度、回归测试与紧急回滚？
+  - **关键机制**：Prompt 即发版（版本化 + Eval 门禁）；5% Shadow Traffic Comparator；Fallback 降级链；**Monthly Re-implementation**（每月拿上月错例在新模型重跑并删掉过时的 Prompt 补丁）。
+  - **X 检索词**：\`("FDE" OR "AI deployment" OR "production agent") ("model upgrade" OR "drift" OR "rollback" OR "canary" OR "day 2")\`
+
+- **4. 内部冲突：现场 FDE/FDPM vs. 总部 Core Product 团队打架怎么办？**
+  - **核心考题**：客户急着要的功能，总部核心产品 PM 说“不在本季度 Roadmap 里，自己先写临时脚本”。怎么避免现场写出屎山代码、又把共性需求推回主干？
+  - **关键机制**：隔离的薄适配层止血交付 + **Rule of Three**（攒够 2–3 家客户量化痛苦再回抽平台）；参考 ElevenLabs 嵌进 Product 团队、Serval 砍掉多层传话筒。
+  - **X 检索词**：\`("FDE" OR "FDPM" OR "forward deployed") ("core product" OR "product team" OR "roadmap" OR "technical debt")\`
+
+- **5. 真实大厂 FDE / FDPM 面试复盘与考题分享（Palantir / OpenAI / Anthropic / Scale / Clay）**
+  - **核心考题**：Live Case、Customer Discovery 角色扮演、白板拆解到底怎么考？
+  - **5 轮真相**：Decomposition（先问问题再拆解）→ Re-engineering（先写 Failing Test 再修 Bug）→ Practical Coding（分页/重试/429 突发）→ AI System Design（私有权限 RAG + 对不现实延迟说不）→ Customer Round（先报坏消息、扛住责任、结束前拍板决策）。
+  - **X 检索词**：\`("FDE" OR "FDPM" OR "Forward Deployed") ("interview" OR "take home" OR "roleplay" OR "Palantir" OR "Scale" OR "Anthropic" OR "OpenAI")\``,
             },
           ].map((l) => makeLesson(l.id, l.title, l.summary, l.md)),
         },
@@ -1015,7 +1079,7 @@ export const FDE_30_COURSE: CourseSyllabus = {
     },
   ],
   published: true,
-  updatedAt: '2026-12-29T07:20:00Z',
+  updatedAt: '2026-12-29T07:30:00Z',
 };
 
 const TARGET_FDE30_MERGE_IDS = new Set([
