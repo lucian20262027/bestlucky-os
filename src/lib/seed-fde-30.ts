@@ -509,6 +509,96 @@ export const FDE_30_COURSE: CourseSyllabus = {
   ],
   modules: [
     {
+      id: 'fde30-mod0-field-stories',
+      title: 'Module 0 · FDE/FDPM 实战核心故事库（组织变革 / 失败复盘 / 破局）',
+      description: '高频实战大题沉淀区：经典部署难点、失败复盘、反外包破局，以及后续最成功的 FDE 故事都会放在这个模块里。',
+      titleStyle: DEFAULT_MODULE_STYLE,
+      subSections: [
+        {
+          id: 'fde30-mod0-sub-org-change',
+          title: '组织变革、失败部署与反外包破局（3 题高阶口语）',
+          titleStyle: DEFAULT_SUBSECTION_STYLE,
+          lessons: [
+            {
+              id: 'fde30-mod0-q1',
+              title: 'S1 · 部署最大的难点是什么？（激励错位 + 案例） ★',
+              summary: 'Module 0 核心故事：组织变革、激励错位与 AI 出错兜底（Bomie 实战）',
+              md: `## S1 · 部署最大的难点是什么？（激励错位 + 案例）
+
+**How Interviewers Ask This**:
+- *"What are the biggest difficulties in an FDE deployment? Can you walk me through a real example?"*
+- *"Why do most enterprise AI deployments stall after the demo?"*
+
+> **📌 中文答题锚点**：① 核心结论：80% 难点不在模型，而在无实权推动组织变革、发起方与一线激励错位（怕被监控/替代），以及 AI 出错谁兜底；② **Bomie 案例**：咖啡馆上线后没人用 → 现场 Shadowing 发现 \`dashboard allergy\` + 店长怕违反 FTC 背锅 → 砍掉额外登录改为收银台 QR + 确定性护栏 + 一键审批。
+
+**🎙️ Full Spoken English Answer (~60s)**:
+> "Honestly, the hardest part is almost never the model—it's getting the organization to change how it works when you have zero formal authority. On paper it's an AI deployment, but in reality you're pushing a mini-ERP change where leadership wants efficiency, frontline teams worry it adds chores or monitors them, and nobody knows who takes the blame when a probabilistic model messes up.
+>
+> We hit this head-on at **Bomie**. Early on, I built a clean AI campaign portal for local cafés. Technically it worked great, but two weeks later nobody was logging in. When I shadowed the team behind the counter, I realized why: baristas already had 'dashboard allergy' juggling POS and delivery tablets, and managers worried about getting blamed if an AI script violated FTC rules.
+>
+> So we flipped it: we killed the extra login, embedded the flow into a register QR so it actually saved them clicks, and added deterministic guardrails plus a one-tap owner approval. Once the tool solved their pain without threatening their workflow or accountability, adoption clicked."
+
+**⚡ Likely Follow-ups**:
+- **How did you get the frontline team to trust you in the first place?**
+  > "I don't pitch from a slide deck—I sit next to them for 30 minutes and ask what part of their day they hate most. Then I fix one annoying chore for them first, making it clear the tool is there to save their time, not report metrics upward."
+- **How do you decide when to push vs. shrink the scope?**
+  > "If friction is just a missing integration or UI habit, I push through and smooth the workflow. If the core incentive is misaligned—meaning the actual user gets zero upside—I shrink scope immediately to a wedge where they directly benefit."`,
+            },
+            {
+              id: 'fde30-mod0-q2',
+              title: 'S2 · 讲一次你失败的部署经历（Failure Story） ★',
+              summary: 'Module 0 核心故事：掉进外包交付陷阱后的真实复盘与转型',
+              md: `## S2 · 讲一次你失败的部署经历（Failure Story）
+
+**How Interviewers Ask This**:
+- *"Tell me about a time a deployment failed or didn't stick. What happened?"*
+- *"Tell me about a time you misjudged a customer's readiness for AI."*
+
+> **📌 中文答题锚点**：① 根因：掉进外包开发思维，闷头写全自动门户却没回答 *"why should the people who have to use this care?"*；② **Bomie 早期踩坑**：两周做出全功能后台 → 一线觉得增加负担而抵触，且未对齐护栏导致早期漏 FTC 声明；③ 彻底改法：先做 48 小时 Concierge 陪跑（70% 业务 + 30% AI），锁定 Day-2 Owner 并把真实错例沉淀进 Eval 后再规模化。
+
+**🎙️ Full Spoken English Answer (~60s)**:
+> "Yeah, I learned that the hard way during an early pilot at **Bomie**. A merchant asked for an 'end-to-end automated creator engine,' and instead of diagnosing their incentives and daily habits, I went into builder mode like an outsourced dev shop—heads down for two weeks shipping a full-featured portal.
+>
+> It flopped right out of the gate. The staff slow-walked and ignored it because we never answered the basic question: 'why should the people using this every day care?' On top of that, without a clear internal sponsor or review guardrails, early campaigns went out missing FTC disclosures. I had built software for an idealized workflow that didn't exist.
+>
+> That failure completely reset how I deploy: now I refuse to ship a full build on Day 1. I start with a 48-hour concierge pilot—70% business context, 30% AI—to identify who wins, lock a Day-2 owner, and turn real failure cases into evals before scaling."
+
+**⚡ Likely Follow-ups**:
+- **How do you surface that kind of user resistance earlier?**
+  > "I watch behavior, not polite nods in kickoff meetings. In the first 48 hours, I look at who actually shows up to test the manual pilot and whether they revert to spreadsheets when nobody's watching—that reveals silent resistance immediately."
+- **Have you ever walked away or paused a deployment because the change conditions weren't there?**
+  > "Yes—if I can't name the specific operator whose week gets visibly easier in 4 to 6 weeks, I tell the sponsor upfront: let's pause the build and validate a smaller manual wedge first rather than burning months on shelfware."`,
+            },
+            {
+              id: 'fde30-mod0-q3',
+              title: 'S3 · 没有实权如何推动组织变革（Qualification + 反外包） ★',
+              summary: 'Module 0 核心故事：3 点项目筛选框架 + 30% AI / 70% 业务破局（TikTok 案例）',
+              md: `## S3 · 没有实权如何推动组织变革（Qualification + 反外包）
+
+**How Interviewers Ask This**:
+- *"How do you decide whether an FDE project actually has a realistic chance of succeeding—and how do you drive change without direct authority?"*
+- *"What separates a true FDE engagement from an outsourced dev project?"*
+
+> **📌 中文答题锚点**：① **3 点项目筛选（Qualification）**：有实权的业务一把手（非纯 IT）+ 4–6 周可见效且让一线受益的窄切口 + 愿从小试点起步而非 Day-1 大爆炸；② **30% AI + 70% 业务破局（TikTok 案例）**：不推全公司大改，先拿一个高痛点 Onboarding 漏斗把完成率从 \`43% → 67%\`，用战果把“外部强推”变成“内部拉动”。
+
+**🎙️ Full Spoken English Answer (~65s)**:
+> "That's the exact paradox of FDE work—if a CEO struggles to force change internally, an external vendor definitely can't! So before committing months, I qualify every engagement on three things: first, is there a real business owner with authority—not just an IT team—owning the outcome? Second, can we isolate a narrow 4-to-6-week wedge that visibly helps frontline users, rather than threatening their jobs? And third, will they start small instead of demanding a Day-1 big bang?
+>
+> Once those conditions hold, I follow a '30% AI, 70% business' rule to drive change without formal authority. At **TikTok Shop**, when I had to align Product, Ops, Legal, and BD across regions, I didn't pitch a grand reorg. I picked one painful seller onboarding bottleneck, ran a small reversible pilot that lifted completion from 43% to 67%, and handed that win straight to leadership.
+>
+> When frontline operators save hours and execs see hard ROI, pull replaces push—and that's what separates a real FDE from an outsourced dev shop."
+
+**⚡ Likely Follow-ups**:
+- **What do you do when the customer insists on a big-bang rollout anyway?**
+  > "I don't fight them abstractly—I frame it as risk protection: 'We can still aim for the full vision, let's just prove the core workflow on one team in 4 weeks first so we don't scale the wrong assumptions across 500 people.'"
+- **How do you tell a senior stakeholder the organization isn't ready without killing the deal?**
+  > "I keep it constructive and concrete: I never say 'your team isn't ready.' Instead I say, 'To hit your Q2 target, we need X owner and Y data access locked first—let's run a two-week discovery sprint to clear those gates before full engineering starts.'"`,
+            },
+          ].map((l) => makeLesson(l.id, l.title, l.summary, l.md)),
+        },
+      ],
+    },
+    {
       id: 'fde30-mod-unified',
       title: 'Q1–Q30 中英双语图解精讲（原图 + 中文要点 + 英文口语）',
       description: '上方图解与中文要点快速理解逻辑，下方地道英文口语脚本直接开口练习。',
@@ -666,7 +756,7 @@ export const FDE_30_COURSE: CourseSyllabus = {
     },
   ],
   published: true,
-  updatedAt: '2026-12-17T01:40:00Z',
+  updatedAt: '2026-12-29T05:10:00Z',
 };
 
 const TARGET_FDE30_MERGE_IDS = new Set([
@@ -756,7 +846,11 @@ export function refreshFde30Course(course: CourseSyllabus): CourseSyllabus {
 
   for (const seedMod of FDE_30_COURSE.modules) {
     if (!existingModuleIds.has(seedMod.id)) {
-      mergedModules.push(seedMod);
+      if (seedMod.id === 'fde30-mod0-field-stories') {
+        mergedModules.unshift(seedMod);
+      } else {
+        mergedModules.push(seedMod);
+      }
     }
   }
 
