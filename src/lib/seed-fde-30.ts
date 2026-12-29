@@ -537,15 +537,15 @@ export const FDE_30_COURSE: CourseSyllabus = {
       titleStyle: DEFAULT_MODULE_STYLE,
       subSections: [
         {
-          id: 'fde30-mod0-sub-success',
-          title: '一、总控台 & Bomie 6 切片深挖卡',
+          id: 'fde30-mod0-sub-main',
+          title: '六大主题主答 + 总控台 + 实战附件',
           titleStyle: DEFAULT_SUBSECTION_STYLE,
           lessons: [
             {
               id: 'fde30-mod0-s0-master',
-              title: '0 · 总控台：6 张底层故事卡 + 指标口径与技术防雷表 ★',
-              summary: '1 卡对应 1 主题（S1–S6 零撞车）、数字分母口径、3 大技术追问底牌',
-              md: `## 0 · 总控台：6 张底层故事卡 + 指标口径与技术防雷表
+              title: '0 · 总控台：6 张故事卡 + 口径防雷 + Bomie 6 切片深挖 ★',
+              summary: '一页总控：6 张底层故事卡 + 指标口径 + 3 大技术底牌 + Bomie 单项目 6 切片深挖库',
+              md: `## 0 · 总控台：6 张故事卡 + 口径防雷 + Bomie 6 切片深挖
 
 > **极简记忆法**：把原本 10 题正式收束为 **6 个不撞车的主题故事（\`S1–S6\`）**，**1 张底层卡片 = 1 个核心主题**！首答保持 **65–75 秒口语节奏**，面试官追问细节时，直接从下面 3 张表调取事实、口径与技术底牌。
 
@@ -583,19 +583,17 @@ export const FDE_30_COURSE: CourseSyllabus = {
 2. **“QR 去掉登录，那权限和付款安全怎么控？”**
    - **底牌**：不是“零鉴权”，而是**把重账号密码登录简化为绑定商户专属 Token / 店内设备会话的快捷入口**；读取和审批仍严格按 \`merchant_id\` 隔离，涉及资金与放款必须二次确认。
 3. **“5% Shadow 和回滚到底怎么配合？”**
-   - **底牌**：**发版前**靠离线回归集拦住明显退化；**新模型上线期**用 5% Shadow 在后台静默对比轨迹（不返回给真实用户）；**线上发现质量下滑**则回滚 Prompt/模型配置——但已执行的外部发送或付款无法靠回滚撤销，因此高危写操作必须前置 HITL 门。`,
-            },
-            {
-              id: 'fde30-mod0-s0b-bomie-slices',
-              title: '0B · Bomie 单项目 6 切片深挖库（45s 切片 + 5 维硬核追问底稿）',
-              summary: '专防面试官揪着 Bomie 连环追问：6 个 45s 切片 + 备选方案/数据流转/失败边界/口径/个人分工',
-              md: `## 0B · Bomie 单项目 6 切片深挖库（追问弹药库）
+   - **底牌**：**发版前**靠离线回归集拦住明显退化；**新模型上线期**用 5% Shadow 在后台静默对比轨迹（不返回给真实用户）；**线上发现质量下滑**则回滚 Prompt/模型配置——但已执行的外部发送或付款无法靠回滚撤销，因此高危写操作必须前置 HITL 门。
+
+---
+
+### 四、Bomie 单项目 6 切片深挖库（追问弹药库）
 
 > **定位**：\`S1–S6\` 负责 65 秒开场；当面试官听完后**继续揪着 Bomie 追问底层细节**，直接从下面对应切片调取 **备选方案、数据流转、失败处理、指标口径、个人贡献**。
 
 ---
 
-### 切片 1 · 找对问题（Scoping：做什么）
+#### 切片 1 · 找对问题（Scoping：做什么）
 > *"At Bomie, merchants wanted an easier way to work with local creators. 'Automate the whole thing' sounded attractive, but it didn't tell us where to start. So I ran matches manually first across 22 cafés and 48 creators to see where the back-and-forth happened. That helped me narrow the first workflow—intake, matching, review, and handoffs—cutting getting a creator matched and confirmed from about two weeks to under 48 hours."*
 - **放弃的备选方案**：放弃“一上来就做全自动 AI 议价+自动签约”，因为早期商家连目标和预算都没标准化，自动签约只会放大误匹配纠纷。
 - **请求与数据流转**：商家输入需求 → Python 校验必填约束（预算/档期/品类） → LLM 生成匹配推荐与 30s 脚本 → 人工确认 → 发出达人邀约与托管任务。
@@ -604,7 +602,7 @@ export const FDE_30_COURSE: CourseSyllabus = {
 
 ---
 
-### 切片 2 · 采用失败（Adoption：为什么没人用）
+#### 切片 2 · 采用失败（Adoption：为什么没人用）
 > *"An early mistake at Bomie was assuming a clean portal would make the workflow easier. The product worked, but two weeks later people still weren't logging in. So I went behind the counter and watched—staff already had multiple systems competing for attention. We removed the extra login and moved the entry point to a QR code by the register, while keeping controls around sensitive actions. Now I want to see someone use a workflow during a busy day, not just nod in a demo."*
 - **放弃的备选方案**：放弃“给店长发邮件提醒”和“安排集中培训”，因为午高峰收银台根本没时间切后台，培训无法解决操作摩擦。
 - **权限与流转**：QR 并非零鉴权，而是绑定商户专属 Token / 店内设备会话的快捷入口；浏览与确认按 \`merchant_id\` 隔离，涉及放款仍须二次确认。
@@ -613,7 +611,7 @@ export const FDE_30_COURSE: CourseSyllabus = {
 
 ---
 
-### 切片 3 · 自动化边界（Authority：自动化到哪里）
+#### 切片 3 · 自动化边界（Authority：自动化到哪里）
 > *"At Bomie, I had to decide how much authority to give the AI. Matching creators and drafting scripts were great for flexibility, but budgets and payouts needed tight control—**a convincing model response shouldn't be enough to move someone's money**. So we separated them: the model generated suggestions, while budget and payout rules lived in code with human approval and disclosure checks."*
 - **放弃的备选方案**：放弃“让 Agent 直接调用 Stripe 放款工具”，因为概率模型一旦幻觉或被注入，资金损失不可逆。
 - **状态流转与防重付**：任务状态严格走 \`draft → pending_approval → approved → paid\`；每次放款请求绑定唯一 \`idempotency_key\` 拦截重复点击，若请求超时先查上游交易状态再决定是否重试；审批通过后若金额/收款方参数变动则状态失效，必须重新审批。
@@ -622,7 +620,7 @@ export const FDE_30_COURSE: CourseSyllabus = {
 
 ---
 
-### 切片 4 · 质量与上线（Evals：怎样判断质量）
+#### 切片 4 · 质量与上线（Evals：怎样判断质量）
 > *"At Bomie, I didn't want our quality standard to be whoever saw the best demo. We took 200 real merchant and creator conversations to build an evaluation baseline for matching and scripts. I treated that separately from hard rules—**a script could pass a required check and still be unhelpful**. Those examples made every release discussion concrete: what got better, what got worse, and what still blocked launch."*
 - **放弃的备选方案**：放弃“纯人工拍脑袋看几个好例子就上线”，以及“只用单一总分平均数验收”（容易掩盖高危错误）。
 - **样本与评分流转**：200 条覆盖常规饮品活动、模糊描述、超预算和边界脏数据；硬规则（JSON 格式/预算/必填标签）用 Python 自动判，语义有用性用人工 + Rubric 抽检对照；调试集与独立检验集分开，防止刷题过拟合。
@@ -631,7 +629,7 @@ export const FDE_30_COURSE: CourseSyllabus = {
 
 ---
 
-### 切片 5 · 上线后运维（Day-2 Ops：上线后怎么办）
+#### 切片 5 · 上线后运维（Day-2 Ops：上线后怎么办）
 > *"Once Bomie was in use, we had to keep the workflow reliable as business rules, prompts, and models changed. I treated those changes like releases—versioned, with regression checks against real interactions before shipping. For model upgrades, we used shadow testing on a sample of live requests in the background so users kept seeing the stable version while we checked the new one, with fallback or human handoff when needed."*
 - **放弃的备选方案**：放弃“直接在线上改 Prompt 观察用户骂不骂”，以及“新模型发布当天全量切换”。
 - **Shadow 与写操作隔离**：代码、Prompt、模型 ID 与行业配置均做版本绑定；Shadow 仅在只读建议路径后台静默对比输出，**严格屏蔽任何真实发信或 Stripe 写操作**。
@@ -640,19 +638,12 @@ export const FDE_30_COURSE: CourseSyllabus = {
 
 ---
 
-### 切片 6 · 产品化（Productization：如何跨行业复用）
+#### 切片 6 · 产品化（Productization：如何跨行业复用）
 > *"When Bomie expanded from cafés to beauty salons, we had to decide how much needed a separate build. The businesses were different, but the core workflow—intake, matching, review, handoffs—was familiar. We kept those shared capabilities and put industry-specific differences into configuration templates. Each vertical teaches you where the product is too rigid, and where a one-off request points to something reusable."*
 - **放弃的备选方案**：放弃“为美容院复制一套独立代码库”，也放弃“把所有行业特殊合规词硬编码进主流程”。
 - **2 个真实配置差异**：① **合规红线词库不同**（咖啡店查过敏原/FTC 声明；美容院重点拦截“医疗疗效夸大承诺”）；② **交付物与履约窗口不同**（咖啡店当天到店核销 QR；美容院多为预约制与套餐分期）。
 - **生效与经济账**：复用的是公共编排流程、状态机与托管校验代码，新行业仍须加载独立配置模板并跑对应的配置校验与 Eval 集；**我个人**抽象出核心配置 Schema 并完成美容院模板迁移。`,
             },
-          ].map((l) => makeLesson(l.id, l.title, l.summary, l.md)),
-        },
-        {
-          id: 'fde30-mod0-sub-stories',
-          title: '二、6 大主题核心故事（S1–S6 完整口语版 + 附件）',
-          titleStyle: DEFAULT_SUBSECTION_STYLE,
-          lessons: [
             {
               id: 'fde30-mod0-s1',
               title: 'S1 · 端到端交付、范围控制与交接复用（Card A：Bomie 主线） ★',
@@ -1959,7 +1950,7 @@ export const FDE_30_COURSE: CourseSyllabus = {
     },
   ],
   published: true,
-  updatedAt: '2026-12-29T22:10:00Z',
+  updatedAt: '2026-12-29T22:20:00Z',
 };
 
 const TARGET_FDE30_MERGE_IDS = new Set([
