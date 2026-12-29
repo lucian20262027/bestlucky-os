@@ -541,17 +541,17 @@ export const FDE_30_COURSE: CourseSyllabus = {
 
 > **📌 中文答题锚点**：套用 **Varick 3 步（Audit → Evals → Phased Rollout）+ Decagon 原语沉淀**：① **Audit**：Bomie 起步不做大系统，先 48 小时 Concierge 人工陪跑 22 家店 & 48 位达人，抓出真卡点（14 天对接周期 + 收银台 \`dashboard allergy\`）；② **Evals**：拿 **200 条真实交互**建评测基准，确定性规则（预算/FTC/30-40-30 托管）与 LLM（30 秒脚本）分离；③ **Rollout & Productize**：砍掉登录改为 **Register QR**，首单对接 **\`14天 → <48h\`（85% 复购）**、自助率 **80%**、达人 TTV **-30%**；扩展美容院时只换 Vertical Config 模板，不重写底座。
 
-**🎙️ Full Spoken English Answer (~65s)**:
-> "My cleanest end-to-end deployment win was scaling **Bomie AI** from a manual concierge pilot into a repeatable self-serve workflow across local merchants.
+**🎙️ Full Spoken English Answer (~55s)**:
+> "My favorite deployment win was turning **Bomie AI** from a manual test into a real self-serve product.
 >
-> When we started with 22 cafés and 48 creators, I refused to guess requirements from a whiteboard. I spent the first cycle doing hands-on workflow audits—running matches manually to see where both sides actually stalled. Two things jumped out: onboarding took 14 days of back-and-forth, and busy store staff had total 'dashboard allergy.'
+> When we started with 22 cafés and 48 creators, I didn't guess from a whiteboard. I ran the matches by hand first to see where people actually got stuck. Two things jumped out right away. Onboarding took two weeks of messy back-and-forth, and busy café staff refused to log into another dashboard.
 >
-> So I followed a strict three-step playbook: first, we locked deterministic rules—budgets, FTC checks, and 30/40/30 milestone escrow—in Python, leaving only matching and 30-second script generation to the LLM. Second, we built an evaluation benchmark across 200 real interactions so we could catch hallucinations before shipping. Third, we killed the extra dashboard login and embedded the flow into a counter register QR.
+> So we kept it simple. First, we locked all the risky stuff—budgets, payouts, and FTC rules—into plain Python code. The AI only handled matching and 30-second video scripts. Second, we tested those outputs against 200 real chats so nothing weird went live. Third, we killed the dashboard login and put a simple QR code right next to the cash register.
 >
-> That took time-to-first-collaboration from 14 days down to under 48 hours with an 85% repeat rate, lifted self-service usage to 80%, and cut creator time-to-value by 30%. Better yet, when we expanded from cafés to beauty salons, we didn't rebuild—we just swapped the vertical config and eval cases."
+> Getting a campaign live dropped from 14 days to under 48 hours, with 85% of merchants coming back. Best part? When we expanded to beauty salons, we didn't rebuild anything. We just swapped the rules template."
 
 **⚡ Follow-up (Enterprise Scale — TikTok Shop)**:
-> "At **TikTok Shop**, I applied the same audit-to-product loop at scale: diagnosing seller drop-off across a 100K Shopify pipeline and partnering with Engineering and Data Science to launch a self-serve portal plus Looker dashboard—lifting onboarding completion from 43% to 67%, and pairing that with a GenAI Ads Assistant that drove 25% more repeat campaigns and 22% fewer support tickets."`,
+> "At **TikTok Shop**, I used the same playbook at massive scale. We looked at where 100K Shopify sellers were dropping off, built a self-serve portal with Looker tracking, and lifted onboarding from 43% to 67%. We also launched a GenAI Ads Assistant that boosted repeat campaigns by 25% and cut support tickets by 22%."`,
             },
             {
               id: 'fde30-mod0-s2',
@@ -565,18 +565,20 @@ export const FDE_30_COURSE: CourseSyllabus = {
 
 > **📌 中文答题锚点**：① **3 点项目筛选（Qualification）**：有实权的业务一把手（非纯 IT）+ 4–6 周可见效且让一线受益的窄切口 + 愿从小试点起步而非 Day-1 大爆炸；② **30% AI + 70% 业务破局（TikTok 案例）**：不推全公司大改，先拿一个高痛点 Onboarding 漏斗把完成率从 \`43% → 67%\`，用战果把“外部强推”变成“内部拉动”。
 
-**🎙️ Full Spoken English Answer (~65s)**:
-> "That's the exact paradox of FDE work—if a CEO struggles to force change internally, an external vendor definitely can't! So before committing months, I qualify every engagement on three things: first, is there a real business owner with authority—not just an IT team—owning the outcome? Second, can we isolate a narrow 4-to-6-week wedge that visibly helps frontline users, rather than threatening their jobs? And third, will they start small instead of demanding a Day-1 big bang?
+**🎙️ Full Spoken English Answer (~55s)**:
+> "That's the classic FDE paradox, right? If a CEO struggles to force change inside their own company, an outsider definitely can't!
 >
-> Once those conditions hold, I follow a '30% AI, 70% business' rule to drive change without formal authority. At **TikTok Shop**, when I had to align Product, Ops, Legal, and BD across regions, I didn't pitch a grand reorg. I picked one painful seller onboarding bottleneck, ran a small reversible pilot that lifted completion from 43% to 67%, and handed that win straight to leadership.
+> So before I commit months, I check three things. First, is there a real business owner with budget and authority—not just an IT team? Second, can we pick one narrow problem that pays off in 4 to 6 weeks and actually helps frontline staff? And third, will they start small instead of demanding a giant launch on Day 1?
 >
-> When frontline operators save hours and execs see hard ROI, pull replaces push—and that's what separates a real FDE from an outsourced dev shop."
+> Once those three boxes are checked, I follow a '30% AI, 70% business' rule. At **TikTok Shop**, I had to align Product, Ops, Legal, and BD without any direct authority. I didn't pitch a massive reorg. I picked one painful onboarding bottleneck, ran a small pilot that lifted completion from 43% to 67%, and handed that win straight to leadership.
+>
+> Once staff save hours and execs see real ROI, they pull you in. That's what separates a real FDE from an outsourced dev shop."
 
 **⚡ Likely Follow-ups**:
 - **What do you do when the customer insists on a big-bang rollout anyway?**
-  > "I don't fight them abstractly—I frame it as risk protection: 'We can still aim for the full vision, let's just prove the core workflow on one team in 4 weeks first so we don't scale the wrong assumptions across 500 people.'"
+  > "I frame it as protecting them, not fighting them: 'Let's keep the big vision, and just prove it on one team in 4 weeks first so we don't scale the wrong guess to 500 people.'"
 - **How do you tell a senior stakeholder the organization isn't ready without killing the deal?**
-  > "I keep it constructive and concrete: I never say 'your team isn't ready.' Instead I say, 'To hit your Q2 target, we need X owner and Y data access locked first—let's run a two-week discovery sprint to clear those gates before full engineering starts.'"`,
+  > "I never say 'your team isn't ready.' Instead I say, 'To hit your Q2 goal, we need X owner and Y data access locked first. Let's do a quick two-week sprint to clear those gates before heavy coding starts.'"`,
             },
           ].map((l) => makeLesson(l.id, l.title, l.summary, l.md)),
         },
@@ -597,18 +599,20 @@ export const FDE_30_COURSE: CourseSyllabus = {
 
 > **📌 中文答题锚点**：① 核心结论：80% 难点不在模型，而在无实权推动组织变革、发起方与一线激励错位（怕被监控/替代），以及 AI 出错谁兜底；② **Bomie 案例**：咖啡馆上线后没人用 → 现场 Shadowing 发现 \`dashboard allergy\` + 店长怕违反 FTC 背锅 → 砍掉额外登录改为收银台 QR + 确定性护栏 + 一键审批。
 
-**🎙️ Full Spoken English Answer (~60s)**:
-> "Honestly, the hardest part is almost never the model—it's getting the organization to change how it works when you have zero formal authority. On paper it's an AI deployment, but in reality you're pushing a mini-ERP change where leadership wants efficiency, frontline teams worry it adds chores or monitors them, and nobody knows who takes the blame when a probabilistic model messes up.
+**🎙️ Full Spoken English Answer (~55s)**:
+> "Honestly, the hardest part is never the AI model. It's getting real people to change how they work when you're not their boss.
 >
-> We hit this head-on at **Bomie**. Early on, I built a clean AI campaign portal for local cafés. Technically it worked great, but two weeks later nobody was logging in. When I shadowed the team behind the counter, I realized why: baristas already had 'dashboard allergy' juggling POS and delivery tablets, and managers worried about getting blamed if an AI script violated FTC rules.
+> Think about it: leadership wants efficiency, frontline teams worry the tool is there to spy on them, and nobody knows who takes the blame if the AI messes up.
 >
-> So we flipped it: we killed the extra login, embedded the flow into a register QR so it actually saved them clicks, and added deterministic guardrails plus a one-tap owner approval. Once the tool solved their pain without threatening their workflow or accountability, adoption clicked."
+> We hit that wall at **Bomie**. Early on, I built this super clean AI portal for local cafés. Technically it worked great. Two weeks later? Crickets. Nobody was logging in. So I literally stood behind the counter and watched them work. Baristas already had three tablets screaming at them—POS, Uber Eats, Instagram. They weren't opening a fourth screen. Plus, managers were scared an AI script would break FTC rules and land on them.
+>
+> So we flipped it. We ditched the extra login, moved everything to a register QR that saved them clicks, and put hard Python checks plus a one-tap owner approval in front of it. Once the tool made their day easier and kept them safe, they actually wanted to use it."
 
 **⚡ Likely Follow-ups**:
 - **How did you get the frontline team to trust you in the first place?**
-  > "I don't pitch from a slide deck—I sit next to them for 30 minutes and ask what part of their day they hate most. Then I fix one annoying chore for them first, making it clear the tool is there to save their time, not report metrics upward."
+  > "I skip the slide deck. I sit next to them for 30 minutes and ask, 'What part of your day do you hate most?' Then I fix one annoying chore first, and make it clear the tool is there to save them time—not to grade them."
 - **How do you decide when to push vs. shrink the scope?**
-  > "If friction is just a missing integration or UI habit, I push through and smooth the workflow. If the core incentive is misaligned—meaning the actual user gets zero upside—I shrink scope immediately to a wedge where they directly benefit."`,
+  > "If it's just a UI habit or missing link, I smooth it out and push through. But if the actual user gets zero upside, I shrink the scope right away to a smaller piece that directly helps them."`,
             },
             {
               id: 'fde30-mod0-s4',
@@ -622,18 +626,18 @@ export const FDE_30_COURSE: CourseSyllabus = {
 
 > **📌 中文答题锚点**：① 根因：掉进外包开发思维，闷头写全自动门户却没回答 *"why should the people who have to use this care?"*；② **Bomie 早期踩坑**：两周做出全功能后台 → 一线觉得增加负担而抵触，且未对齐护栏导致早期漏 FTC 声明；③ 彻底改法：先做 48 小时 Concierge 陪跑（70% 业务 + 30% AI），锁定 Day-2 Owner 并把真实错例沉淀进 Eval 后再规模化。
 
-**🎙️ Full Spoken English Answer (~60s)**:
-> "Yeah, I learned that the hard way during an early pilot at **Bomie**. A merchant asked for an 'end-to-end automated creator engine,' and instead of diagnosing their incentives and daily habits, I went into builder mode like an outsourced dev shop—heads down for two weeks shipping a full-featured portal.
+**🎙️ Full Spoken English Answer (~55s)**:
+> "Yeah, I learned that lesson the hard way early on at **Bomie**. A merchant asked for a 'fully automated creator engine.' Instead of asking how their staff actually worked, I went straight into builder mode—like an outsourced dev shop—and spent two weeks shipping a full portal.
 >
-> It flopped right out of the gate. The staff slow-walked and ignored it because we never answered the basic question: 'why should the people using this every day care?' On top of that, without a clear internal sponsor or review guardrails, early campaigns went out missing FTC disclosures. I had built software for an idealized workflow that didn't exist.
+> It flopped right away. Staff ignored it because we never answered the simplest question: 'Why should the people using this every day care?' Worse, without an internal owner or hard checks, a few early posts went out missing FTC disclosures. I had built software for a dream workflow that didn't exist.
 >
-> That failure completely reset how I deploy: now I refuse to ship a full build on Day 1. I start with a 48-hour concierge pilot—70% business context, 30% AI—to identify who wins, lock a Day-2 owner, and turn real failure cases into evals before scaling."
+> That failure changed everything for me. Now, I never ship a full build on Day 1. I start with a 48-hour manual pilot—70% business context, 30% AI—to see who actually wins, lock in a daily owner, and turn real mistakes into tests before we scale."
 
 **⚡ Likely Follow-ups**:
 - **How do you surface that kind of user resistance earlier?**
-  > "I watch behavior, not polite nods in kickoff meetings. In the first 48 hours, I look at who actually shows up to test the manual pilot and whether they revert to spreadsheets when nobody's watching—that reveals silent resistance immediately."
+  > "Watch what they do, not what they nod to in kickoff meetings. In the first 48 hours, look at who actually tests the manual pilot—and if they sneak back to spreadsheets when nobody's looking. That tells you everything."
 - **Have you ever walked away or paused a deployment because the change conditions weren't there?**
-  > "Yes—if I can't name the specific operator whose week gets visibly easier in 4 to 6 weeks, I tell the sponsor upfront: let's pause the build and validate a smaller manual wedge first rather than burning months on shelfware."`,
+  > "Yes. If I can't point to the exact person whose week gets easier in 4 to 6 weeks, I tell the sponsor upfront: let's pause the big build and test a small manual slice first."`,
             },
             {
               id: 'fde30-mod0-s5',
@@ -647,15 +651,15 @@ export const FDE_30_COURSE: CourseSyllabus = {
 
 > **📌 中文答题锚点**：吸收 **\`@InnaLyceyum\` 反抵触神招：Turn the skeptic into the Rubric Owner** + **先收「例外清单」不硬抢接口**：① 不在 Day 1 硬要全量数据库权限，先找一线老员工收「例外清单」（哪些工单 AI 搞不定、现在谁兜底）；② 让最焦虑、最挑刺的资深业务/法务骨干当 Ground Truth 规则与验收 Owner，把他的经验写进 Eval Rubric；③ 用 **TikTok Shop** 跨 Ops/Product/Legal/BD 对齐实战收尾（保住 >90% creator retention）。
 
-**🎙️ Full Spoken English Answer (~60s)**:
-> "Yeah, you run into quiet resistance all the time—if frontline teams feel like you're there to automate their job away, they'll simply slow-walk data access and turf-protect.
+**🎙️ Full Spoken English Answer (~55s)**:
+> "Yeah, you hit quiet resistance all the time. If frontline teams think you're there to automate their job away, they'll slow-walk data access and protect their turf.
 >
-> My playbook is to **turn the biggest skeptic into the Rubric Owner**. Instead of demanding full API pipes from IT on Day 1, I sit with the most vocal frontline operator and ask for their 'exception list'—the messy edge cases they hate dealing with and the rules only they know. Then I codify their exact domain rules into our Ground Truth eval suite and make them the sign-off owner for quality.
+> My move is simple: **turn the biggest skeptic into the rule owner**. Instead of begging IT for database access on Day 1, I sit with the toughest frontline operator and ask for their 'exception list'—the messy edge cases they hate dealing with and the rules only they know. Then I bake their exact rules into our test suite and make them the person who signs off on quality.
 >
-> At **TikTok Shop**, when I had to align Product, Engineering, Legal, and Ops during high regulatory uncertainty, nobody wanted another rigid process. By anchoring on their exact risk concerns first and letting Ops co-own the escalation paths, we kept cross-functional alignment tight and held creator retention above 90%. Once skeptics see their judgment defines the bar—and the tool only eats their worst busywork—they shift from blocking you to pulling you in."
+> At **TikTok Shop**, I had to align Product, Engineering, Legal, and Ops during heavy regulatory uncertainty. Nobody wanted another rigid process. By focusing on their biggest risks first and letting Ops co-own the escalation rules, we stayed aligned and kept creator retention above 90%. Once skeptics see their judgment sets the bar—and the tool only eats their worst busywork—they start pulling you in."
 
 **⚡ Follow-up (What if they still refuse to cooperate?)**:
-> "Then I escalate cleanly to the executive sponsor—not to complain, but to clarify ownership: 'We have two options: either team X assigns a 30-minute SME owner this week, or we deprioritize their workflow for Phase 2 and launch with team Y first.' Clarity around trade-offs usually unblocks things fast."`,
+> "Then I take a clean choice to the exec sponsor—not to complain, just to clarify: 'Either team X gives us a 30-minute expert this week, or we launch with team Y first and save team X for Phase 2.' Clear trade-offs usually unblock things fast."`,
             },
             {
               id: 'fde30-mod0-s6',
@@ -669,15 +673,15 @@ export const FDE_30_COURSE: CourseSyllabus = {
 
 > **📌 中文答题锚点**：吸收 **Suraj 安全架构 + Andrew Ng Optionality + TikTok/Bomie 合规实战**：① **绝不拿 Prompt 哄法务**（*Legal never trusts prompt promises*），把隐私与合规放进确定性代码层：上游 **PII 脱敏**、检索层硬带 **\`tenant_id\` / Row-Level RBAC**、高危写操作加 **HITL 审批门**；② **Shadow Replay（影子回放）**拿着 Pass/Fail 审计报表找法务签字；③ **Optionality 解耦**，不绑死单一模型商。
 
-**🎙️ Full Spoken English Answer (~60s)**:
-> "Legal and Security should be tough—and honestly, they never trust 'we told the model in the prompt not to leak data,' nor should they! So when compliance pushes back, I never argue in the abstract; I move safety out of the prompt and into deterministic architecture.
+**🎙️ Full Spoken English Answer (~55s)**:
+> "Legal and Security should be tough! And honestly, they never trust 'we told the prompt not to leak data'—nor should they. So when compliance pushes back, I don't argue. I take safety out of the prompt and put it into hard code.
 >
-> Specifically, I bring three concrete guarantees to the review: first, upstream PII scrubbing and strict row-level RBAC in the retrieval layer so a user physically cannot retrieve unauthorized records; second, deterministic guardrails and a human-in-the-loop gate on any high-stakes write path—just like we did with **Bomie's** FTC compliance checks and milestone payouts, or **SAIO's** human-escalation paths at TikTok; and third, a **shadow-mode replay** on historical tickets so Legal sees hard pass/fail metrics and audit logs before a single live customer touches it.
+> I bring three things to the review. First, we scrub PII before it hits the model, and lock user permissions right inside the database search so nobody can see records they shouldn't. Second, any risky action—like **Bomie's** milestone payouts and FTC checks, or **SAIO's** support escalations at TikTok—stops for a human click before it fires. Third, we run a **shadow replay** on past tickets so Legal sees hard pass/fail numbers and audit logs before a single live user touches it.
 >
-> I also keep the eval suite decoupled from any single LLM vendor so the client keeps full optionality. Once Legal sees verifiable controls and an audit trail instead of hand-waving, they usually turn into our strongest ally."
+> I also keep our tests separate from any one model vendor so the client isn't locked in. Once Legal sees real guardrails and audit logs instead of hand-waving, they become your best ally."
 
 **⚡ Follow-up (What if Legal wants zero AI on a specific step?)**:
-> "I agree immediately on that step! If a deterministic rule or template can satisfy compliance with 100% predictability—like financial payouts or mandatory legal disclosures—putting an LLM there is all risk and zero upside."`,
+> "I say yes immediately! If a simple Python rule or template gives 100% predictability—like payouts or legal disclaimers—putting an AI there is all risk and zero upside."`,
             },
             {
               id: 'fde30-mod0-s7',
@@ -691,15 +695,15 @@ export const FDE_30_COURSE: CourseSyllabus = {
 
 > **📌 中文答题锚点**：吸收 **Varick CEO（不搞大迁移，API 叠在现有数据层）+ 防御性工程思维**：① **拒绝 6 个月大数仓迁移**：在现有表/第三方 API 上包一层薄只读接口（Thin Read API），模型只做上层编排；② **防御性接入 + 死信隔离（Dead-letter quarantine）**，隔离坏数据并生成清理清单；③ **30% AI + 70% 业务切片先跑价值**，证明 ROI 后客户自然愿意投钱修上游数据。
 
-**🎙️ Full Spoken English Answer (~55s)**:
-> "If you wait for an enterprise client to finish a six-month data warehouse cleanup before shipping AI, your project is dead on arrival! My rule is: **never block first value on a big-bang data migration**.
+**🎙️ Full Spoken English Answer (~50s)**:
+> "If you wait six months for an enterprise client to clean up their data warehouse before shipping AI, your project is dead. My rule is simple: **never wait for a giant data migration to prove value**.
 >
-> Instead, I wrap a thin, read-only orchestration layer directly over where their data already lives—whether that's legacy databases, Shopify connectors, or messy spreadsheets—and only pull the narrow fields needed for our first high-value slice. Then I put defensive ingestion in front of the model: strict schema checks and a dead-letter quarantine so malformed records fail gracefully and generate a clean cleanup list for the client, instead of crashing the pipeline.
+> Instead, I put a thin, read-only layer right on top of where their data already lives—legacy databases, Shopify feeds, or messy spreadsheets—and only pull the few fields we need for our first slice. Then I put strict schema checks in front of the model. Any broken row gets quarantined into a dead-letter list so the pipeline never crashes, and the client gets a clean list of what to fix.
 >
-> We saw this with **TikTok's** 100K-seller Shopify pipeline and **Bomie's** messy merchant inputs: once you prove real business value on one clean slice—like lifting onboarding from 43% to 67%—leadership suddenly finds the budget to fix upstream data hygiene for Phase 2."
+> We did this on **TikTok's** 100K-seller Shopify pipeline and **Bomie's** messy merchant data. Once you prove real ROI on one clean slice—like lifting onboarding from 43% to 67%—leadership suddenly finds the budget to clean up the rest for Phase 2."
 
 **⚡ Follow-up (Doesn't wrapping messy legacy systems create tech debt?)**:
-> "It does if you leave it unversioned—so I treat that thin adapter as a temporary bridge behind a clean internal schema contract. Once the use case proves ROI, engineering can swap the underlying data pipe without touching our prompts or evals."`,
+> "Only if you leave it messy. I keep that thin adapter behind a clean internal schema, so once ROI is proven, engineering can swap out the old data pipe without touching our prompts or tests."`,
             },
             {
               id: 'fde30-mod0-s8',
@@ -713,15 +717,15 @@ export const FDE_30_COURSE: CourseSyllabus = {
 
 > **📌 中文答题锚点**：吸收 **\`@ChaseBuildsAI\`（Stop Line + Single Source of Truth + 1页交接手册）+ \`@rishabmotgi\`（避免撤场依赖）**：① **防 Scope Creep**：前两周签 **One-Page Charter + 明确 Out-of-Scope 清单**，先锁“单一指标字典（Single Source of Truth）”再读数据；② **Stop Line 红线**：可逆自动跑，涉及 Send/Spend/Publish 必须停在人工确认；③ **撤场 Handoff**：不是丢个登录账号，而是交接 **Named Internal Owner + 1 页运行手册**（能做什么/不能做什么、Stop Line、日志在哪与每周抽检项、漏接兜底）。
 
-**🎙️ Full Spoken English Answer (~60s)**:
-> "Scope creep and messy handoffs are the two fastest ways an FDE engagement turns into an endless consulting retainer. So I lock both down on Day 1.
+**🎙️ Full Spoken English Answer (~55s)**:
+> "Scope creep and messy handoffs are how an FDE project turns into a never-ending consulting gig. So I lock both down on Day 1.
 >
-> First, before writing code, I align the sponsor on a one-page charter that includes an explicit **Out-of-Scope list** and a **Single Source of Truth** metric dictionary—because half the time when people say 'the AI got it wrong,' it's really that two departments had two definitions of the same metric. I also define a clear **Stop Line**: reversible work runs autonomously, while anything that sends, spends, or modifies a locked record waits for human sign-off.
+> Before writing code, I get the sponsor to sign a one-page charter with a clear **Out-of-Scope list** and one shared metric dictionary. Half the time when someone says 'the AI got it wrong,' it's really because two teams had two different definitions of the same number! I also draw a hard **Stop Line**: reversible work runs on its own, while anything that sends, spends, or edits a locked record waits for a human yes.
 >
-> Second, a real handoff isn't tossing over a login and disappearing. We did this with **Bomie's** local merchants and **TikTok's** ops teams: I pair with a named internal Day-2 owner and hand them a one-page runbook—what the agent does and doesn't do, the one-sentence stop line, where the logs live, what to spot-check weekly, and the fallback path when it misses. That way, the client owns the capability instead of staying dependent on us."
+> And a real handoff isn't tossing over a login and walking away. With **Bomie's** merchants and **TikTok's** ops teams, I paired with an internal owner and left a one-page runbook: what the tool does and doesn't do, the stop line, where logs live, and what to check weekly. That way, the client truly owns it."
 
 **⚡ Follow-up (What if the client insists on adding a new request mid-sprint?)**:
-> "I never say 'no' flatly—I say 'yes, in Phase 2, or we swap it in.' I show them the exact trade-off: 'We can add X to this sprint if we move Y out, or we log X for Phase 2 after we hit our Friday launch gate.' Putting the trade-off on paper keeps scope clean without friction."`,
+> "I never say 'no' flatly—I say 'yes, let's swap or put it in Phase 2.' I show them the trade-off: 'We can add X this week if we push Y out, or save X for right after Friday's launch.' Putting it on paper keeps things smooth."`,
             },
             {
               id: 'fde30-mod0-s9',
@@ -735,15 +739,15 @@ export const FDE_30_COURSE: CourseSyllabus = {
 
 > **📌 中文答题锚点**：吸收 **Anthropic 5 阶段 Sustain + \`@suraj_sharma14\`（5% Shadow + Prompt 即发布）+ \`@ChaseBuildsAI\`（Monthly Re-implementation）**：① **"Prompt edits are deploys"**——所有 Prompt/Config 变更全走版本化与 Eval 回归门禁，指标下跌自动回滚（Rollback）；② **5% Shadow Traffic Comparator**——新模型先走 5% 影子流量对比轨迹，不盲目对非确定性系统直接切流量；③ **Monthly Re-implementation**——每月拿上月错例在新模型上重跑，**主动删掉过时的旧 Prompt 补丁**。
 
-**🎙️ Full Spoken English Answer (~60s)**:
-> "Getting to Day 1 is only half the battle—Day-2 drift is where production agents quietly break. Business promos change weekly, upstream schemas drift, and frontier models upgrade every quarter.
+**🎙️ Full Spoken English Answer (~55s)**:
+> "Getting to Day 1 is easy. Day 60 is where production agents quietly break—promos change weekly, data shifts, and new models drop every quarter.
 >
-> My rule is simple: **treat prompt and config edits exactly like code deploys**. Everything is versioned behind a regression eval gate—like the 200-interaction benchmark we built at **Bomie**—so any drop in pass rate or citation accuracy triggers an automatic rollback. When upgrading to a new base model, I never flip 100% of live traffic overnight; I route 5% through a **shadow traffic comparator** to diff tool trajectories silently against the current prod model.
+> My rule is simple: **treat prompt edits like real code deploys**. Every change goes through our regression tests—like the 200-chat benchmark we built at **Bomie**—and if accuracy drops, it rolls back automatically. When a new base model comes out, I never flip 100% of live traffic overnight. I run 5% through a **shadow check** to compare it quietly against production first.
 >
-> One habit I love is a **monthly re-implementation**: every month I replay last month's failures on the newest model and actually *delete* old prompt workarounds that are no longer needed. Keeping evals fresh and removing stale hacks turns model upgrades into routine maintenance instead of fire drills."
+> One habit I love is a monthly reset: once a month, I replay last month's failures on the newest model and actually *delete* old prompt workarounds we don't need anymore. Keeping tests fresh and cutting stale hacks turns model upgrades into boring routine."
 
 **⚡ Follow-up (What if a live provider outage or latency spike hits?)**:
-> "We build a deterministic fallback chain upfront—frontier model → fast mid-tier model → safe template or human escalation—and test those degradation paths before launch so a provider 429 or 503 never leaves the user hanging."`,
+> "We build a simple backup chain upfront: main model, then a faster backup model, then a safe template or human handoff. And we test it before launch so a 429 or outage never freezes the user."`,
             },
             {
               id: 'fde30-mod0-s10',
@@ -757,15 +761,15 @@ export const FDE_30_COURSE: CourseSyllabus = {
 
 > **📌 中文答题锚点**：吸收 **ElevenLabs（嵌进产品组）+ Serval（砍掉传话筒）+ Decagon（吃下痛苦、吐出原语）+ Rule of Three**：① 不拿单客户急单绑架总部 Roadmap，先在现场用**隔离的薄适配层（Isolated Adapter）**止血交付；② **绝不把“一次性补丁”伪装成产品**——用 **Rule of Three** 攒够 2–3 家客户的真实量化痛苦（及成本/留存数据），再找 Core Product 对齐把共性能力抽回主干；③ 参考 **TikTok Shop** 跨 Ops/Product/Eng/Data 实战，把现场 Onboarding 痛点沉淀成标准化 Self-Serve Portal。
 
-**🎙️ Full Spoken English Answer (~60s)**:
-> "That tension is classic in forward-deployed work: the customer needs a fix by Friday, Core Product says it's not on the Q3 roadmap, and if you're not careful, FDEs either stall the deal or pile up one-off spaghetti code that turns the company into a services shop.
+**🎙️ Full Spoken English Answer (~55s)**:
+> "Oh, that happens all the time! The client needs a fix by Friday, Core Product says it's not on the Q3 roadmap, and if you're not careful, you either stall the deal or write messy one-off code that turns the company into a services shop.
 >
-> When that happens, I separate **short-term unblocking** from **long-term platformization**. First, I never hijack Core Product's roadmap for a single customer's edge case—I unblock the client using a thin, isolated adapter behind our schema contract so we hit their launch date without polluting core.
+> So I split short-term unblocking from long-term building. First, I never hijack Core Product's roadmap for one client's edge case. I unblock the client with a clean, isolated adapter so we hit their launch date without messing up the core codebase.
 >
-> Second, I use a **Rule of Three** to bring field wins back into the platform: once I see the same bottleneck repeat across two or three deployments, I package the hard metrics—hours saved, deflection, or conversion lift—and partner with Core Product to graduate it into a native primitive. That's literally how we turned messy field hacks into a standardized self-serve portal at **TikTok Shop** and reusable vertical configs at **Bomie**."
+> Second, I use a **Rule of Three** to feed wins back into the product. Once I see the same pain repeat across two or three clients, I bring Core Product the hard numbers—hours saved or conversion lift—and we turn it into a real platform feature. That's how we turned messy field work into a self-serve portal at **TikTok Shop**, and reusable vertical templates at **Bomie**."
 
 **⚡ Follow-up (What if Core Product still pushes back even after 3 clients?)**:
-> "Then I speak their language—cost-to-serve and support load. I show how much engineering time is bleeding into maintaining those three custom adapters versus building one clean config primitive once. Framing it as engineering leverage usually wins them over."`,
+> "Then I talk engineering cost. I show how much time we're burning maintaining three custom hacks versus building one clean config once. Framing it as engineering leverage usually wins them over."`,
             },
             {
               id: 'fde30-mod0-s11-ref',
@@ -1079,7 +1083,7 @@ export const FDE_30_COURSE: CourseSyllabus = {
     },
   ],
   published: true,
-  updatedAt: '2026-12-29T07:30:00Z',
+  updatedAt: '2026-12-29T17:50:00Z',
 };
 
 const TARGET_FDE30_MERGE_IDS = new Set([
