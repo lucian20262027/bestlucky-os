@@ -718,11 +718,11 @@ export const FDE_30_COURSE: CourseSyllabus = {
 > **📌 中文答题锚点**：吸收 **\`@ChaseBuildsAI\`（Stop Line + Single Source of Truth + 1页交接手册）+ \`@rishabmotgi\`（避免撤场依赖）**：① **防 Scope Creep**：前两周签 **One-Page Charter + 明确 Out-of-Scope 清单**，先锁“单一指标字典（Single Source of Truth）”再读数据；② **Stop Line 红线**：可逆自动跑，涉及 Send/Spend/Publish 必须停在人工确认；③ **撤场 Handoff**：不是丢个登录账号，而是交接 **Named Internal Owner + 1 页运行手册**（能做什么/不能做什么、Stop Line、日志在哪与每周抽检项、漏接兜底）。
 
 **🎙️ Full Spoken English Answer (~55s)**:
-> "Scope creep and messy handoffs are how an FDE project turns into a never-ending consulting gig. So I lock both down on Day 1.
+> "Scope creep and messy handoffs are how an FDE project turns into a never-ending consulting gig. So I lock both down before writing a line of code.
 >
-> Before writing code, I get the sponsor to sign a one-page charter with a clear **Out-of-Scope list** and one shared metric dictionary. Half the time when someone says 'the AI got it wrong,' it's really because two teams had two different definitions of the same number! I also draw a hard **Stop Line**: reversible work runs on its own, while anything that sends, spends, or edits a locked record waits for a human yes.
+> First, I get the sponsor to sign a simple one-page agreement that lists what we're **not** building—and locks in one shared metric sheet. Because half the time when a client yells, 'The AI got the numbers wrong,' it turns out Sales and Finance were just using two different spreadsheets! I also draw one bright **Stop Line**: reversible tasks run on their own, while anything that sends money or emails waits for a human click.
 >
-> And a real handoff isn't tossing over a login and walking away. With **Bomie's** merchants and **TikTok's** ops teams, I paired with an internal owner and left a one-page runbook: what the tool does and doesn't do, the stop line, where logs live, and what to check weekly. That way, the client truly owns it."
+> Second, a real handoff isn't tossing over a login and disappearing. Before I step back—like we did with **Bomie's** merchants and **TikTok's** ops leads—I sit with one internal owner and hand them a one-page cheat sheet: what the tool does, what to check once a week, and what to do if it misses. That way, they own it without needing us forever."
 
 **⚡ Follow-up (What if the client insists on adding a new request mid-sprint?)**:
 > "I never say 'no' flatly—I say 'yes, let's swap or put it in Phase 2.' I show them the trade-off: 'We can add X this week if we push Y out, or save X for right after Friday's launch.' Putting it on paper keeps things smooth."`,
@@ -740,11 +740,11 @@ export const FDE_30_COURSE: CourseSyllabus = {
 > **📌 中文答题锚点**：吸收 **Anthropic 5 阶段 Sustain + \`@suraj_sharma14\`（5% Shadow + Prompt 即发布）+ \`@ChaseBuildsAI\`（Monthly Re-implementation）**：① **"Prompt edits are deploys"**——所有 Prompt/Config 变更全走版本化与 Eval 回归门禁，指标下跌自动回滚（Rollback）；② **5% Shadow Traffic Comparator**——新模型先走 5% 影子流量对比轨迹，不盲目对非确定性系统直接切流量；③ **Monthly Re-implementation**——每月拿上月错例在新模型上重跑，**主动删掉过时的旧 Prompt 补丁**。
 
 **🎙️ Full Spoken English Answer (~55s)**:
-> "Getting to Day 1 is easy. Day 60 is where production agents quietly break—promos change weekly, data shifts, and new models drop every quarter.
+> "Getting to Day 1 is easy. Day 60 is where production agents quietly break. Say a merchant changes their Friday promo, or a new model update drops—and suddenly your bot starts promising last month's expired discount.
 >
-> My rule is simple: **treat prompt edits like real code deploys**. Every change goes through our regression tests—like the 200-chat benchmark we built at **Bomie**—and if accuracy drops, it rolls back automatically. When a new base model comes out, I never flip 100% of live traffic overnight. I run 5% through a **shadow check** to compare it quietly against production first.
+> To stop that, we treat every prompt tweak like a real software release. Every change has to pass our test suite—like the 200 real chats we saved at **Bomie**—and if accuracy dips, it rolls back automatically. When a big new model comes out, I never switch everyone over at once. I test it silently on 5% of live traffic in the background first, just to make sure it doesn't break anything.
 >
-> One habit I love is a monthly reset: once a month, I replay last month's failures on the newest model and actually *delete* old prompt workarounds we don't need anymore. Keeping tests fresh and cutting stale hacks turns model upgrades into boring routine."
+> And one habit I love is a monthly cleanup: once a month, I replay last month's misses on the newest model and actually **delete** old prompt Band-Aids we don't need anymore. That turns model upgrades from fire drills into boring routine."
 
 **⚡ Follow-up (What if a live provider outage or latency spike hits?)**:
 > "We build a simple backup chain upfront: main model, then a faster backup model, then a safe template or human handoff. And we test it before launch so a 429 or outage never freezes the user."`,
@@ -1083,7 +1083,7 @@ export const FDE_30_COURSE: CourseSyllabus = {
     },
   ],
   published: true,
-  updatedAt: '2026-12-29T17:50:00Z',
+  updatedAt: '2026-12-29T18:00:00Z',
 };
 
 const TARGET_FDE30_MERGE_IDS = new Set([
