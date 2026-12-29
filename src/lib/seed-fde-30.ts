@@ -61,7 +61,13 @@ function mdToStyledHtml(md: string): string {
     }
 
     if (line.startsWith('### ')) {
-      out.push(`<h3 style="margin:20px 0 8px;font-size:15.5px;font-weight:700;color:#4C1D95;border-bottom:1px solid #EFEAFD;padding-bottom:5px;">${inlineMd(line.slice(4))}</h3>`);
+      out.push(`<h3 style="margin:22px 0 10px;font-size:15.5px;font-weight:700;color:#4C1D95;border-bottom:1px solid #EFEAFD;padding-bottom:5px;">${inlineMd(line.slice(4))}</h3>`);
+      i++;
+      continue;
+    }
+
+    if (line.startsWith('#### ')) {
+      out.push(`<h4 style="margin:24px 0 12px;padding:8px 14px;background:#F4F0FF;border-radius:8px;font-size:14.5px;font-weight:700;color:#4C1D95;">${inlineMd(line.slice(5))}</h4>`);
       i++;
       continue;
     }
@@ -145,7 +151,13 @@ function mdToStyledHtml(md: string): string {
       continue;
     }
 
-    out.push(`<p style="margin:8px 0;line-height:1.7;color:#1F2430;">${inlineMd(line.trim())}</p>`);
+    const trimmed = line.trim();
+    const isQuestionHeader = /^\*\*Q\d+\s*[·.]/.test(trimmed);
+    out.push(
+      isQuestionHeader
+        ? `<p style="margin:20px 0 6px;line-height:1.65;color:#111118;font-size:15px;">${inlineMd(trimmed)}</p>`
+        : `<p style="margin:8px 0;line-height:1.72;color:#1F2430;">${inlineMd(trimmed)}</p>`
+    );
     i++;
   }
 
@@ -694,76 +706,106 @@ export const FDE_30_COURSE: CourseSyllabus = {
 ### 📚 S1 延伸追问 30 题（先练：\`1, 4, 6, 13, 16, 17, 20, 23, 27, 30\`）
 
 #### 一、客户问题与产品判断 (Q1–Q5)
-1. **Why did this need AI? Why not just automate the workflow?**
-   > "It was a mix of both. Budgets, approvals, and payouts were rules-based. Matching creators and drafting scripts involved more judgment and language, so that's where we used AI. I didn't want a model making decisions that straightforward code could handle more predictably."
-2. **What did you deliberately leave out of the first version?**
-   > "Fully automated negotiation and contracting. That would have added too much uncertainty before we understood the workflow. I focused on intake, matching, review, and handoffs, with people confirming the important decisions."
-3. **What did the manual pilot teach you that a dashboard couldn't?**
-   > "It showed me where the back-and-forth actually happened and which decisions people weren't comfortable delegating. I could see the missing information and the handoffs directly."
-4. **Why did you choose QR instead of improving onboarding or training?**
-   > "The extra dashboard was an interruption during a busy shift. Training might explain how to use it, but it wouldn't remove that interruption. The QR code put the entry point where staff were already working, while sensitive actions still required verification."
-5. **What was the hardest trade-off you made?**
-   > "How far to automate. A fully hands-off experience sounded attractive, but I didn't want a useful suggestion to become an automatic financial decision. We accepted some friction around sensitive actions so the model could help without unrestricted authority."
+
+**Q1 · Why did this need AI? Why not just automate the workflow?**
+> "It was a mix of both. Budgets, approvals, and payouts were rules-based. Matching creators and drafting scripts involved more judgment and language, so that's where we used AI. I didn't want a model making decisions that straightforward code could handle more predictably."
+
+**Q2 · What did you deliberately leave out of the first version?**
+> "Fully automated negotiation and contracting. That would have added too much uncertainty before we understood the workflow. I focused on intake, matching, review, and handoffs, with people confirming the important decisions."
+
+**Q3 · What did the manual pilot teach you that a dashboard couldn't?**
+> "It showed me where the back-and-forth actually happened and which decisions people weren't comfortable delegating. I could see the missing information and the handoffs directly."
+
+**Q4 · Why did you choose QR instead of improving onboarding or training?**
+> "The extra dashboard was an interruption during a busy shift. Training might explain how to use it, but it wouldn't remove that interruption. The QR code put the entry point where staff were already working, while sensitive actions still required verification."
+
+**Q5 · What was the hardest trade-off you made?**
+> "How far to automate. A fully hands-off experience sounded attractive, but I didn't want a useful suggestion to become an automatic financial decision. We accepted some friction around sensitive actions so the model could help without unrestricted authority."
 
 #### 二、工作流与实现 (Q6–Q11)
-6. **Can you walk me through one request from start to finish?**
-   > "A merchant entered the campaign requirements. Python checks validated the required information and constraints. The AI then suggested matches and a short script. The merchant reviewed the result, and the workflow moved into the next task stage. Payouts had their own rules and approval step; the model couldn't authorize them."
-7. **What exactly did the model do, and what stayed in code?**
-   > "The model handled creator suggestions and video-script drafts. Code handled the budget constraints, payout rules, and workflow checks. A model output was a proposal within that workflow—it still had to pass checks and human approval before execution."
-8. **What stack and model did you actually use? \`[实现待补]\`**
-   > "I built the rules and workflow logic in Python. The interface used \`[actual frontend]\`, the data lived in \`[actual database]\`, and I used \`[actual model and version]\` for matching and scripts. I chose that setup because \`[actual reason]\`."
-9. **What happened when the merchant left out important information?**
-   > "We blocked the incomplete request and asked for the missing information. I didn't want the model guessing a budget or another required field just to keep the conversation moving."
-10. **What if the model suggested a bad match or an inappropriate script? \`[情境示范]\`**
-    > "I'd separate the failure first. A rule violation should be caught by the relevant checks. A poor recommendation can pass those checks and still be unhelpful, so it needs quality review. Then I'd trace whether it came from input, output, or review criteria."
-11. **How would you handle a merchant changing a rule after approval?**
-    > "If it changes the amount or another material condition, the previous approval shouldn't silently carry over. In our payout workflow, changed parameters required approval again."
+
+**Q6 · Can you walk me through one request from start to finish?**
+> "A merchant entered the campaign requirements. Python checks validated the required information and constraints. The AI then suggested matches and a short script. The merchant reviewed the result, and the workflow moved into the next task stage. Payouts had their own rules and approval step; the model couldn't authorize them."
+
+**Q7 · What exactly did the model do, and what stayed in code?**
+> "The model handled creator suggestions and video-script drafts. Code handled the budget constraints, payout rules, and workflow checks. A model output was a proposal within that workflow—it still had to pass checks and human approval before execution."
+
+**Q8 · What stack and model did you actually use?** \`[实现待补]\`
+> "I built the rules and workflow logic in Python. The interface used \`[actual frontend]\`, the data lived in \`[actual database]\`, and I used \`[actual model and version]\` for matching and scripts. I chose that setup because \`[actual reason]\`."
+
+**Q9 · What happened when the merchant left out important information?**
+> "We blocked the incomplete request and asked for the missing information. I didn't want the model guessing a budget or another required field just to keep the conversation moving."
+
+**Q10 · What if the model suggested a bad match or an inappropriate script?** \`[情境示范]\`
+> "I'd separate the failure first. A rule violation should be caught by the relevant checks. A poor recommendation can pass those checks and still be unhelpful, so it needs quality review. Then I'd trace whether it came from input, output, or review criteria."
+
+**Q11 · How would you handle a merchant changing a rule after approval?**
+> "If it changes the amount or another material condition, the previous approval shouldn't silently carry over. In our payout workflow, changed parameters required approval again."
 
 #### 三、权限与付款 (Q12–Q15)
-12. **How was scanning a QR code different from being authorized?**
-    > "The QR code opened the app; it wasn't proof that the person was the merchant. Sensitive features required the merchant's assigned admin code. That implementation relied on possession of the code, so I wouldn't claim it independently verified identity."
-13. **What happened if a payout request timed out?**
-    > "We didn't assume the payout had failed just because the response timed out. We checked the payment status before trying again, and retries used the same idempotency key for the same intended operation."
-14. **What does your idempotency key represent?**
-    > "One intended payment operation, rather than one button click. Retrying that operation should reuse its key. A different payment needs a different key, and changed payment parameters need fresh approval."
-15. **What if the amount changed after someone approved it?**
-    > "The earlier approval didn't automatically apply. The changed parameters had to go through approval again, so someone couldn't approve one amount and execute another."
+
+**Q12 · How was scanning a QR code different from being authorized?**
+> "The QR code opened the app; it wasn't proof that the person was the merchant. Sensitive features required the merchant's assigned admin code. That implementation relied on possession of the code, so I wouldn't claim it independently verified identity."
+
+**Q13 · What happened if a payout request timed out?**
+> "We didn't assume the payout had failed just because the response timed out. We checked the payment status before trying again, and retries used the same idempotency key for the same intended operation."
+
+**Q14 · What does your idempotency key represent?**
+> "One intended payment operation, rather than one button click. Retrying that operation should reuse its key. A different payment needs a different key, and changed payment parameters need fresh approval."
+
+**Q15 · What if the amount changed after someone approved it?**
+> "The earlier approval didn't automatically apply. The changed parameters had to go through approval again, so someone couldn't approve one amount and execute another."
 
 #### 四、指标与业务结果 (Q16–Q19)
-16. **What exactly went from two weeks to under 48 hours?**
-    > "The time from a merchant posting the request to getting a creator matched and confirmed. It wasn't the time to publish the final content. The number was the average in our 22-store pilot."
-17. **How do you know AI caused that improvement?**
-    > "I wouldn't attribute the whole improvement to AI. We also reduced back-and-forth, changed the entry point, and clarified handoffs. I describe it as the result of the workflow redesign."
-18. **What do you mean by 85% of merchants coming back? \`[指标待补]\`**
-    > "I mean they started at least one more campaign, not simply that they logged in again. Over \`[actual observation window]\`, \`[number returning]\` out of \`[eligible merchants]\` did that. I'd call it repeat campaign activity, not revenue retention."
-19. **Does a pilot with 22 stores prove the product can scale?**
-    > "No. It gave us useful evidence about that workflow and those customers. It didn't prove the same adoption, economics, or support effort would hold at a much larger scale."
+
+**Q16 · What exactly went from two weeks to under 48 hours?**
+> "The time from a merchant posting the request to getting a creator matched and confirmed. It wasn't the time to publish the final content. The number was the average in our 22-store pilot."
+
+**Q17 · How do you know AI caused that improvement?**
+> "I wouldn't attribute the whole improvement to AI. We also reduced back-and-forth, changed the entry point, and clarified handoffs. I describe it as the result of the workflow redesign."
+
+**Q18 · What do you mean by 85% of merchants coming back?** \`[指标待补]\`
+> "I mean they started at least one more campaign, not simply that they logged in again. Over \`[actual observation window]\`, \`[number returning]\` out of \`[eligible merchants]\` did that. I'd call it repeat campaign activity, not revenue retention."
+
+**Q19 · Does a pilot with 22 stores prove the product can scale?**
+> "No. It gave us useful evidence about that workflow and those customers. It didn't prove the same adoption, economics, or support effort would hold at a much larger scale."
 
 #### 五、评估与上线后运行 (Q20–Q26)
-20. **What did the 200 conversations actually test?**
-    > "They gave us real merchant and creator situations for evaluating matches and scripts—covering ordinary requests, ambiguous inputs, budget issues, and messy data. Hard-rule checks and usefulness were evaluated separately."
-21. **How did you keep yourself from overfitting to those examples? \`[实现待补]\`**
-    > "We separated the cases used for development from a holdout set. The actual split was \`[development count]\` and \`[holdout count]\`. The holdout wasn't used for routine prompt edits."
-22. **What would block a release?**
-    > "A hard-constraint violation in the designated evaluation set would block it. Zero observed hard-rule failures was a test result and a release condition—not a promise that production could never fail."
-23. **Why did you use five percent shadow traffic?**
-    > "Five percent was the sample we used, not a magic safety threshold. The new version ran in the background while users still saw the stable version, and the shadow path couldn't execute real writes."
-24. **What could a rollback actually undo?**
-    > "It could restore an earlier configuration or model setup for subsequent requests. It couldn't take back an action that had already happened—which is why execution controls mattered before payouts."
-25. **What if the model provider goes down during a campaign? \`[情境示范]\`**
-    > "I'd stop the workflow from waiting indefinitely, make the failure visible, and use a tested fallback or hand the task to a person. I wouldn't silently switch a sensitive workflow to an untested model."
-26. **A merchant says the app is too slow. What do you check? \`[情境示范]\`**
-    > "I'd clarify where they're waiting, time each stage—loading, input checks, model call, response—and separate first visible response from full completion before optimizing the bottleneck."
+
+**Q20 · What did the 200 conversations actually test?**
+> "They gave us real merchant and creator situations for evaluating matches and scripts—covering ordinary requests, ambiguous inputs, budget issues, and messy data. Hard-rule checks and usefulness were evaluated separately."
+
+**Q21 · How did you keep yourself from overfitting to those examples?** \`[实现待补]\`
+> "We separated the cases used for development from a holdout set. The actual split was \`[development count]\` and \`[holdout count]\`. The holdout wasn't used for routine prompt edits."
+
+**Q22 · What would block a release?**
+> "A hard-constraint violation in the designated evaluation set would block it. Zero observed hard-rule failures was a test result and a release condition—not a promise that production could never fail."
+
+**Q23 · Why did you use five percent shadow traffic?**
+> "Five percent was the sample we used, not a magic safety threshold. The new version ran in the background while users still saw the stable version, and the shadow path couldn't execute real writes."
+
+**Q24 · What could a rollback actually undo?**
+> "It could restore an earlier configuration or model setup for subsequent requests. It couldn't take back an action that had already happened—which is why execution controls mattered before payouts."
+
+**Q25 · What if the model provider goes down during a campaign?** \`[情境示范]\`
+> "I'd stop the workflow from waiting indefinitely, make the failure visible, and use a tested fallback or hand the task to a person. I wouldn't silently switch a sensitive workflow to an untested model."
+
+**Q26 · A merchant says the app is too slow. What do you check?** \`[情境示范]\`
+> "I'd clarify where they're waiting, time each stage—loading, input checks, model call, response—and separate first visible response from full completion before optimizing the bottleneck."
 
 #### 六、交接与规模化 (Q27–Q30)
-27. **What changed when you expanded from cafés to beauty salons?**
-    > "Campaign requirements and fulfillment patterns differed, but shared orchestration, approval states, and payment checks could be reused via configuration. The new configuration still needed validation and its own evaluation cases."
-28. **What did a real handoff include?**
-    > "A named owner and a short operating guide: what the workflow could do, what still needed approval, what to check, and how to get help when something failed."
-29. **What would break first if you went from 22 stores to 200? \`[情境示范]\`**
-    > "I wouldn't assume the model would break first. I'd examine manual approvals, support load, configuration changes, and payment exceptions alongside technical capacity, and measure which constraint grows fastest."
-30. **What would you do differently if you started again?**
-    > "I'd bring a merchant into the workflow earlier, before investing two weeks in a full portal, and validate the handoffs and staff effort before building."`,
+
+**Q27 · What changed when you expanded from cafés to beauty salons?**
+> "Campaign requirements and fulfillment patterns differed, but shared orchestration, approval states, and payment checks could be reused via configuration. The new configuration still needed validation and its own evaluation cases."
+
+**Q28 · What did a real handoff include?**
+> "A named owner and a short operating guide: what the workflow could do, what still needed approval, what to check, and how to get help when something failed."
+
+**Q29 · What would break first if you went from 22 stores to 200?** \`[情境示范]\`
+> "I wouldn't assume the model would break first. I'd examine manual approvals, support load, configuration changes, and payment exceptions alongside technical capacity, and measure which constraint grows fastest."
+
+**Q30 · What would you do differently if you started again?**
+> "I'd bring a merchant into the workflow earlier, before investing two weeks in a full portal, and validate the handoffs and staff effort before building."`,
             },
             {
               id: 'fde30-mod0-s2',
@@ -794,46 +836,152 @@ export const FDE_30_COURSE: CourseSyllabus = {
 
 ---
 
-### 📚 S2 高深度追问 15 题（采用诊断 · 入口取舍 · 人员流动 · 行为证据 · 权限边界）
-> **练习原则**：同样遵循“第一句先直接回答问题，再补 1 句原因/边界”。
+### 📚 S2 延伸追问 30 题 + 高频实战 3 题（先练：\`1, 3, 5, 6, 11, 15, 16, 18, 21, 30\`）
 
-#### 一、现场观察与采用诊断 (Q1–Q4)
-1. **What exact signal told you adoption had failed—was it zero logins or unfinished tasks?**
-   > "Both, really. Two weeks after launch, repeat logins were near zero, and the few merchants who opened the portal abandoned halfway through intake. That told me the drop-off was entry and time cost, not marketing."
-2. **When you stood behind the counter, what surprised you most compared to your initial assumption?**
-   > "I assumed owners had five quiet minutes to manage campaigns on a laptop. In reality, they were reacting between espresso orders and delivery tablets—any workflow that needed a separate login and multiple screens died on the spot."
-3. **Why did managers fear getting blamed for FTC rules—had an actual violation happened yet?**
-   > "No fine had happened, but owners saw AI-generated scripts going straight toward creators and worried they couldn't spot missing disclosures before posting. Adding a required disclosure check plus a one-tap owner review removed that fear."
-4. **How did you separate "baristas are too busy" from "the product isn't valuable enough"?**
-   > "When I ran the exact same workflow manually for them over chat, they happily replied and ran campaigns. That proved they wanted the outcome—they just rejected the extra dashboard step."
+> **与 S1 的分工**：S1 讲整段交付如何成功；S2 深挖你怎样发现用户障碍、为何改入口，以及如何判断采用改善。每题先直接回答问题，再补 1 句边界/理由。
 
-#### 二、入口方案取舍与反驳 (Q5–Q8)
-5. **What if a boutique café refused to put a QR code on their counter for aesthetic reasons?**
-   > "For shops that hated counter clutter, we kept a small card tucked behind the register only staff saw, or sent a direct mobile link to the manager. The principle was zero extra login friction, not literally forcing a sticker on the counter."
-6. **Why didn't you integrate directly into their POS (like Square or Toast) instead of a QR code?**
-   > "POS approval and app-store reviews would have taken weeks before we even proved merchants wanted the workflow. A scoped QR link let us test the counter habit in a day without waiting on POS integrations."
-7. **Didn't moving to a phone QR create a tiny-screen UX problem for reviewing creator scripts?**
-   > "Good catch—yes, editing long briefs on a phone is painful! That's why we simplified the mobile view to a short brief summary and a one-tap approve/reject, instead of squeezing a full desktop dashboard onto mobile."
-8. **How do you handle café staff turnover when the person you showed quits two weeks later?**
-   > "That's exactly why we avoided workflows that needed training sessions. With a scoped QR link and a one-page cheat sheet behind the counter, a new shift lead could trigger a request in under two minutes."
+#### 一、发现采用问题 (Q1–Q5)
 
-#### 三、行为证据与因果归因 (Q9–Q12)
-9. **How do you know they kept using the QR after you stopped visiting the store?**
-   > "I didn't count QR scans—founder visits always inflate Day-1 scans. I tracked completed creator matches and repeat campaigns initiated weeks later without me nudging them."
-10. **What if they scanned the QR once, saw the promo page, and still walked away?**
-    > "Then we logged the drop-off step—whether it happened at the promo view, brief intake, or admin-code gate—so I could tell an entry problem apart from a missing-field or trust problem."
-11. **Could the adoption lift just be survivorship bias from the stores you spent more time with?**
-    > "Fair point—small 22-store pilots always have founder-attention bias. I wouldn't claim QR alone guarantees scale; what it proved was that removing login friction unlocked real repeat usage in those cafés."
-12. **What is the downside of a QR-first workflow as a merchant grows to 10+ campaigns a month?**
-    > "Once a merchant runs high volume, a quick QR flow isn't great for bulk editing or analytics. So QR is the low-friction entry wedge; power users still need a proper web view for reporting and history."
+**Q1 · What was the first sign that adoption was a problem?**
+> "Two weeks after the portal was available, people still weren't logging in. The product could run, but it hadn't become part of their routine. That was the signal that I needed to look beyond the interface and see what happened during an actual shift."
+*追问准备：准备你当时依据的实际观察或使用记录；不把“没人登录”自动解释成所有商户、所有时间都为零。*
 
-#### 四、QR 身份、权限与安全边界 (Q13–Q15)
-13. **Wait—if the QR is just sitting by the register, couldn't a customer scan it and see merchant data?**
-    > "Scanning the QR only opened the lightweight promo and workflow view—it didn't expose private payouts or sensitive records. Anything sensitive required the merchant's assigned admin code."
-14. **How was the admin code issued, and what happened if a barista who knew the code left the shop?**
-    > "Each merchant received an assigned admin code. Because authorization relied on possessing that code, staff turnover meant the merchant needed the code rotated—and I wouldn't claim a shared shop code proves individual identity."
-15. **If you rebuilt that access model for a larger enterprise client, what would you change first?**
-    > "I'd replace a shared merchant admin code with role-based individual logins (or SSO/OAuth) tied to audit logs, so every payout approval traces to a specific person rather than a shared code."`,
+**Q2 · What did you personally do to investigate?**
+> "I went into the cafés and watched how staff worked behind the counter. Then I changed the entry point myself. I had built the portal, so I also had to own the fact that the experience I thought was convenient wasn't fitting into their day."
+*追问准备：回答本人行动与责任，不必重新讲完整系统架构。*
+
+**Q3 · What did you notice by watching them work?**
+> "They already had several systems competing for attention. Opening another dashboard meant stepping out of the workflow they were already in. It helped me see the access step as part of the product experience, rather than treating it as something users should simply get used to."
+*追问准备：补一个你真实看到的操作顺序或中断；不要为了画面感新增员工原话。*
+
+**Q4 · How did you know it wasn't a technical bug?**
+> "Technical functionality and adoption were separate questions. The portal worked, but that didn't explain why people weren't choosing to use it. Watching them work exposed a workflow problem that a successful demo hadn't shown. I wouldn't use that observation to claim there were no bugs anywhere."
+*追问准备：准备你实际验证过的正常路径；日志、错误率若未确认不自动补成做过。*
+
+**Q5 · Could the real issue have been that they didn't need the product?**
+> "Yes, that was a possibility. Low usage alone doesn't tell you whether the problem is access, trust, or lack of value. The observation gave me a reason to test a lower-friction entry point. I'd still look for meaningful task completion and repeat use before concluding that demand was there."
+*追问准备：首句承认替代解释，再解释怎样区分；不要把所有不使用都归为用户抗拒变化。*
+
+#### 二、QR 选择与工作流调整 (Q6–Q10)
+
+**Q6 · Why QR instead of better onboarding or training?**
+> "Training could explain how to use the portal, but it wouldn't remove the extra interruption during a busy shift. The QR code made the workflow easier to reach at the register. We reduced the entry friction while keeping verification around sensitive features."
+*追问准备：邮件提醒与集中培训是被放弃的方案。*
+
+**Q7 · Why not just send them a link?**
+> "The useful part was putting the entry point where the work happened. A link could also work if it was equally accessible; QR wasn't valuable just because it was QR. In that setting, it gave staff a visible way to reach the workflow without opening another dashboard first."
+*追问准备：这是对方案选择的解释，不宣称做过 QR 与短信链接的对照实验。*
+
+**Q8 · What other options did you consider?**
+> "Email reminders and group training were alternatives. But those would still ask people to remember and return to the same separate portal. I chose to address the interruption itself. If the real problem had been confusion inside the workflow, I'd have needed a different fix."
+*追问准备：准备实际权衡的时间、维护和使用条件；不添加未发生的试验结果。*
+
+**Q9 · Was this a UI change or a backend change?**
+> "The visible change was the entry point. The backend still needed merchant context, input checks, and controls around sensitive actions. I wouldn't describe it as removing all authentication. We removed the extra dashboard login step while keeping verification where the action required it."
+*追问准备：具体改过哪些路由、会话和权限代码，按实际实现补充；不自动增加框架名。*
+
+**Q10 · How did you stop the QR shortcut from becoming another confusing interface?** \`[情境示范]\`
+> "I'd keep the first action tied to the task the merchant came to do. Removing a login is only useful if the next screen is clear. I'd watch whether people can start and finish the intended task, rather than assume that fewer clicks automatically means a better workflow."
+*追问准备：这是设计与验证思路，不额外宣称已做过可用性实验。*
+
+#### 三、信任与客户协作 (Q11–Q15)
+
+**Q11 · What were the managers actually worried about?**
+> "One concern was responsibility for AI-generated content, particularly missing disclosures. Making the app easier to open wouldn't resolve that. We also added checks and owner review, so there was a clearer point where someone could review the content before the next action."
+*追问准备：不要把“更有控制感”说成已经保证法律合规。*
+
+**Q12 · Were staff afraid that AI would replace them?**
+> "I wouldn't assume that from low usage. The specific issues in this story were the extra workflow burden and concern about responsibility. I'd ask about those directly rather than label the team resistant to AI. Different people can avoid the same tool for different reasons."
+*追问准备：监控、替代是一般性背景，不等于每位 BOMIE 员工都表达过这些担忧。*
+
+**Q13 · Why didn't you just ask the owner to require everyone to use it?**
+> "The owner could ask for usage, but that wouldn't fix the extra work we were creating. I wanted the workflow to be useful during a real shift, not just something staff opened because they were told to. So I addressed the friction and the review concerns first."
+*追问准备：是你的判断，不新增一次老板已强制使用却失败的情节。*
+
+**Q14 · How did you involve staff without turning this into endless consultation?**
+> "I used observation to understand the problem, then made a focused change to the entry point. I didn't need everyone to design the whole product. I needed enough detail to understand the interruption and whether the revised workflow fitted better into their day."
+*追问准备：被要求具体反馈时讲真实的一条，避免补造用户直接引语。*
+
+**Q15 · Didn't human approval undermine the efficiency you were trying to create?**
+> "It added friction, and that was a trade-off. But a payout or sensitive decision didn't need the same level of automation as drafting a script. I wanted fewer unnecessary steps in the everyday workflow while keeping deliberate checks around consequential actions."
+*追问准备：准备审批等待时间的实际数据；没有数据时不声称审批没有降低效率。*
+
+#### 四、采用指标与结果归因 (Q16–Q20)
+
+**Q16 · What would you measure to know whether adoption improved?** \`[衡量思路]\`
+> "I'd look beyond logins: whether eligible staff started a real task, completed it, and used the workflow again in a later period. I'd also look at how much help they needed. More scans wouldn't mean much if people still abandoned the task."
+*追问准备：现场发起率、完成率、跨周复用率为衡量思路，不等于已记录全部埋点。*
+
+**Q17 · What were the actual before-and-after adoption numbers?** \`[指标待补]\`
+> "Before the change, \`[actual measure]\` was \`[baseline]\` over \`[period]\`. After the change, it was \`[result]\` using the same definition. I'd keep task initiation separate from completion and repeat use, because each tells us something different about whether the workflow was working."
+*追问准备：填实际记录后再练。14 天到 48 小时是匹配确认周期，85% 是再次发起活动，都不能直接写成 QR 采用率。*
+
+**Q18 · How do you know QR caused the improvement?**
+> "I wouldn't attribute everything to QR. We also changed review controls and clarified parts of the workflow. I'd describe the result as a workflow improvement unless we had evidence isolating each change. QR addressed a specific access problem; it didn't prove every other issue was solved."
+*追问准备：不自动新增随机实验；若有分阶段记录接真实证据。*
+
+**Q19 · What if the owner loved it but staff still didn't use it?** \`[情境示范]\`
+> "I'd separate the buyer's view from the user's experience. The owner might value the outcome while staff still carry extra work. I'd look at who starts the task, who has to finish it, and where the burden falls before deciding what to change."
+*追问准备：这是处理思路，不宣称又发生过一场具体冲突。*
+
+**Q20 · What if usage went up but the business result didn't?** \`[情境示范]\`
+> "Then I wouldn't call the change a complete success. Higher usage could show that access was easier, but we'd still need useful campaigns and outcomes the merchant cared about. I'd trace where that connection was breaking instead of celebrating the adoption number on its own."
+*追问准备：明确活动量、交付完成、收入的区别；没有收入证据不补造收入提升。*
+
+#### 五、现场技术追问与失败处理 (Q21–Q25)
+
+**Q21 · What if someone photographed the QR code?**
+> "They could open the promotional page, but the QR code alone didn't authorize sensitive actions. Those required the merchant's assigned admin code. That implementation relied on possession of the code; it wasn't independent proof of the person's identity."
+*追问准备：不要把商户 code 改写成已部署的个人账号、MFA 或不可转发凭证。*
+
+**Q22 · How would you handle staff sharing a device?** \`[情境示范]\`
+> "I'd check which actions the shared session allows and which need separate verification. Convenience at the counter shouldn't silently grant payment authority. I'd also be clear that a shared merchant code doesn't tell us which individual acted; that matters if individual accountability is required."
+*追问准备：设备会话与超时退出未展开，不声称已具备员工级审计。*
+
+**Q23 · What happens if the network or model is unavailable?** \`[情境示范]\`
+> "I'd make the failure visible and avoid leaving staff waiting indefinitely. A model failure shouldn't turn into permission to skip checks or approve a payment. Then I'd use an appropriate tested fallback or human handoff, depending on which part of the task failed."
+*追问准备：不新增离线能力、缓存或多模型容灾，按真实代码路径补齐。*
+
+**Q24 · Could repeated scans or taps create duplicate tasks or payouts?**
+> "Opening the entry page and executing a payment are different operations. For payouts, the workflow used approval and idempotency controls. I'd examine task creation separately rather than assume payment protection covered everything. Whether duplicate campaign creation was prevented needs its own implementation details."
+*追问准备：材料确认付款幂等，未说明活动创建防重机制，不泛化。*
+
+**Q25 · Did the Python checks guarantee that the content was compliant?**
+> "No. They could catch specified missing fields or disclosure items, but that wasn't the same as making a complete legal judgment about the content. That's why I kept review in the workflow. A passed check meant it passed that check, not that every risk had disappeared."
+*追问准备：只解释现有能力边界，不提供法律结论。*
+
+#### 六、验证选择与复用经验 (Q26–Q30)
+
+**Q26 · How would you investigate usage without exposing unnecessary customer data?** \`[情境示范]\`
+> "I'd collect only what I needed to understand the workflow, such as whether a step started or completed. I'd separate that from reviewing actual content. If content review was necessary, I'd check the access and handling requirements rather than copy everything into analytics."
+*追问准备：不新增已实现的埋点、脱敏或日志系统，按真实字段补充。*
+
+**Q27 · How did you hand the revised workflow back to the merchant?**
+> "I left a named owner a short operating guide covering the workflow, the approval points, and what to do when something needed attention. The purpose was to make day-to-day use understandable, rather than leave them with a new entry point and no idea who was responsible."
+*追问准备：是否完成独立操作验收按真实过程补充。*
+
+**Q28 · Would you use QR for every customer?** \`[方法说明]\`
+> "No. I'd reuse the principle of putting the tool into the existing workflow. At a café register, QR was a practical entry point. Somewhere else, a link or an existing application might fit better. I'd look at the setting before copying the interface."
+*追问准备：复用判断方法与复用技术方案是两回事，不声称已实现所有替代入口。*
+
+**Q29 · What product insight did you take from this beyond one café?**
+> "I started treating the path into the workflow as part of the product, not an onboarding detail. The matching and script generation could be useful, but people still had to reach them during a real shift. That influenced how I thought about deployment and the effort we were asking from users."
+*追问准备：可接美容院差异，但不需把整段产品化故事重新讲完。*
+
+**Q30 · What would you do differently next time?**
+> "I'd watch the work earlier, before spending two weeks on a full portal. I'd test whether someone could reach and complete the useful part during a busy shift. That would help me separate a workflow problem from a model problem before investing in the wrong fix."
+*追问准备：承认具体误判，不把责任归为用户落后。*
+
+#### 七、补充高频实战 3 题（审美抵触 · POS 集成 · 移动端小屏取舍）
+
+**Q31 · What if a boutique café refused to put a QR code on their counter for aesthetic reasons?** \`[情境示范]\`
+> "For shops that hated counter clutter, we'd keep a small card tucked behind the register only staff see, or send a direct mobile link to the manager. The principle was lowering entry friction, not literally forcing a sticker on the counter."
+
+**Q32 · Why didn't you integrate directly into their POS (like Square or Toast) instead of a QR code?**
+> "POS approvals and integration work would have taken weeks before we even proved merchants wanted the workflow. A scoped QR entry let us validate the counter habit quickly without waiting on POS dependencies."
+
+**Q33 · Didn't moving to a phone QR create a tiny-screen UX problem for reviewing creator scripts?**
+> "Yes, editing long briefs on a phone is painful! That's why we kept the mobile flow focused on a short summary and quick approve/reject rather than squeezing a full desktop dashboard onto a phone screen."`,
             },
             {
               id: 'fde30-mod0-s3',
@@ -1247,7 +1395,7 @@ export const FDE_30_COURSE: CourseSyllabus = {
     },
   ],
   published: true,
-  updatedAt: '2026-12-29T21:20:00Z',
+  updatedAt: '2026-12-29T21:40:00Z',
 };
 
 const TARGET_FDE30_MERGE_IDS = new Set([
