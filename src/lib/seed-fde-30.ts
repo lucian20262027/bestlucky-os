@@ -530,6 +530,50 @@ export const FDE_30_COURSE: CourseSyllabus = {
           titleStyle: DEFAULT_SUBSECTION_STYLE,
           lessons: [
             {
+              id: 'fde30-mod0-s0-master',
+              title: '0 · 总控台：6 张底层故事卡 + 指标口径与技术防雷表 ★',
+              summary: '防撞车总控：6 张真实决策卡映射 S1–S10、数字分母口径、3 大技术追问底牌',
+              md: `## 0 · 总控台：6 张底层故事卡 + 指标口径与技术防雷表
+
+> **使用原则**：不用死记 10 个独立项目！底层只有 **6 张真实决策卡（Card A–F）**；\`S1–S10\` 只是 10 个不同的提问入口。首答保持 **65–75 秒口语节奏**，面试官追问细节时，直接从下面 3 张表调取事实、口径与技术底牌。
+
+---
+
+### 一、6 张底层故事卡 → 映射 \`S1–S10\`（避免 \`S1/S3/S4\` 撞车）
+
+| 故事卡 | 真实事件与触发点 | 核心冲突 & 被否决选项 | 关键动作与结果 | 对应题目 |
+|---|---|---|---|---|
+| **Card A · 完整交付** | **Bomie 0→1**（22 店 / 48 达人）：人工陪跑验证后转产品化 | 做大而全后台 vs **先锁硬规则 + 轻入口 + 跨品类模板** | Python 管预算/托管/FTC 校验，LLM 写 30s 脚本，QR 嵌收银台；\`14d → <48h\`，85% 复购 | **S1**（主故事） |
+| **Card B · 现场采用阻力** | **Bomie 咖啡馆上线 2 周**：技术正常但店员几乎不登录 | 继续加功能/培训 vs **砍掉额外登录、改收银台 QR + 一键审批** | 站柜台观察发现多屏过载 + 店长怕 FTC 担责；改为低摩擦入口与安全护栏 | **S3**（采用难点） |
+| **Card C · 早期误判复盘** | **Bomie 早期全自动试点**：没做人工陪跑直接闷头写 2 周门户 | 闷头接“全自动”需求 vs **先做 48h 人工试点再写重代码** | 缺少人工审批与清晰披露门禁导致返工；确立“70% 业务 + 30% AI”先验后建 | **S4**（失败复盘） |
+| **Card D · 跨组与无实权** | **TikTok Shop**（100K Shopify / 监管不确定期）：多部门步调不一 | 强推全公司大改 vs **30/70 窄切口 + 让 Skeptic 当规则 Owner** | 先拿 Onboarding 漏斗 \`43% → 67%\` 破局；让 Ops 共管升级规则，保准时上线 | **S2 / S5 / S7** |
+| **Card E · 法务安全合规** | **Bomie 托管/FTC + TikTok SAIO**：合规担心越权与误发 | 只在 Prompt 里加限制 vs **PII 脱敏 + 库层权限 + 人工门 + 影子回放** | 写操作全走人工确认门，上线前跑历史工单影子回放给审计证据 | **S6** |
+| **Card F · 边界与 Day-2 运维** | **Bomie 活动规则周变 / 客户加需求**：模型升级与范围失控风险 | 照单全收定制 vs **One-Page 边界 + 5% Shadow + Rule of Three** | 先锁单一指标字典与 Stop Line；2–3 家重复痛点才抽回平台主干 | **S8 / S9 / S10** |
+
+---
+
+### 二、核心数字口径防雷表（防追问“分母是多少？”）
+
+| 数字 | 真实口径与边界（被追问时这样答） | 注意避免的坑 |
+|---|---|---|
+| **\`14 天 → <48 小时\`** | 指商家发布需求到**首条达人内容确认对接**的周期（22 家试点均值，含人工匹配提速） | 别混同“商家注册”或“最终核销” |
+| **\`85% 复购率\`** | 指完成首轮试点体验的商户中，在**后续周期继续发起至少一次活动**的比例 | 明确是试点期小样本观察指标 |
+| **\`200 条真实交互\`** | 从早期真实商家/达人对话中抽样标注的**离线基准集**（含边界脏数据） | 留出一部分做 Holdout，不拿全部调 Prompt |
+| **\`43% → 67%\`（TikTok）** | 指 **Shopify 渠道卖家**在自助建联到完成商品/资质校验阶段的完成率提升（H1 窗口） | 说明是自助门户 + Looker 诊断共同贡献 |
+| **\`>90% 留存\`（TikTok）** | 监管波动期大盘达人留存指标；**不能说**单靠一次跨组对齐就独自贡献了 90% | 正确表述：对齐动作避免了运营中断，支撑了整体留存稳定 |
+
+---
+
+### 三、3 个高频技术追问底牌（首答不展开，追问再亮剑）
+
+1. **“Python 真能保证 FTC 合规吗？”**
+   - **底牌**：代码不能替代法律判断（视频口播/画面显著度仍需合规规范），但 Python 可以做**确定性兜底门禁**——强制检查披露标签、必填声明字段、拦截未勾选合规项的发布请求，并把高风险内容送入人工审批。
+2. **“QR 去掉登录，那权限和付款安全怎么控？”**
+   - **底牌**：不是“零鉴权”，而是**把重账号密码登录简化为绑定商户专属 Token / 店内设备会话的快捷入口**；读取和审批仍严格按 \`merchant_id\` 隔离，涉及资金与放款必须二次确认。
+3. **“5% Shadow 和自动回滚到底怎么配合？”**
+   - **底牌**：**发版前**靠离线回归集拦住明显退化；**新模型上线期**用 5% Shadow 在后台静默对比轨迹（不返回给真实用户）；**线上发现质量下滑**则回滚 Prompt/模型配置——但已执行的外部发送或付款无法靠回滚撤销，因此高危写操作必须前置 HITL 门。`,
+            },
+            {
               id: 'fde30-mod0-s1',
               title: 'S1 · 最成功的 FDE/FDPM 端到端交付故事 ★',
               summary: 'Module 0 核心故事：Varick 3 步法 + Decagon 原语沉淀（Bomie & TikTok 实战）',
@@ -541,7 +585,7 @@ export const FDE_30_COURSE: CourseSyllabus = {
 
 > **📌 中文答题锚点**：套用 **Varick 3 步（Audit → Evals → Phased Rollout）+ Decagon 原语沉淀**：① **Audit**：Bomie 起步不做大系统，先 48 小时 Concierge 人工陪跑 22 家店 & 48 位达人，抓出真卡点（14 天对接周期 + 收银台 \`dashboard allergy\`）；② **Evals**：拿 **200 条真实交互**建评测基准，确定性规则（预算/FTC/30-40-30 托管）与 LLM（30 秒脚本）分离；③ **Rollout & Productize**：砍掉登录改为 **Register QR**，首单对接 **\`14天 → <48h\`（85% 复购）**、自助率 **80%**、达人 TTV **-30%**；扩展美容院时只换 Vertical Config 模板，不重写底座。
 
-**🎙️ Full Spoken English Answer (~55s)**:
+**🎙️ Full Spoken English Answer (~65–75s)**:
 > "My favorite deployment win was turning **Bomie AI** from a manual test into a real self-serve product.
 >
 > When we started with 22 cafés and 48 creators, I didn't guess from a whiteboard. I ran the matches by hand first to see where people actually got stuck. Two things jumped out right away. Onboarding took two weeks of messy back-and-forth, and busy café staff refused to log into another dashboard.
@@ -565,8 +609,8 @@ export const FDE_30_COURSE: CourseSyllabus = {
 
 > **📌 中文答题锚点**：① **3 点项目筛选（Qualification）**：有实权的业务一把手（非纯 IT）+ 4–6 周可见效且让一线受益的窄切口 + 愿从小试点起步而非 Day-1 大爆炸；② **30% AI + 70% 业务破局（TikTok 案例）**：不推全公司大改，先拿一个高痛点 Onboarding 漏斗把完成率从 \`43% → 67%\`，用战果把“外部强推”变成“内部拉动”。
 
-**🎙️ Full Spoken English Answer (~55s)**:
-> "That's the classic FDE paradox, right? If a CEO struggles to force change inside their own company, an outsider definitely can't!
+**🎙️ Full Spoken English Answer (~65–75s)**:
+> "That's the classic FDE paradox, right? If a CEO struggles to force change inside their own company, an outsider is going to struggle even more!
 >
 > So before I commit months, I check three things. First, is there a real business owner with budget and authority—not just an IT team? Second, can we pick one narrow problem that pays off in 4 to 6 weeks and actually helps frontline staff? And third, will they start small instead of demanding a giant launch on Day 1?
 >
@@ -599,7 +643,7 @@ export const FDE_30_COURSE: CourseSyllabus = {
 
 > **📌 中文答题锚点**：① 核心结论：80% 难点不在模型，而在无实权推动组织变革、发起方与一线激励错位（怕被监控/替代），以及 AI 出错谁兜底；② **Bomie 案例**：咖啡馆上线后没人用 → 现场 Shadowing 发现 \`dashboard allergy\` + 店长怕违反 FTC 背锅 → 砍掉额外登录改为收银台 QR + 确定性护栏 + 一键审批。
 
-**🎙️ Full Spoken English Answer (~55s)**:
+**🎙️ Full Spoken English Answer (~65–75s)**:
 > "Honestly, the hardest part is never the AI model. It's getting real people to change how they work when you're not their boss.
 >
 > Think about it: leadership wants efficiency, frontline teams worry the tool is there to spy on them, and nobody knows who takes the blame if the AI messes up.
@@ -626,12 +670,12 @@ export const FDE_30_COURSE: CourseSyllabus = {
 
 > **📌 中文答题锚点**：① 根因：掉进外包开发思维，闷头写全自动门户却没回答 *"why should the people who have to use this care?"*；② **Bomie 早期踩坑**：两周做出全功能后台 → 一线觉得增加负担而抵触，且未对齐护栏导致早期漏 FTC 声明；③ 彻底改法：先做 48 小时 Concierge 陪跑（70% 业务 + 30% AI），锁定 Day-2 Owner 并把真实错例沉淀进 Eval 后再规模化。
 
-**🎙️ Full Spoken English Answer (~55s)**:
-> "Yeah, I learned that lesson the hard way early on at **Bomie**. A merchant asked for a 'fully automated creator engine.' Instead of asking how their staff actually worked, I went straight into builder mode—like an outsourced dev shop—and spent two weeks shipping a full portal.
+**🎙️ Full Spoken English Answer (~65–75s)**:
+> "Yeah, I learned that lesson the hard way early on at **Bomie**. A merchant asked for a 'fully automated creator engine.' Instead of asking how their staff actually worked, I went straight into builder mode and spent two weeks shipping a full portal.
 >
-> It flopped right away. Staff ignored it because we never answered the simplest question: 'Why should the people using this every day care?' Worse, without an internal owner or hard checks, a few early posts went out missing FTC disclosures. I had built software for a dream workflow that didn't exist.
+> It flopped right away. Staff ignored it because we hadn't answered the simplest question: 'Why should the people using this every day care?' Worse, without a clear internal owner or hard approval gates, early drafts missed basic disclosure checks and forced a painful rework. I had built software for a dream workflow that didn't exist.
 >
-> That failure changed everything for me. Now, I never ship a full build on Day 1. I start with a 48-hour manual pilot—70% business context, 30% AI—to see who actually wins, lock in a daily owner, and turn real mistakes into tests before we scale."
+> That failure changed how I work. Now, I avoid shipping a full build on Day 1. I start with a 48-hour manual pilot—70% business context, 30% AI—to see who actually wins, lock in a daily owner, and turn real mistakes into tests before we scale."
 
 **⚡ Likely Follow-ups**:
 - **How do you surface that kind of user resistance earlier?**
@@ -651,12 +695,12 @@ export const FDE_30_COURSE: CourseSyllabus = {
 
 > **📌 中文答题锚点**：吸收 **\`@InnaLyceyum\` 反抵触神招：Turn the skeptic into the Rubric Owner** + **先收「例外清单」不硬抢接口**：① 不在 Day 1 硬要全量数据库权限，先找一线老员工收「例外清单」（哪些工单 AI 搞不定、现在谁兜底）；② 让最焦虑、最挑刺的资深业务/法务骨干当 Ground Truth 规则与验收 Owner，把他的经验写进 Eval Rubric；③ 用 **TikTok Shop** 跨 Ops/Product/Legal/BD 对齐实战收尾（保住 >90% creator retention）。
 
-**🎙️ Full Spoken English Answer (~55s)**:
+**🎙️ Full Spoken English Answer (~65–75s)**:
 > "Yeah, you hit quiet resistance all the time. If frontline teams think you're there to automate their job away, they'll slow-walk data access and protect their turf.
 >
 > My move is simple: **turn the biggest skeptic into the rule owner**. Instead of begging IT for database access on Day 1, I sit with the toughest frontline operator and ask for their 'exception list'—the messy edge cases they hate dealing with and the rules only they know. Then I bake their exact rules into our test suite and make them the person who signs off on quality.
 >
-> At **TikTok Shop**, I had to align Product, Engineering, Legal, and Ops during heavy regulatory uncertainty. Nobody wanted another rigid process. By focusing on their biggest risks first and letting Ops co-own the escalation rules, we stayed aligned and kept creator retention above 90%. Once skeptics see their judgment sets the bar—and the tool only eats their worst busywork—they start pulling you in."
+> At **TikTok Shop**, I had to align Product, Engineering, Legal, and Ops during heavy regulatory uncertainty. Nobody wanted another rigid process. By focusing on their biggest risks first and letting Ops co-own the escalation rules, we shipped on time without operational disruptions—which helped keep creator retention above 90% through that transition. Once skeptics see their judgment sets the bar, they start pulling you in."
 
 **⚡ Follow-up (What if they still refuse to cooperate?)**:
 > "Then I take a clean choice to the exec sponsor—not to complain, just to clarify: 'Either team X gives us a 30-minute expert this week, or we launch with team Y first and save team X for Phase 2.' Clear trade-offs usually unblock things fast."`,
@@ -673,15 +717,15 @@ export const FDE_30_COURSE: CourseSyllabus = {
 
 > **📌 中文答题锚点**：吸收 **Suraj 安全架构 + Andrew Ng Optionality + TikTok/Bomie 合规实战**：① **绝不拿 Prompt 哄法务**（*Legal never trusts prompt promises*），把隐私与合规放进确定性代码层：上游 **PII 脱敏**、检索层硬带 **\`tenant_id\` / Row-Level RBAC**、高危写操作加 **HITL 审批门**；② **Shadow Replay（影子回放）**拿着 Pass/Fail 审计报表找法务签字；③ **Optionality 解耦**，不绑死单一模型商。
 
-**🎙️ Full Spoken English Answer (~55s)**:
-> "Legal and Security should be tough! And honestly, they never trust 'we told the prompt not to leak data'—nor should they. So when compliance pushes back, I don't argue. I take safety out of the prompt and put it into hard code.
+**🎙️ Full Spoken English Answer (~65–75s)**:
+> "Legal and Security should be tough! And honestly, they rarely trust 'we told the prompt not to leak data'—nor should they. So when compliance pushes back, I don't argue in the abstract. I take safety out of the prompt and put it into hard code.
 >
-> I bring three things to the review. First, we scrub PII before it hits the model, and lock user permissions right inside the database search so nobody can see records they shouldn't. Second, any risky action—like **Bomie's** milestone payouts and FTC checks, or **SAIO's** support escalations at TikTok—stops for a human click before it fires. Third, we run a **shadow replay** on past tickets so Legal sees hard pass/fail numbers and audit logs before a single live user touches it.
+> I bring three things to the review. First, we scrub PII before it hits the model, and enforce user permissions at the database layer so nobody can pull records they shouldn't. Second, any risky action—like **Bomie's** milestone payouts and disclosure checks, or **SAIO's** support escalations at TikTok—waits for a human click before it fires. Third, we run a **shadow replay** on past tickets so Legal sees hard pass/fail numbers and audit logs before live users touch it.
 >
 > I also keep our tests separate from any one model vendor so the client isn't locked in. Once Legal sees real guardrails and audit logs instead of hand-waving, they become your best ally."
 
 **⚡ Follow-up (What if Legal wants zero AI on a specific step?)**:
-> "I say yes immediately! If a simple Python rule or template gives 100% predictability—like payouts or legal disclaimers—putting an AI there is all risk and zero upside."`,
+> "I'm usually quick to agree there! If a simple Python rule or template gives 100% predictability—like payouts or legal disclaimers—putting an AI there is all risk and zero upside."`,
             },
             {
               id: 'fde30-mod0-s7',
@@ -695,8 +739,8 @@ export const FDE_30_COURSE: CourseSyllabus = {
 
 > **📌 中文答题锚点**：吸收 **Varick CEO（不搞大迁移，API 叠在现有数据层）+ 防御性工程思维**：① **拒绝 6 个月大数仓迁移**：在现有表/第三方 API 上包一层薄只读接口（Thin Read API），模型只做上层编排；② **防御性接入 + 死信隔离（Dead-letter quarantine）**，隔离坏数据并生成清理清单；③ **30% AI + 70% 业务切片先跑价值**，证明 ROI 后客户自然愿意投钱修上游数据。
 
-**🎙️ Full Spoken English Answer (~50s)**:
-> "If you wait six months for an enterprise client to clean up their data warehouse before shipping AI, your project is dead. My rule is simple: **never wait for a giant data migration to prove value**.
+**🎙️ Full Spoken English Answer (~60–70s)**:
+> "If you wait six months for an enterprise client to clean up their data warehouse before shipping AI, you lose all momentum. My rule is simple: **avoid blocking first value on a giant data migration**.
 >
 > Instead, I put a thin, read-only layer right on top of where their data already lives—legacy databases, Shopify feeds, or messy spreadsheets—and only pull the few fields we need for our first slice. Then I put strict schema checks in front of the model. Any broken row gets quarantined into a dead-letter list so the pipeline never crashes, and the client gets a clean list of what to fix.
 >
@@ -717,7 +761,7 @@ export const FDE_30_COURSE: CourseSyllabus = {
 
 > **📌 中文答题锚点**：吸收 **\`@ChaseBuildsAI\`（Stop Line + Single Source of Truth + 1页交接手册）+ \`@rishabmotgi\`（避免撤场依赖）**：① **防 Scope Creep**：前两周签 **One-Page Charter + 明确 Out-of-Scope 清单**，先锁“单一指标字典（Single Source of Truth）”再读数据；② **Stop Line 红线**：可逆自动跑，涉及 Send/Spend/Publish 必须停在人工确认；③ **撤场 Handoff**：不是丢个登录账号，而是交接 **Named Internal Owner + 1 页运行手册**（能做什么/不能做什么、Stop Line、日志在哪与每周抽检项、漏接兜底）。
 
-**🎙️ Full Spoken English Answer (~55s)**:
+**🎙️ Full Spoken English Answer (~65–75s)**:
 > "Scope creep and messy handoffs are how an FDE project turns into a never-ending consulting gig. So I lock both down before writing a line of code.
 >
 > First, I get the sponsor to sign a simple one-page agreement that lists what we're **not** building—and locks in one shared metric sheet. Because half the time when a client yells, 'The AI got the numbers wrong,' it turns out Sales and Finance were just using two different spreadsheets! I also draw one bright **Stop Line**: reversible tasks run on their own, while anything that sends money or emails waits for a human click.
@@ -739,10 +783,10 @@ export const FDE_30_COURSE: CourseSyllabus = {
 
 > **📌 中文答题锚点**：吸收 **Anthropic 5 阶段 Sustain + \`@suraj_sharma14\`（5% Shadow + Prompt 即发布）+ \`@ChaseBuildsAI\`（Monthly Re-implementation）**：① **"Prompt edits are deploys"**——所有 Prompt/Config 变更全走版本化与 Eval 回归门禁，指标下跌自动回滚（Rollback）；② **5% Shadow Traffic Comparator**——新模型先走 5% 影子流量对比轨迹，不盲目对非确定性系统直接切流量；③ **Monthly Re-implementation**——每月拿上月错例在新模型上重跑，**主动删掉过时的旧 Prompt 补丁**。
 
-**🎙️ Full Spoken English Answer (~55s)**:
+**🎙️ Full Spoken English Answer (~65–75s)**:
 > "Getting to Day 1 is easy. Day 60 is where production agents quietly break. Say a merchant changes their Friday promo, or a new model update drops—and suddenly your bot starts promising last month's expired discount.
 >
-> To stop that, we treat every prompt tweak like a real software release. Every change has to pass our test suite—like the 200 real chats we saved at **Bomie**—and if accuracy dips, it rolls back automatically. When a big new model comes out, I never switch everyone over at once. I test it silently on 5% of live traffic in the background first, just to make sure it doesn't break anything.
+> To stop that, we treat every prompt tweak like a real software release. Every change has to pass our offline test suite—like the 200 real chats we saved at **Bomie**—before it ships. When a big new model comes out, I avoid switching everyone over at once. I test it silently on 5% of live traffic in the background first, and if live quality slips, we roll back the prompt or model config cleanly.
 >
 > And one habit I love is a monthly cleanup: once a month, I replay last month's misses on the newest model and actually **delete** old prompt Band-Aids we don't need anymore. That turns model upgrades from fire drills into boring routine."
 
@@ -761,10 +805,10 @@ export const FDE_30_COURSE: CourseSyllabus = {
 
 > **📌 中文答题锚点**：吸收 **ElevenLabs（嵌进产品组）+ Serval（砍掉传话筒）+ Decagon（吃下痛苦、吐出原语）+ Rule of Three**：① 不拿单客户急单绑架总部 Roadmap，先在现场用**隔离的薄适配层（Isolated Adapter）**止血交付；② **绝不把“一次性补丁”伪装成产品**——用 **Rule of Three** 攒够 2–3 家客户的真实量化痛苦（及成本/留存数据），再找 Core Product 对齐把共性能力抽回主干；③ 参考 **TikTok Shop** 跨 Ops/Product/Eng/Data 实战，把现场 Onboarding 痛点沉淀成标准化 Self-Serve Portal。
 
-**🎙️ Full Spoken English Answer (~55s)**:
+**🎙️ Full Spoken English Answer (~65–75s)**:
 > "Oh, that happens all the time! The client needs a fix by Friday, Core Product says it's not on the Q3 roadmap, and if you're not careful, you either stall the deal or write messy one-off code that turns the company into a services shop.
 >
-> So I split short-term unblocking from long-term building. First, I never hijack Core Product's roadmap for one client's edge case. I unblock the client with a clean, isolated adapter so we hit their launch date without messing up the core codebase.
+> So I split short-term unblocking from long-term building. First, I try not to hijack Core Product's roadmap for one client's edge case. I unblock the client with a clean, isolated adapter so we hit their launch date without messing up the core codebase.
 >
 > Second, I use a **Rule of Three** to feed wins back into the product. Once I see the same pain repeat across two or three clients, I bring Core Product the hard numbers—hours saved or conversion lift—and we turn it into a real platform feature. That's how we turned messy field work into a self-serve portal at **TikTok Shop**, and reusable vertical templates at **Bomie**."
 
@@ -1083,7 +1127,7 @@ export const FDE_30_COURSE: CourseSyllabus = {
     },
   ],
   published: true,
-  updatedAt: '2026-12-29T18:00:00Z',
+  updatedAt: '2026-12-29T20:10:00Z',
 };
 
 const TARGET_FDE30_MERGE_IDS = new Set([
