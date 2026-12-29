@@ -1006,7 +1006,145 @@ export const FDE_30_COURSE: CourseSyllabus = {
 - **How do you surface that kind of user resistance earlier?**
   > "Watch what they do, not what they nod to in kickoff meetings. In the first 48 hours, look at who actually tests the manual pilot—and if they sneak back to spreadsheets when nobody's looking."
 - **Have you ever paused a deployment because the change conditions weren't there?**
-  > "Yes. If I can't point to the exact person whose week gets easier in 4 to 6 weeks, I tell the sponsor upfront: let's pause the big build and test a small manual slice first."`,
+  > "Yes. If I can't point to the exact person whose week gets easier in 4 to 6 weeks, I tell the sponsor upfront: let's pause the big build and test a small manual slice first."
+
+---
+
+### 📚 S3 失败复盘追问 30 题（先练：\`1, 2, 3, 7, 9, 10, 12, 18, 21, 26\`）
+
+> **与 S2 的分工**：S2 讲怎样诊断采用障碍；S3 讲**你为什么做出原来的判断、承担什么责任、怎样改变决策过程**。早期披露问题统一以 **“早期草稿缺检查、返工”** 为口径，不扩大成已公开发布违规。
+
+#### 一、误判与个人责任 (Q1–Q5)
+
+**Q1 · What was the actual failure?**
+> "I built a portal that worked technically but didn't fit how café staff worked. People weren't using it, and we had to rework the entry point and review controls. The failure was investing in a full workflow before validating how people would actually use it."
+*追问准备：聚焦自己的决策，不把系统最终成功当成早期没有失败。*
+
+**Q2 · What part of that was your responsibility?**
+> "I was the founder and built the initial version myself. I accepted the request for a fully automated creator workflow without doing enough observation first. I owned that decision, so I also had to own the rework rather than explain the result as staff being unwilling to change."
+*追问准备：可以讲用户反馈，但不把责任推给客户提错需求。*
+
+**Q3 · Why did the original approach seem reasonable at the time?**
+> "The request was clear at the feature level: make the creator process easier and more automated. I moved too quickly from that request to a product solution. Looking back, I had a description of what the merchant wanted, but not enough evidence about the day-to-day workflow."
+*追问准备：解释当时推理，不补造老板压力或未经提供的动机。*
+
+**Q4 · What assumption turned out to be wrong?**
+> "I assumed a clean portal would make the work easier. That missed the effort of opening another system during a busy shift. The experience inside the portal could be polished and still ask too much from the person who had to start using it."
+*追问准备：不要只说“没做好 discovery”，给出具体错误假设。*
+
+**Q5 · Was this a product failure or an engineering failure?**
+> "There were two separate issues. The entry point didn't fit the users' routine, and the early workflow needed stronger review controls. A successful technical demo didn't establish adoption, and working functionality didn't mean all the release conditions were ready."
+*追问准备：早期草稿缺披露检查；不扩大成数据泄露、付款事故或法律处罚。*
+
+#### 二、发现问题与实际代价 (Q6–Q10)
+
+**Q6 · What was the earliest signal you should have paid more attention to?**
+> "Low usage was the clear signal once the portal was available. What I should have done earlier was watch staff try the workflow during a normal shift. That would have tested my assumption before I invested two weeks in a fuller build."
+*追问准备：不编造曾被忽略的员工警告或预先已有的埋点。*
+
+**Q7 · How long did it take you to recognize the problem?**
+> "The portal took about two weeks to build, and the story describes poor usage roughly two weeks after it became available. Those are different periods. I'd keep the timeline clear rather than combine build time and observation time into one number."
+*追问准备：避免把“开发两周”和“上线后两周”混为一谈。*
+
+**Q8 · How did you distinguish a temporary learning curve from a deeper problem?**
+> "I went into the cafés and watched the work. Staff already had several systems competing for attention. That gave me a specific reason to question the entry point. I didn't want to assume that another reminder or more time would solve an interruption built into the workflow."
+*追问准备：准备一个真实观察，说明你如何更新判断。*
+
+**Q9 · What did the failure actually cost?**
+> "The immediate cost was building for two weeks before properly validating the workflow, followed by rework. I wouldn't call every line of that work wasted, because parts of the product remained useful. But I committed effort before I had enough evidence about adoption."
+*追问准备：没有确认金额、流失客户数或额外返工天数，不填入这些数字。*
+
+**Q10 · Did the disclosure issue reach customers or get published?**
+> "The issue I'm describing was in early drafts: they missed disclosure checks and needed rework. I'd keep that separate from a claim that noncompliant posts were published. To describe any external impact, I'd need to identify the actual content and what happened to it."
+*追问准备：保持 early drafts 口径，不沿用“已发布帖子漏披露”的更强说法。*
+
+#### 三、修正决策与客户恢复 (Q11–Q15)
+
+**Q11 · What did you change first?**
+> "I stepped back from adding features and returned to the workflow. I ran matches manually, observed staff at the counter, and narrowed what the first version needed to do. That led to the QR entry point and clearer checks and approval around sensitive actions."
+*追问准备：与 S1“门户受挫后重置”时间线一致。*
+
+**Q12 · Why go back to a manual pilot after building software?**
+> "Because I needed to understand the work without hiding the uncertainty behind more software. Running it manually exposed the back-and-forth and the decisions people still needed to make. That helped me decide what to automate, what to validate, and what to leave for review."
+*追问准备：讲人工试点降低了什么认知风险，不把人工流程包装成已规模化。*
+
+**Q13 · What could you really learn in a 48-hour pilot?**
+> "It could test a narrow question about the workflow: what information was missing, where a handoff stalled, or whether someone could use the first slice. It couldn't establish long-term retention or prove that the whole business model worked. I'd keep the claim proportional to the test."
+*追问准备：48 小时是窄验证窗口，不声称 22 店与 48 达人全部验证都在 48 小时完成。*
+
+**Q14 · How did you decide what to keep and what to rebuild?**
+> "I focused on the assumption that had failed. The entry point needed to change, while the useful matching and workflow capabilities didn't all need to be thrown away. We also strengthened the rules and review points. A reset didn't have to mean replacing the entire system."
+*追问准备：精确模块复用与代码修改范围以实际仓库为准。*
+
+**Q15 · Why didn't you abandon the project?**
+> "The evidence showed that our first delivery approach wasn't working. It didn't automatically show that merchants had no need for help with creators. A smaller manual workflow let me investigate that distinction before deciding whether to invest further."
+*追问准备：说明继续投入的证据与范围，不只说“创始人坚持”。*
+
+#### 四、技术修正与发布判断 (Q16–Q20)
+
+**Q16 · What technical change helped prevent a repeat?**
+> "We separated the model's suggestions from the rules and approvals that controlled execution. Budget and payout constraints lived in code, and sensitive actions required approval. That made the boundaries clearer, instead of depending on a model response to carry the whole workflow safely."
+*追问准备：不把代码等同于绝对无风险。*
+
+**Q17 · Why wasn't human approval enough by itself?**
+> "A person still needs to know what they're approving. I'd distinguish the approval step from the input checks and the action being executed. In our payout workflow, changed parameters required approval again. A generic confirmation shouldn't silently cover a different action."
+*追问准备：参数重批来自既有材料，额外实现不自动新增。*
+
+**Q18 · How did you turn mistakes into tests?**
+> "We used real merchant and creator interactions to build an evaluation baseline. Hard-rule failures and usefulness needed different checks. That gave us cases to revisit when changing prompts or rules, rather than relying on another successful demo to tell us the rework was finished."
+*追问准备：不把全部 200 条都说成事故样本。*
+
+**Q19 · What would have blocked the revised version from launching?**
+> "A hard-constraint violation in the designated evaluation set would block release. I'd also consider whether the output was useful and whether the intended person could actually complete the workflow. Passing a rules test alone wouldn't establish that the product was ready for everyday use."
+*追问准备：已给定零违反发布门槛；质量与采用验收按实际补充。*
+
+**Q20 · If the same failure appeared again, how would you investigate it?** \`[情境示范]\`
+> "I'd first identify whether it was the same cause. Low usage could come from access, lack of value, or trust. A bad output could come from missing information, the model, or a rule. I'd locate the failure before applying the previous fix again."
+*追问准备：不把一种成功修正变成所有部署问题的固定解法。*
+
+#### 五、效果证据与取舍 (Q21–Q25)
+
+**Q21 · How did you know the correction worked?**
+> "The revised workflow made it easier to reach the task and added clearer controls. The broader pilot also reduced matching-and-confirmation time from about two weeks to under 48 hours. I'd discuss adoption separately, using actual task completion and repeat-use records rather than treating speed as proof of usage."
+*追问准备：S2 指标与 S1 匹配周期不能混用。*
+
+**Q22 · Can you show a concrete before-and-after adoption result?** \`[指标待补]\`
+> "Before the change, \`[actual adoption measure]\` was \`[baseline]\` over \`[period]\`. Afterward, it was \`[result]\` using the same definition. That evidence would show whether the access change helped people use the workflow, separately from how quickly a creator was matched."
+*追问准备：没有记录就用可核对的定性观察，不生成百分比。*
+
+**Q23 · How much of the recovery came from AI?**
+> "I wouldn't assign the entire recovery to AI. We changed the entry point, clarified the workflow, and added controls, alongside the matching and script capabilities. I'd describe the improvement at the workflow level unless there was evidence separating each contribution."
+*追问准备：承认组合改进归因边界，不自动声称随机实验。*
+
+**Q24 · What did you give up by making the workflow less automated?**
+> "We accepted review effort around sensitive decisions. That reduced the promise of a completely hands-off experience, but it also made the authority boundaries clearer. I wanted automation where it helped, without letting the desire for speed remove necessary checks."
+*追问准备：不声称有审批就必然更快。*
+
+**Q25 · Did the manual pilot create something that couldn't scale?**
+> "The manual pilot was a way to learn, not the final operating model. It helped identify the repeatable parts that became software and the decisions that still needed review. I'd evaluate the ongoing manual workload separately before claiming that the result scaled economically."
+*追问准备：不把短期陪跑投入隐藏在自助率指标里。*
+
+#### 六、反思与高压追问 (Q26–Q30)
+
+**Q26 · What would you do differently next time?**
+> "I'd observe the workflow and test a narrow slice before committing to a full portal. I'd also identify who uses it and who reviews sensitive actions earlier. The main change is the order of validation, rather than simply promising to build faster next time."
+*追问准备：回答流程怎样改变，避免空泛的“多沟通”。*
+
+**Q27 · How can you show that you actually learned from it?**
+> "The change was visible in how I worked afterward: a smaller manual test, clearer scope, explicit controls, and evaluation cases before expanding. Those are more concrete than saying I became customer-focused. To make the lesson stronger, I'd show the actual artifacts or a later decision shaped by them."
+*追问准备：可出示真实范围文档或测试；未提供第二次事件不编造。*
+
+**Q28 · How would you explain the mistake to the customer?** \`[沟通示范]\`
+> "I moved too quickly into building the portal before understanding how your team would use it. That created extra work, and I own that. I'd like to reset around one useful workflow, test it with your team, and agree on what we need to see before expanding."
+*追问准备：这是可用表达范例，不宣称当时逐字说过。*
+
+**Q29 · What if a customer still insists on full automation?** \`[情境示范]\`
+> "I'd clarify the outcome they want and make the trade-off explicit. We could automate the lower-risk parts first while keeping review around sensitive execution. If they wanted to remove those controls, I'd explain what evidence and safeguards were still missing rather than promise the same reliability."
+*追问准备：不新增承诺日期或法律结论。*
+
+**Q30 · What is the one lesson you would want us to remember?**
+> "I learned to test the workflow before investing in the interface. I could build a product that worked and still miss what made it usable during a real shift. Taking responsibility meant changing how I validated the next version, not just polishing the one that failed."
+*追问准备：用作收束，具体追问仍回到事实。*`,
             },
             {
               id: 'fde30-mod0-s4',
@@ -1031,7 +1169,145 @@ export const FDE_30_COURSE: CourseSyllabus = {
 - **How do you deploy if client data is also stuck in messy legacy silos? (Data Silos)**
   > "Avoid blocking first value on a six-month data migration. Wrap a thin read layer over existing tables for one high-value slice—like we did on TikTok's Shopify pipeline—quarantine broken rows, and prove ROI first."
 - **What if the customer insists on a big-bang rollout anyway?**
-  > "I frame it as protecting them: 'Let's keep the big vision, and just prove it on one team in 4 weeks first so we don't scale the wrong guess to 500 people.'"`,
+  > "I frame it as protecting them: 'Let's keep the big vision, and just prove it on one team in 4 weeks first so we don't scale the wrong guess to 500 people.'"
+
+---
+
+### 📚 S4 TikTok 跨组冲突追问 30 题（先练：\`1, 2, 3, 6, 7, 9, 11, 13, 24, 27\`）
+
+> **核心提醒**：\`S4\` 开练前必须先把 **\`Q1 项目名\`、\`Q2 两方真实分歧\`、\`Q7 一条真实例外\`** 填实！表达主线：**哪项分歧 → 我做了什么 → 什么决定改变了 → 结果如何**。
+
+#### 一、具体冲突与职责 (Q1–Q5)
+
+**Q1 · What exactly was the project?** \`[事实待补]\`
+> "It was \`[actual project or workflow]\` during a period of regulatory uncertainty at TikTok Shop. My responsibility was \`[actual scope]\`. The cross-functional issue was agreeing how exceptions should be handled across Product, Engineering, Legal, and Ops without creating an unworkable process."
+*追问准备：用真实项目替换（可脱敏），不要用监管背景代替项目介绍。*
+
+**Q2 · What was the actual disagreement?** \`[事实待补]\`
+> "\`[Team or role A]\` wanted \`[specific approach]\` because \`[actual concern]\`. \`[Team or role B]\` was concerned about \`[specific consequence]\`. My job was to turn that disagreement into a decision about \`[actual rule or workflow]\`, rather than ask everyone to support a vague process."
+*追问准备：至少填一个真实两方分歧，不凭刻板印象编造。*
+
+**Q3 · What was your personal contribution?**
+> "I worked across the teams, collected the exception cases from Ops, and helped turn those concerns into shared escalation rules and acceptance criteria. I wasn't managing all of those teams. My contribution was making the disagreement specific enough that people could work toward a decision."
+*追问准备：最终技术实现与正式审批属于谁按实际职责说明。*
+
+**Q4 · Why were the Ops leads resistant?**
+> "They didn't want a generic process that ignored the cases they had to deal with. I focused on those exceptions rather than treating the resistance as a personality problem. Their operational knowledge was useful input to the design, not simply something I needed to overcome."
+*追问准备：用实际诉求解释，不假定对方争地盘或故意拖延。*
+
+**Q5 · Why couldn't you just tell them what to do?**
+> "I didn't have direct authority over the teams involved. But even with authority, an instruction wouldn't resolve whether the workflow handled their real exceptions. I needed their knowledge and participation, so I focused on making the decision and its consequences clear."
+*追问准备：说明影响力来源，不把无汇报权说成完全无责任。*
+
+#### 二、收集例外与共同制定规则 (Q6–Q10)
+
+**Q6 · What did you do first to get them engaged?**
+> "I asked the Ops leads about the cases they were most concerned the process would miss. That shifted the discussion away from a generic checklist. We had something concrete to review, and their judgment could shape the escalation rules instead of only appearing as an objection at the end."
+*追问准备：准备一个真实例外，不编造逐字对话。*
+
+**Q7 · Give me one example from that exception list.** \`[事实待补]\`
+> "One example was \`[actual exception]\`. The normal path assumed \`[assumption]\`, but in that case \`[what was different]\`. Ops was concerned about \`[actual consequence]\`. We changed \`[specific rule or escalation]\` so the case had a clear next step and owner."
+*追问准备：S4 最关键补充字段；脱敏后讲逻辑，不披露敏感细节。*
+
+**Q8 · How did you turn an exception into something actionable?** \`[方法说明]\`
+> "I'd make the trigger, required information, next action, and responsible role explicit. Then the teams can review the same case instead of debating broad principles. For this story, I'd demonstrate that using one of the actual escalation rules we agreed on."
+*追问准备：接真实规则时改为具体过去时，不自动宣称当时有自动化规则引擎。*
+
+**Q9 · What did co-owning the rules actually mean?**
+> "Ops helped define the cases and the escalation standard, rather than receiving a finished checklist. That didn't mean one skeptical person could override every other function. The point was to include operational judgment while keeping the relevant review and approval responsibilities clear."
+*追问准备：准备真实的验收和最终签字职责。*
+
+**Q10 · Why did involving them change the conversation?**
+> "Their concerns became part of the requirements we were discussing. They could see where an exception was handled and where it still needed a decision. That made cooperation more concrete than asking them to trust a generic promise that the new process would work."
+*追问准备：准备态度改变后的具体参与行为（如参与测试/确认规则）。*
+
+#### 三、分歧未解决时的推进 (Q11–Q15)
+
+**Q11 · What if they still disagreed after you involved them?** \`[情境示范]\`
+> "I'd identify what was still unresolved: a factual assumption, an operational cost, or a risk decision. Those need different responses. We could test an assumption or compare the workload; a risk decision needs the appropriate owner. More meetings wouldn't help unless we knew which decision was missing."
+*追问准备：不宣称某次分歧已通过实验解决，除非有真实案例。*
+
+**Q12 · What if Ops and Legal wanted incompatible approaches?** \`[情境示范]\`
+> "I'd clarify which constraint was mandatory and where we still had design choices. Then I'd bring the impact of each option to the responsible owners. I wouldn't ask either team to casually waive a requirement, or promise that a technical workaround removed a decision they still needed to make."
+*追问准备：回到实际约束与权责，不新增具体法律结论。*
+
+**Q13 · When would you escalate to a senior sponsor?** \`[情境示范]\`
+> "When the remaining choice exceeded the team's authority or required a trade-off the owners couldn't resolve. I'd bring the options, impact, and decision needed. Escalation should help the sponsor choose; it shouldn't just report that another team is being difficult."
+*追问准备：准备实际 sponsor 职责，不自动写成自己有最终拍板权。*
+
+**Q14 · What would make you recommend pausing the rollout?** \`[情境示范]\`
+> "If a material risk had no agreed handling path, or nobody could take responsibility for a required decision, I'd raise that before launch. I'd compare a pause with a smaller validated scope. Hitting the date alone wouldn't justify leaving a known critical gap unresolved."
+*追问准备：不混入其他项目的暂停事件。*
+
+**Q15 · How do you avoid giving the loudest skeptic too much power?** \`[方法说明]\`
+> "I'd involve them for the knowledge they bring, not because being the loudest should decide the outcome. Their cases need to be considered alongside other users, requirements, and constraints. Co-owning the standard means contributing to a defensible decision, not receiving an unlimited veto."
+*追问准备：“turn the skeptic into the rule owner”是沟通概括，不代表权限随意转移。*
+
+#### 四、要求转译与技术协作 (Q16–Q20)
+
+**Q16 · What did Engineering actually receive from you?** \`[事实待补]\`
+> "For \`[actual case]\`, I translated the concern into \`[actual requirement or artifact]\`, including the conditions and expected handling. Engineering owned \`[actual implementation scope]\`, while I owned \`[actual requirement or coordination scope]\`. That made it clearer what needed to be built and how we would review it."
+*追问准备：填真实文档、工单或规则说明，不声称亲自实现 TikTok 后端。*
+
+**Q17 · How would you define acceptance criteria for an escalation rule?** \`[情境示范]\`
+> "I'd start with representative cases: what should stay in the normal path, what should escalate, and what information the receiving team needs. I'd also check ambiguous and missing-data cases. The standard should describe observable behavior rather than simply say the workflow must be safe and efficient."
+*追问准备：不把 BOMIE 200 条评估集搬到 TikTok。*
+
+**Q18 · What if the team wouldn't provide data access?** \`[情境示范]\`
+> "I'd clarify what information was actually needed and why access was restricted. A permitted sample or a walkthrough might answer an early question, but it wouldn't replace production access if the final workflow required it. I'd document that dependency rather than bypass the restriction."
+*追问准备：不假定阻碍是政治行为，不把薄接口当绕过权限方式。*
+
+**Q19 · How would you handle changing requirements during the project?** \`[情境示范]\`
+> "I'd make the change and its impact explicit: which rules, tests, responsibilities, or delivery dates it affects. Then I'd get the relevant owners to decide what changes with it. A new requirement shouldn't quietly invalidate the basis on which the previous version was approved."
+*追问准备：不新增未经确认的版本库或审批工具主张。*
+
+**Q20 · What if the customer needed an exception Engineering couldn't support yet?** \`[情境示范]\`
+> "I'd separate the immediate need from a platform commitment. We could examine a smaller supported scope or a controlled manual path, if appropriate. I'd be clear about the limits and ongoing cost rather than promise a one-off workaround that nobody could maintain."
+*追问准备：用真实处理方式替换通用思路。*
+
+#### 五、结果与证据 (Q21–Q25)
+
+**Q21 · What did shipped on time mean in this case?** \`[事实待补]\`
+> "The committed milestone was \`[actual milestone]\` by \`[actual date or period]\`, and we delivered \`[actual scope]\`. I'd distinguish that from delivering every possible feature. The meaningful point is whether we met the agreed commitment with the required operational handling in place."
+*追问准备：明确具体里程碑和日期，不把范围调整隐藏在准时中。*
+
+**Q22 · What do you mean by no operational disruptions?** \`[指标待补]\`
+> "I'd define that against the workflow we were responsible for: \`[actual operational measure]\` over \`[observation period]\`. I wouldn't use the phrase to imply there were no incidents anywhere at TikTok. The claim needs a clear scope and evidence."
+*追问准备：没有范围与记录时可先省略“零中断”绝对表述。*
+
+**Q23 · How was the more-than-90-percent creator retention measured?** \`[指标待补]\`
+> "It referred to \`[actual creator cohort]\` over \`[actual retention window]\`, with \`[actual retained definition]\`. That was a broader operating result during the period. I'd give the denominator and time window before using it to support a claim about the project."
+*追问准备：不混用不同地区/周期留存口径，不自动填 30 天或 90 天。*
+
+**Q24 · How much of that retention result was caused by your work?**
+> "I wouldn't attribute the entire retention result to this project or to me. Multiple teams and external factors were involved. My contribution was helping align the escalation rules and delivery. I'd present retention as context unless there was evidence isolating the effect of that work."
+*追问准备：保留成果背景，明确个人贡献和因果边界。*
+
+**Q25 · How do you know resistance actually turned into ownership?** \`[证据待补]\`
+> "I'd point to observable behavior: \`[actual participation or decision]\`, followed by \`[actual outcome]\`. Agreement in a meeting isn't enough. The stronger evidence is whether the people involved helped apply, validate, or maintain the standard afterward."
+*追问准备：填测试、维护或主动采用的具体例子。*
+
+#### 六、个人判断与迁移 (Q26–Q30)
+
+**Q26 · What would have been different without you?**
+> "I'd be careful not to claim the project could only succeed because of me. My specific contribution was bringing the operational exceptions into the shared discussion and helping coordinate decisions across functions. I'd explain which decision I changed, using the actual example, rather than take credit for everyone's work."
+*追问准备：准备一项你推动改变的实际决定。*
+
+**Q27 · What did you learn about leading without authority?**
+> "I learned that cooperation gets easier when the decision is concrete and people can see how their expertise affects it. I couldn't simply ask everyone to align. I needed to understand the exceptions, make the trade-offs visible, and follow through on the decisions we reached."
+*追问准备：不把“没有权力”当作降低执行责任的理由。*
+
+**Q28 · How would you use this approach as an FDPM with an enterprise customer?** \`[迁移示范]\`
+> "I'd identify the sponsor, the people doing the work, and the owners of the relevant constraints. Then I'd start with actual cases they're worried about. The goal would be a shared definition of acceptable behavior, with a clear decision path, before making promises about the rollout."
+*追问准备：不宣称 TikTok 内部协作与外部部署完全相同。*
+
+**Q29 · What could you have done better?** \`[事实待补]\`
+> "I could have \`[actual improvement]\`, because \`[specific consequence in the project]\`. The change I would make is \`[concrete next action]\`. I'd choose a real shortcoming here rather than turn it into a disguised strength or invent a failure to complete the story."
+*追问准备：补一个 S4 真实反思，不挪用 BOMIE 门户失败。*
+
+**Q30 · What is your main takeaway from this conflict?**
+> "I don't see the skeptic as someone I need to defeat. Often they know where the process is most likely to fail. My job is to turn that knowledge into clear requirements and decisions, while keeping ownership and accountability explicit."
+*追问准备：收束简洁即可，追问回到具体人、例外和决定。*`,
             },
             {
               id: 'fde30-mod0-s5',
@@ -1395,7 +1671,7 @@ export const FDE_30_COURSE: CourseSyllabus = {
     },
   ],
   published: true,
-  updatedAt: '2026-12-29T21:40:00Z',
+  updatedAt: '2026-12-29T21:55:00Z',
 };
 
 const TARGET_FDE30_MERGE_IDS = new Set([
