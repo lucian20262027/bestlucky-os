@@ -377,7 +377,7 @@ const UNIFIED_SECTIONS = [
         "id": "fde30-bilingual-q28",
         "title": "Q28 ★: 技术指标达标但用户采用率低，你会怎么办？",
         "summary": "中文原图要点 + 地道英文口语版：Q28 ★: 技术指标达标但用户采用率低，你会怎么办？",
-        "md": "## Q28 ★: 技术指标达标但用户采用率低，你会怎么办？\n\n![Q28 ★: 技术指标达标但用户采用率低，你会怎么办？](/images/fde-guide/q28.png)\n\n- **🧠 图解记忆**：先观察真实工作流和漏斗：谁被邀请、谁首次成功、在哪一步退出、是否回到旧工具；\n- **💡 答案要点**：\n  先观察真实工作流和漏斗：谁被邀请、谁首次成功、在哪一步退出、是否回到旧工具。访谈活跃用户、流失用户和一线主管，区分质量、信任、权限、性能、培训和激励问题。\n  常见修复不是继续调模型，而是减少上下文切换、嵌入现有系统、展示来源、提供可编辑草稿、明确人工接管、改善首次使用和让团队负责人重构流程。\n  重新定义采用实验和观察窗口。如果使用产品不会改善业务结果，也要有勇气停止项目，而不是用登录次数包装成功。\n\n---\n\n## 🎙️ Native Spoken English Script\n**Q28 ★. Technical metrics look great, but user adoption is flat. What do you do?**\n\n> \"Haha, the classic 'offline A+, real-world F' gap! We hit this exact wall at Bomie when our open prompt box missed 7-day adoption by 40% despite great lab tests.\n>\n> My playbook is: stop tuning the model and start watching real workflows. Trace the adoption funnel—who got invited, who hit first value, where they dropped, and why they bounced back to old tools. Sit with power users, silent churners, and frontline managers.\n>\n> Usually the fix isn't a smarter LLM—it's removing context switches, embedding inside their existing tool, showing citations, offering one-tap templates instead of blank boxes, or fixing team incentives. And if the workflow genuinely doesn't move business outcomes, have the courage to sunset it.\""
+        "md": "## Q28 ★: 技术指标达标但用户采用率低，你会怎么办？\n\n![Q28 ★: 技术指标达标但用户采用率低，你会怎么办？](/images/fde-guide/q28.png)\n\n- **🧠 图解记忆**：先观察真实工作流和漏斗：谁被邀请、谁首次成功、在哪一步退出、是否回到旧工具；\n- **💡 答案要点**：\n  先观察真实工作流和漏斗：谁被邀请、谁首次成功、在哪一步退出、是否回到旧工具。访谈活跃用户、流失用户和一线主管，区分质量、信任、权限、性能、培训和激励问题。\n  常见修复不是继续调模型，而是减少上下文切换、嵌入现有系统、展示来源、提供可编辑草稿、明确人工接管、改善首次使用和让团队负责人重构流程。\n  重新定义采用实验和观察窗口。如果使用产品不会改善业务结果，也要有勇气停止项目，而不是用登录次数包装成功。\n\n---\n\n## 🎙️ Native Spoken English Script\n**Q28 ★. Technical metrics look great, but user adoption is flat. What do you do?**\n\n> \"Haha, the classic 'offline A+, real-world F' gap! We hit this exact wall at Bomie when our early portal saw low adoption after launch despite working cleanly in tests.\n>\n> My playbook is: stop tuning the model and start watching real workflows. Trace the adoption funnel—who got invited, who hit first value, where they dropped, and why they bounced back to old tools. Sit with power users, silent churners, and frontline managers.\n>\n> Usually the fix isn't a smarter LLM—it's removing context switches, embedding inside their existing tool, showing citations, offering one-tap templates instead of blank boxes, or fixing team incentives. And if the workflow genuinely doesn't move business outcomes, have the courage to sunset it.\""
       },
       {
         "id": "fde30-bilingual-q29",
@@ -617,7 +617,7 @@ export const FDE_30_COURSE: CourseSyllabus = {
 >
 > Merchants came in saying, 'Automate the whole creator process'—which sounds great, but doesn't tell you where to start. After an early portal didn't get traction, I stepped back and ran matches manually first across 22 cafés and 48 creators to see where things actually stalled. We locked a simple one-page scope with clear guardrails: reversible tasks ran automatically, while anything touching money or legal disclosures waited for human review.
 >
-> We put budgets and payouts in plain Python code, used the AI only for matching and 30-second scripts, and moved the daily entry point to a simple register QR. Getting a creator matched and confirmed dropped from about two weeks to under 48 hours, with 85% of merchants coming back. Before stepping back, I left each owner a one-page cheat sheet—and when we expanded to beauty salons, we didn't rebuild the core flow, just swapped the rules template."
+> We put budgets and payouts in plain Python code, had AI help structure requirements, recommend creators, and draft 30-second scripts, and moved the daily entry point to a simple register **entry QR**. Getting a creator matched and confirmed dropped from about two weeks to under 48 hours, with 85% of merchants coming back. Before stepping back, I left each owner a one-page cheat sheet—and when we expanded to beauty salons, we didn't rebuild the core flow, just swapped the rules template."
 
 **⚡ Likely Follow-ups**:
 - **How do you show this at larger enterprise scale? (TikTok Shop)**
@@ -1277,7 +1277,7 @@ export const FDE_30_COURSE: CourseSyllabus = {
 
 **⚡ Likely Follow-ups**:
 - **What if Legal wants zero AI on a specific step?**
-  > "I'm usually quick to agree there! If a simple Python rule or template gives 100% predictability—like payouts or legal disclaimers—putting an AI there is all risk and zero upside."
+  > "I'm usually quick to agree there! Explicit rules made those constraints enforceable and testable—like payouts or legal disclaimers—so putting an AI in charge of those decisions is all risk and zero upside."
 - **Can Python checks alone guarantee FTC compliance?**
   > "No—code checks required tags and blocks missing fields, while placement and wording nuance still rely on templates and human review."
 
@@ -1850,7 +1850,7 @@ export const FDE_30_COURSE: CourseSyllabus = {
                         "id": "fde30-mod4-ode-q06",
                         "title": "Ode Q6 · AI Unit Economics 公式 (Token + 重试 + HITL) ★",
                         "summary": "Ode with Anthropic 顶配 FDPM：Q6 (Quantitative Fluency: AI Unit Economics Formula)",
-                        "md": "## Q6 (Quantitative Fluency: AI Unit Economics Formula)\n\n> **📌 中文答题锚点**：牢记公式：**`单任务总成本 = API Token 成本 + 失败重试成本 + 人工复核/接管成本 (HITL)`**。抛出核心反直觉洞察：**多花 2 倍 Token 或 +1 秒延迟换准确率提升，只要能把昂贵的人工 HITL 复核率从 30% 压到 8%，整体 ROI 反而更高！**\n> **🪝 放钩子 / 转移注意力**：顺势带出 **Bomie `<$1/campaign`**（前置确定性过滤省 Token）和 **TikTok 30ms Fast/Slow**（异步保延迟），展示你既懂算账又懂架构。\n> **🛡️ 高频追问兜底**：*\"如果客户预算卡死，Token 和延迟都绝对不能加怎么办？\"* → *\"Then we cascade: route the easy 70% of intents to a fast small model or deterministic rules, cache shared system prompts, and reserve the heavy model strictly for the ambiguous 30%.\"*\n\n**How Interviewers Ask This**:\n- **[Ode / Scale AI]**: *\"How do you model cost per transaction, latency, and accuracy trade-offs for an enterprise AI deployment?\"*\n- **[Executive / CFO Probe]**: *\"If switching to a heavier context pipeline doubles our token cost and adds a second of latency, why would we ever do that?\"*\n- **[ROI / Pricing]**: *\"Walk me through the real P&L of running an LLM agent in production—what costs do most PMs forget to include?\"*\n\n**🎙️ Full Spoken English Answer (~55s)**:\n> \"Most teams only look at API token price per call—which completely misses the real P&L! I model unit economics with one explicit formula:\n>\n> **Total Cost per Task = API Token Cost + Retry/Failure Cost + Human-in-the-Loop (HITL) Review Cost.**\n>\n> Here's the counter-intuitive insight that surprises a lot of stakeholders: **spending 2x more on tokens—or adding one second of latency—to lift accuracy often *lowers* your total cost per transaction!** Why? Because human escalation and manual rework are ten times more expensive than LLM tokens. If a slightly smarter context pipeline cuts HITL review rates from 30% down to 8%, the system pays for itself immediately.\n>\n> At **Bomie**, filtering deterministically before calling LLMs and caching shared prompts kept our AI infra under **\\$1 per campaign**, while at **TikTok**, our Fast/Slow split kept user-facing latency under **30ms P95** without sacrificing deep-model accuracy.\""
+                        "md": "## Q6 (Quantitative Fluency: AI Unit Economics Formula)\n\n> **📌 中文答题锚点**：牢记公式：**`单任务总成本 = API Token 成本 + 失败重试成本 + 人工复核/接管成本 (HITL)`**。抛出核心反直觉洞察：**多花 2 倍 Token 或 +1 秒延迟换准确率提升，只要能把昂贵的人工 HITL 复核率从 30% 压到 8%，整体 ROI 反而更高！**\n> **🪝 放钩子 / 转移注意力**：顺势带出 **Bomie `<$1/campaign`**（前置确定性过滤省 Token）和 **TikTok 30ms Fast/Slow**（异步保延迟），展示你既懂算账又懂架构。\n> **🛡️ 高频追问兜底**：*\"如果客户预算卡死，Token 和延迟都绝对不能加怎么办？\"* → *\"Then we cascade: route the easy 70% of intents to a fast small model or deterministic rules, cache shared system prompts, and reserve the heavy model strictly for the ambiguous 30%.\"*\n\n**How Interviewers Ask This**:\n- **[Ode / Scale AI]**: *\"How do you model cost per transaction, latency, and accuracy trade-offs for an enterprise AI deployment?\"*\n- **[Executive / CFO Probe]**: *\"If switching to a heavier context pipeline doubles our token cost and adds a second of latency, why would we ever do that?\"*\n- **[ROI / Pricing]**: *\"Walk me through the real P&L of running an LLM agent in production—what costs do most PMs forget to include?\"*\n\n**🎙️ Full Spoken English Answer (~55s)**:\n> \"Most teams only look at API token price per call—which completely misses the real P&L! I model unit economics with one explicit formula:\n>\n> **Total Cost per Task = API Token Cost + Retry/Failure Cost + Human-in-the-Loop (HITL) Review Cost.**\n>\n> Here's the counter-intuitive insight that surprises a lot of stakeholders: **spending 2x more on tokens—or adding one second of latency—to lift accuracy often *lowers* your total cost per transaction!** Why? Because human escalation and manual rework are ten times more expensive than LLM tokens. If a slightly smarter context pipeline cuts HITL review rates from 30% down to 8%, the system pays for itself immediately.\n>\n> At **Bomie**, filtering deterministically before calling LLMs and caching shared prompts kept our AI inference and infra cost under **\\$1 per campaign** (separate from human review and payment fees), while at **TikTok**, our Fast/Slow split on the routing path kept user-facing latency under **30ms P95** without sacrificing deep-model accuracy.\""
             },
             {
                         "id": "fde30-mod4-ode-q07",
@@ -1906,7 +1906,7 @@ export const FDE_30_COURSE: CourseSyllabus = {
     },
   ],
   published: true,
-  updatedAt: '2026-12-29T23:20:00Z',
+  updatedAt: '2026-12-29T23:55:00Z',
 };
 
 const TARGET_FDE30_MERGE_IDS = new Set([
@@ -1915,6 +1915,7 @@ const TARGET_FDE30_MERGE_IDS = new Set([
   'fde30-mod4-ode-q10',
   'fde30-mod4-ode-q11',
   'fde30-mod4-ode-q13',
+  'fde30-bilingual-q28',
   'fde30-bilingual-q30',
   'fde30-cs-cs4',
   'fde30-cs-obj6',
