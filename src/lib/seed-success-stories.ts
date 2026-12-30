@@ -974,7 +974,7 @@ export const MASTER_SELF_INTRO_2V_LESSON = {
 >
 > I'm Lucian, an AI product leader and founder with a CS and MBA background—which mostly means I speak both **'model latency and evals'** and **'why does this matter to the P&L.'**
 >
-> Most recently, I built **BOMIE**, **North America's first** AI Commerce OS connecting local businesses with micro-creators. I went forward-deployed from day one—embedding in a Las Vegas café first, then codifying our discovery, FTC compliance guardrails, and regression evals into a **deployment-path-as-a-product** playbook. That let us expand across multiple West Coast cities and verticals—from cafés to beauty salons—cutting creator Time-to-Value by **30%** and turning weeks of merchant back-and-forth into a single-afternoon launch.
+> Most recently, I built **BOMIE**, an AI Commerce OS connecting local businesses with micro-creators. After an early portal saw low usage, I went forward-deployed—embedding in a Las Vegas café first, then codifying our discovery, FTC compliance guardrails, and regression evals into a **repeatable deployment** playbook. That let us expand across multiple West Coast cities and verticals—from cafés to beauty salons—cutting creator Time-to-Value by **30%** and cutting merchant match-and-confirmation from two weeks to **under 48 hours**.
 >
 > Before that, at **TikTok Shop** in Seattle, I led merchant analytics driving **\\$240M in incremental GMV**, and shipped production AI tools—like a GenAI Ads Assistant and a support agent that safely automated **28% of Tier-1 tickets**. Earlier, I also founded and scaled my own B2B commerce platform.
 >
@@ -988,12 +988,12 @@ export const MASTER_SELF_INTRO_2V_LESSON = {
 >
 > I'm Lucian, a product leader and former founder with a CS and MBA background, and **8+ years** of scaling marketplaces, growth funnels, and platform trust.
 >
-> Most recently, I built **BOMIE**, **North America's first** AI-powered local creator marketplace—expanding from a Las Vegas pilot across multiple West Coast cities. To solve two-sided trust and attribution without relying on vanity views, I paired **Stripe milestone escrow** and automated FTC compliance checks with **tracked QR vouchers** tying short-form videos directly to walk-in store revenue.
+> Most recently, I built **BOMIE**, an AI-powered local creator marketplace—expanding from a Las Vegas pilot across multiple West Coast cities. To solve two-sided trust and attribution without relying on vanity views, I paired **Stripe milestone escrow** and automated FTC compliance checks with **redemption QR vouchers** tying short-form videos directly to tracked store redemptions.
 >
 > Before that, at **TikTok Shop** in Seattle, I worked hands-on with SQL analysis and experiment readouts—leading merchant analytics behind **\\$240M in incremental GMV**, lifting Shopify onboarding from **43% to 67%**, and shipping production AI support tools safely at scale. Earlier, I also founded my own B2B commerce platform.
 >
 > I thrive where experimentation, marketplace economics, and cross-functional trade-offs meet scale—which is why **[Team/Role]** at **[Company]** really stood out to me."`,
-  contentHtml: `<div style="background:#FFFFFF;border:1px solid #E5E7EB;border-radius:14px;padding:20px 22px;">
+  contentHtml: `<!-- self-intro-2v-v2 --><div style="background:#FFFFFF;border:1px solid #E5E7EB;border-radius:14px;padding:20px 22px;">
 <h2 style="margin:0 0 10px;font-size:17px;font-weight:700;color:#111827;">核心设计原则（2-Metric Diet + 零未核实数字）</h2>
 <ul style="margin:6px 0 14px;padding-left:20px;list-style:disc;line-height:1.65;color:#374151;">
 <li>每版仅保留 <strong>3 个最硬的核实数字</strong>（约 <strong>50–55 秒</strong>），避免信息过载。</li>
@@ -1003,7 +1003,7 @@ export const MASTER_SELF_INTRO_2V_LESSON = {
 <div style="margin:10px 0 16px;padding:16px 20px;border-left:4px solid #6E32F5;background:#F8F6FF;border-radius:0 12px 12px 0;">
 <p style="margin:6px 0;line-height:1.75;color:#1F2430;">"Hi [Name], great to meet you—thanks for making time today!</p>
 <p style="margin:6px 0;line-height:1.75;color:#1F2430;">I'm Lucian, an AI product leader and founder with a CS and MBA background—which mostly means I speak both <strong>'model latency and evals'</strong> and <strong>'why does this matter to the P&amp;L.'</strong></p>
-<p style="margin:6px 0;line-height:1.75;color:#1F2430;">Most recently, I built <strong>BOMIE</strong>, <strong>North America's first</strong> AI Commerce OS connecting local businesses with micro-creators. I went forward-deployed from day one—embedding in a Las Vegas café first, then codifying our discovery, FTC compliance guardrails, and regression evals into a <strong>deployment-path-as-a-product</strong> playbook. That let us expand across multiple West Coast cities and verticals—from cafés to beauty salons—cutting creator Time-to-Value by <strong>30%</strong> and turning weeks of merchant back-and-forth into a single-afternoon launch.</p>
+<p style="margin:6px 0;line-height:1.75;color:#1F2430;">Most recently, I built <strong>BOMIE</strong>, an AI Commerce OS connecting local businesses with micro-creators. After an early portal saw low usage, I went forward-deployed—embedding in a Las Vegas café first, then codifying our discovery, FTC compliance guardrails, and regression evals into a <strong>repeatable deployment</strong> playbook. That let us expand across multiple West Coast cities and verticals—from cafés to beauty salons—cutting creator Time-to-Value by <strong>30%</strong> and cutting merchant match-and-confirmation from two weeks to <strong>under 48 hours</strong>.</p>
 <p style="margin:6px 0;line-height:1.75;color:#1F2430;">Before that, at <strong>TikTok Shop</strong> in Seattle, I led merchant analytics driving <strong>$240M in incremental GMV</strong>, and shipped production AI tools—like a GenAI Ads Assistant and a support agent that safely automated <strong>28% of Tier-1 tickets</strong>. Earlier, I also founded and scaled my own B2B commerce platform.</p>
 <p style="margin:6px 0;line-height:1.75;color:#1F2430;">I'm energized by high-agency teams where you're sitting with a customer on Monday and shipping production fixes with engineering by Friday—hopefully without breaking prod on Thursday! That's why this <strong>[FDPM / FDE / AI PM]</strong> role at <strong>[Company]</strong> feels like such a natural fit."</p>
 </div>
@@ -1011,7 +1011,7 @@ export const MASTER_SELF_INTRO_2V_LESSON = {
 <div style="margin:10px 0;padding:16px 20px;border-left:4px solid #111827;background:#FAFAFA;border-radius:0 12px 12px 0;">
 <p style="margin:6px 0;line-height:1.75;color:#1F2430;">"Hi [Name], great to meet you—thanks for making time today!</p>
 <p style="margin:6px 0;line-height:1.75;color:#1F2430;">I'm Lucian, a product leader and former founder with a CS and MBA background, and <strong>8+ years</strong> of scaling marketplaces, growth funnels, and platform trust.</p>
-<p style="margin:6px 0;line-height:1.75;color:#1F2430;">Most recently, I built <strong>BOMIE</strong>, <strong>North America's first</strong> AI-powered local creator marketplace—expanding from a Las Vegas pilot across multiple West Coast cities. To solve two-sided trust and attribution without relying on vanity views, I paired <strong>Stripe milestone escrow</strong> and automated FTC compliance checks with <strong>tracked QR vouchers</strong> tying short-form videos directly to walk-in store revenue.</p>
+<p style="margin:6px 0;line-height:1.75;color:#1F2430;">Most recently, I built <strong>BOMIE</strong>, an AI-powered local creator marketplace—expanding from a Las Vegas pilot across multiple West Coast cities. To solve two-sided trust and attribution without relying on vanity views, I paired <strong>Stripe milestone escrow</strong> and automated FTC compliance checks with <strong>redemption QR vouchers</strong> tying short-form videos directly to tracked store redemptions.</p>
 <p style="margin:6px 0;line-height:1.75;color:#1F2430;">Before that, at <strong>TikTok Shop</strong> in Seattle, I worked hands-on with SQL analysis and experiment readouts—leading merchant analytics behind <strong>$240M in incremental GMV</strong>, lifting Shopify onboarding from <strong>43% to 67%</strong>, and shipping production AI support tools safely at scale. Earlier, I also founded my own B2B commerce platform.</p>
 <p style="margin:6px 0;line-height:1.75;color:#1F2430;">I thrive where experimentation, marketplace economics, and cross-functional trade-offs meet scale—which is why <strong>[Team/Role]</strong> at <strong>[Company]</strong> really stood out to me."</p>
 </div>
@@ -1086,7 +1086,7 @@ export const WHY_ROLE_ARCHIVE_LOG_LESSON = {
 - **归档原因**：
   为了减轻考前记忆负担、统一四岗位开场格局，我们将上述内容升级整合进了上方新 Section **「✨ Master Playbook (1 Shared Base + 4 Closers)」**（1 段 25s 通用信念基底 + 4 个岗位专属收尾：\`FDE / FDPM / AI PM / Ops\`）。
   旧版 3 篇原稿（含 30s 版与追问防御话术）完整保留在本折叠归档区，方便随时点开对照检索，**零删除**。`,
-  contentHtml: `<div style="background:#FFFFFF;border:1px solid #E5E7EB;border-radius:14px;padding:20px 22px;">
+  contentHtml: `<!-- self-intro-2v-v2 --><div style="background:#FFFFFF;border:1px solid #E5E7EB;border-radius:14px;padding:20px 22px;">
 <h2 style="margin:0 0 10px;font-size:17px;font-weight:700;color:#111827;">📦 归档日志（Archive Log）</h2>
 <ul style="margin:8px 0;padding-left:20px;list-style:disc;line-height:1.75;color:#1F2430;">
 <li><strong>归档日期：</strong><code>2026-12-08</code></li>
@@ -1130,7 +1130,7 @@ That's why I built Bomie hands-on—shipping the RAG pipelines, MCP integrations
 ### 🎯 Follow-Up Defense: *"Why not just stay a PM or EM?"*
 
 "Great question—and honestly, traditional PMs today are drowning in alignment meetings while frontier AI moves in days, not quarters. With modern coding agents, one high-agency builder who truly understands the customer can ship in 48 hours what used to take two sprint cycles of handoffs. I don't want to manage a roadmap from three layers away—I want to be the person on the ground turning ambiguous enterprise chaos into a live, measured system."`,
-  contentHtml: `<div style="background:#FFFFFF;border:1px solid #E5E7EB;border-radius:14px;padding:20px 22px;">
+  contentHtml: `<!-- self-intro-2v-v2 --><div style="background:#FFFFFF;border:1px solid #E5E7EB;border-radius:14px;padding:20px 22px;">
 <h2 style="margin:0 0 10px;font-size:18px;font-weight:700;color:#111827;">核心心法：把“转型”讲成“能力合体（Capability Convergence）”</h2>
 <blockquote style="margin:10px 0 16px;padding:10px 14px;border-left:3.5px solid #6E32F5;background:#F8F6FF;border-radius:0 8px 8px 0;color:#1F2430;line-height:1.65;">
 <strong>中文黄金原话（核心逻辑）：</strong><br/>
@@ -1187,7 +1187,7 @@ On the flip side, pure delivery teams often get trapped building one-off custom 
 ### 🎯 Follow-Up Defense: *"How is FDPM different from a traditional PM or a Solutions Consultant?"*
 
 "Great question! A traditional PM optimizes for a broad roadmap two quarters out; a Solutions Consultant optimizes to close or unblock one specific deal. An **FDPM owns both sides of the flywheel**: in the field, I'm accountable for real production adoption and ROI—not just a slick demo—and back at HQ, I have the product authority and technical depth to decide *what stays custom* versus *what graduates into the core platform*."`,
-  contentHtml: `<div style="background:#FFFFFF;border:1px solid #E5E7EB;border-radius:14px;padding:20px 22px;">
+  contentHtml: `<!-- self-intro-2v-v2 --><div style="background:#FFFFFF;border:1px solid #E5E7EB;border-radius:14px;padding:20px 22px;">
 <h2 style="margin:0 0 10px;font-size:18px;font-weight:700;color:#111827;">核心心法：从“总部画路线图的人”变成“一线交付 × 产品化杠杆引擎”</h2>
 <blockquote style="margin:10px 0 16px;padding:10px 14px;border-left:3.5px solid #6E32F5;background:#F8F6FF;border-radius:0 8px 8px 0;color:#1F2430;line-height:1.65;">
 <strong>中文黄金原话（核心逻辑）：</strong><br/>
@@ -1456,7 +1456,19 @@ function injectWhyFdeLesson(selfIntro: CourseSyllabus): CourseSyllabus {
       sub.lessons.some((l) => l.id === MASTER_SELF_INTRO_2V_LESSON.id)
     )
   );
-  if (!hasMaster2V) {
+  if (hasMaster2V) {
+    nextModules = nextModules.map((m) => ({
+      ...m,
+      subSections: m.subSections.map((sub) => ({
+        ...sub,
+        lessons: sub.lessons.map((l) =>
+          l.id === MASTER_SELF_INTRO_2V_LESSON.id && !l.contentHtml?.includes('<!-- self-intro-2v-v2 -->')
+            ? MASTER_SELF_INTRO_2V_LESSON
+            : l
+        ),
+      })),
+    }));
+  } else {
     let injectedIntro = false;
     nextModules = nextModules.map((m, modIdx) => {
       if (
