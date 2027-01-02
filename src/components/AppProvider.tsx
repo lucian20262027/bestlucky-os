@@ -7,6 +7,15 @@ import {
   saveHtmlSnapshot,
 } from '@/lib/html-snapshot-db';
 import { uploadHtmlSnapshotToR2 } from '@/lib/media-db';
+import { FDE_30_COURSE } from '@/lib/seed-fde-30';
+import {
+  BOMIE_60_ARCHIVE_LESSON,
+  BOMIE_FDE30_MIRROR_LESSON,
+  BOMIE_FIELD_DRILLS_LESSON,
+  BOMIE_MASTER_FOLLOWUPS_LESSON,
+  MASTER_SELF_INTRO_2V_LESSON,
+  WHY_ROLE_MASTER_4V_LESSON,
+} from '@/lib/seed-success-stories';
 import {
   createDefaultState,
   exportStateAsJson,
@@ -133,26 +142,125 @@ function appendTodayDate(dates: string[]): string[] {
   return dates.includes(today) ? dates : [...dates, today];
 }
 
+const SEED_MARKER = '__SEED__';
+
+let cachedSeedLessonMap: Map<string, { content: string; contentHtml?: string }> | null = null;
+function getSeedLessonMap(): Map<string, { content: string; contentHtml?: string }> {
+  if (cachedSeedLessonMap) return cachedSeedLessonMap;
+  const map = new Map<string, { content: string; contentHtml?: string }>();
+  for (const mod of FDE_30_COURSE.modules) {
+    for (const sub of mod.subSections) {
+      for (const lesson of sub.lessons) {
+        map.set(lesson.id, {
+          content: lesson.content ?? '',
+          contentHtml: lesson.contentHtml,
+        });
+      }
+    }
+  }
+  for (const lesson of [
+    MASTER_SELF_INTRO_2V_LESSON,
+    WHY_ROLE_MASTER_4V_LESSON,
+    BOMIE_MASTER_FOLLOWUPS_LESSON,
+    BOMIE_FIELD_DRILLS_LESSON,
+    BOMIE_FDE30_MIRROR_LESSON,
+    BOMIE_60_ARCHIVE_LESSON,
+  ]) {
+    map.set(lesson.id, {
+      content: lesson.content,
+      contentHtml: lesson.contentHtml,
+    });
+  }
+  cachedSeedLessonMap = map;
+  return map;
+}
+
+function stripUneditedSeedLessons(
+  courses: Record<CourseTrackId, CourseSyllabus>
+): Record<CourseTrackId, CourseSyllabus> {
+  const seedMap = getSeedLessonMap();
+  return Object.fromEntries(
+    Object.entries(courses).map(([trackId, course]) => [
+      trackId,
+      {
+        ...course,
+        modules: course.modules.map((mod) => ({
+          ...mod,
+          subSections: mod.subSections.map((sub) => ({
+            ...sub,
+            lessons: sub.lessons.map((l) => {
+              const seed = seedMap.get(l.id);
+              if (
+                seed &&
+                (l.content ?? '') === seed.content &&
+                (l.contentHtml ?? '') === (seed.contentHtml ?? '')
+              ) {
+                return { ...l, content: SEED_MARKER, contentHtml: undefined };
+              }
+              return l;
+            }),
+          })),
+        })),
+      },
+    ])
+  ) as Record<CourseTrackId, CourseSyllabus>;
+}
+
+function rehydrateSeedLessons(
+  courses: Record<CourseTrackId, CourseSyllabus>
+): Record<CourseTrackId, CourseSyllabus> {
+  const seedMap = getSeedLessonMap();
+  return Object.fromEntries(
+    Object.entries(courses).map(([trackId, course]) => [
+      trackId,
+      {
+        ...course,
+        modules: course.modules.map((mod) => ({
+          ...mod,
+          subSections: mod.subSections.map((sub) => ({
+            ...sub,
+            lessons: sub.lessons.map((l) => {
+              if (l.content === SEED_MARKER) {
+                const seed = seedMap.get(l.id);
+                if (seed) {
+                  return { ...l, content: seed.content, contentHtml: seed.contentHtml };
+                }
+              }
+              return l;
+            }),
+          })),
+        })),
+      },
+    ])
+  ) as Record<CourseTrackId, CourseSyllabus>;
+}
+
 function compactStateForCloudSync(nextState: AppState): AppState {
   const MAX_SAFE_CLOUD_BYTES = 2_800_000;
   const payloadSize = (s: AppState) =>
     JSON.stringify({ workspaceId: 'lucian-main', state: s }).length;
 
-  if (payloadSize(nextState) <= MAX_SAFE_CLOUD_BYTES) {
-    return nextState;
+  // Always deduplicate unedited built-in seed lessons and offload large HTML snapshots
+  // (full HTML lives in R2 + IndexedDB; user-edited lessons are untouched and synced in full).
+  const slimmed: AppState = {
+    ...nextState,
+    courses: stripUneditedSeedLessons(nextState.courses),
+    deployedHtmlPages: (nextState.deployedHtmlPages ?? []).map((p) =>
+      p.rawHtml.length > 20_000
+        ? {
+            ...p,
+            rawHtml: '',
+            extractedText: (p.extractedText ?? '').slice(0, 4_000),
+          }
+        : p
+    ),
+  };
+
+  if (payloadSize(slimmed) <= MAX_SAFE_CLOUD_BYTES) {
+    return slimmed;
   }
 
-  // Pass 1: strip external scripts/shells from large HTML pages while preserving embedded images
-  let compacted: AppState = {
-    ...nextState,
-    deployedHtmlPages: (nextState.deployedHtmlPages ?? []).map((p) => {
-      if (p.rawHtml.length <= 80_000) return p;
-      return {
-        ...p,
-        rawHtml: cleanHtmlForReader(p.rawHtml).cleanHtml,
-      };
-    }),
-  };
+  let compacted: AppState = slimmed;
 
   if (payloadSize(compacted) <= MAX_SAFE_CLOUD_BYTES) {
     return compacted;
@@ -387,6 +495,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         if (json.state) {
           const parsed = parseImportedState(JSON.stringify(json.state));
           if (parsed && !cancelled) {
+            const rehydratedCourses = rehydrateSeedLessons(parsed.courses);
             const localPagesById = new Map(
               (loaded.deployedHtmlPages ?? []).map((p) => [p.id, p])
             );
@@ -397,7 +506,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
               }
               return cp;
             });
-            const mergedState = { ...parsed, deployedHtmlPages: mergedPages };
+            const mergedState = {
+              ...parsed,
+              courses: rehydratedCourses,
+              deployedHtmlPages: mergedPages,
+            };
             latestStateRef.current = mergedState;
             setState(mergedState);
             saveAppState(mergedState);
